@@ -7,7 +7,7 @@
  * - Si entra otra persona en el mismo navegador, el progreso local del anterior no se le mezcla.
  */
 import { useEffect, useRef, useState } from 'react';
-import { useUser } from '@clerk/react';
+import { useClerk, useUser } from '@clerk/react';
 import { EVENTO_CAMBIO, sinAvisos } from '../lib/sync';
 import { acciones, getProgreso, limpiaUsuario, recargarProgreso } from '../lib/progress';
 import { recargarExamen } from '../lib/examen';
@@ -81,7 +81,10 @@ export async function vaciarPendiente() {
 }
 
 export function useSincronizarProgreso(): EstadoSync {
-  const { isLoaded, user } = useUser();
+  const { isLoaded, user: u } = useUser();
+  const clerk = useClerk();
+  // Con la sesión pendiente (tarea de Clerk sin hacer) useUser puede no dar el usuario: se toma de la sesión
+  const user = u ?? clerk.session?.user ?? null;
   const [estado, setEstado] = useState<EstadoSync>('cargando');
   const listo = useRef(false);
   const temporizador = useRef<number | undefined>(undefined);

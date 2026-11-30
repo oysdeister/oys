@@ -226,8 +226,10 @@ function PantallaEntrada() {
 /* ---------- Cuenta fuera de O&S y carga del progreso ---------- */
 
 function SoloOys({ children }: { children: ReactNode }) {
-  const { user } = useUser();
-  const { signOut } = useClerk();
+  const { user: u } = useUser();
+  const clerk = useClerk();
+  const { signOut } = clerk;
+  const user = u ?? clerk.session?.user ?? null;
   if (!user) return null;
   const correos = user.emailAddresses.filter((e) => e.verification?.status === 'verified').map((e) => e.emailAddress);
   if (correos.some(correoPermitido)) return <>{children}</>;
@@ -269,7 +271,17 @@ function Sincronizado({ children }: { children: ReactNode }) {
 
 /** Mientras Clerk carga ya se pinta la pantalla de acceso (con «Conectando…» en la tarjeta), sin pantallazo en blanco */
 function Puerta({ children }: { children: ReactNode }) {
-  const { isLoaded, isSignedIn } = useAuth();
+  // Una sesión «pendiente» (por ejemplo, Clerk pide elegir organización a una cuenta nueva) también es una sesión abierta:
+  // si se tratara como «sin sesión», se vería el formulario y Clerk respondería «ya tienes una sesión abierta».
+  const { isLoaded, isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
+  const clerk = useClerk();
+  const tarea = clerk.session?.currentTask?.key;
+  useEffect(() => {
+    // Si la tarea es elegir organización y la cuenta ya pertenece a alguna, se elige sola.
+    if (tarea !== 'choose-organization') return;
+    const org = clerk.session?.user?.organizationMemberships?.[0]?.organization?.id;
+    if (org) void clerk.setActive({ session: clerk.session?.id, organization: org }).catch(() => undefined);
+  }, [tarea, clerk]);
   if (!isLoaded || !isSignedIn) return <PantallaEntrada />;
   return (
     <SoloOys>
@@ -287,6 +299,7 @@ export function Acceso({ children }: { children: ReactNode }) {
       afterSignOutUrl={URL_APP}
       signInFallbackRedirectUrl={URL_APP}
       signUpFallbackRedirectUrl={URL_APP}
+      taskUrls={{ 'choose-organization': URL_APP, 'reset-password': URL_APP, 'setup-mfa': URL_APP }}
       appearance={{ options: { unsafe_disableDevelopmentModeWarnings: true } }}
     >
       <Puerta>{children}</Puerta>
