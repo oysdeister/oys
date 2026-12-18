@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { HashRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Medal } from './components/Icon';
@@ -14,20 +14,22 @@ import { fijarModoLibre } from './lib/ruta';
 import Home from './pages/Home';
 import ModulePage from './pages/ModulePage';
 import ExercisePage from './pages/ExercisePage';
-import Taller from './pages/Taller';
-import Logros from './pages/Logros';
-import Examen from './pages/Examen';
-import ExamenModulo from './pages/ExamenModulo';
-import Certificado from './pages/Certificado';
-import Examinador from './pages/Examinador';
-import Video from './pages/Video';
-import ErpPractica from './pages/ErpPractica';
-import Glosario from './pages/Glosario';
 import { avisoIniciales, cerrarAvisoIniciales } from './lib/iniciales';
-import Errores from './pages/Errores';
 import Formacion from './pages/previa/Formacion';
 import GuiaPrevia from './pages/previa/GuiaPrevia';
-import ExamenPrevio from './pages/previa/ExamenPrevio';
+
+// Páginas que no son la portada: cada una en su chunk, se cargan al entrar en la ruta.
+const Taller = lazy(() => import('./pages/Taller'));
+const Logros = lazy(() => import('./pages/Logros'));
+const Examen = lazy(() => import('./pages/Examen'));
+const ExamenModulo = lazy(() => import('./pages/ExamenModulo'));
+const Certificado = lazy(() => import('./pages/Certificado'));
+const Examinador = lazy(() => import('./pages/Examinador'));
+const Video = lazy(() => import('./pages/Video'));
+const ErpPractica = lazy(() => import('./pages/ErpPractica'));
+const Glosario = lazy(() => import('./pages/Glosario'));
+const Errores = lazy(() => import('./pages/Errores'));
+const ExamenPrevio = lazy(() => import('./pages/previa/ExamenPrevio'));
 
 function useTema() {
   const [oscuro, setOscuro] = useState(() => document.documentElement.dataset.theme === 'dark');
@@ -143,6 +145,7 @@ function Rutas() {
         exit={{ opacity: 0 }}
         transition={{ duration: reduce ? 0 : 0.12 }}
       >
+        <Suspense fallback={<p className="ruta-cargando" aria-busy="true">Cargando…</p>}>
         <Routes location={loc}>
           <Route path="/" element={<Home />} />
           <Route path="/formacion" element={<Formacion />} />
@@ -164,6 +167,7 @@ function Rutas() {
           <Route path="/examinador" element={<Examinador />} />
           <Route path="*" element={<Home />} />
         </Routes>
+        </Suspense>
       </motion.div>
     </AnimatePresence>
   );

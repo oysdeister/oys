@@ -48,7 +48,9 @@ export function AntesDeEntrarWic({ ini, abierto }: { ini: string; abierto: boole
         <li><b>Rejilla:</b> cada pantalla se abre en una lista. El número azul de la izquierda abre el registro. Arriba tienes «Todos», «Ordenar» y «Filtros».</li>
         <li><b>Buscar un registro:</b> pulsa la lupa, rellena solo lo que sepas (por ejemplo tu código) y pulsa «Ejecutar consulta».</li>
         <li><b>Ficha:</b> los datos van en pestañas. El disquete guarda; si no lo pulsas, el cambio se pierde.</li>
-        <li><b>Volver:</b> para cambiar de pantalla, vuelve a abrirla desde el menú o desde «Buscar».</li>
+        <li><b>Volver a la lista:</b> no hay botón «Volver» ni «Cerrar». Pulsa el título de la pantalla en la miga de pan, arriba a la izquierda (por ejemplo «MAESTRO DE ARTÍCULOS»), y vuelves a la lista.</li>
+        <li><b>Iconos de la barra:</b> pasa el ratón por encima para ver su nombre. «Recargar» vuelve a leer los datos; «Página anterior» y «Página siguiente» pasan al registro anterior o siguiente; en la lista, la lupa «Enseñar filtros» abre la búsqueda.</li>
+        <li><b>Cuidado con la casilla de la fila:</b> no la marques sin querer. Si la marcas, aparece el botón «Validar»: no lo pulses.</li>
       </ul>
       <p className="small muted">
         Todo esto lo practicas paso a paso en el bloque <Link to={`/ejercicio/${BLOQUE_WIC}`}>«Moverse por el ERP»</Link>.
