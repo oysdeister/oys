@@ -105,13 +105,30 @@ const ANADIR_SECCION: Record<string, MomentoVideo[]> = {};
 // El vídeo de la tabla va primero: es la tarjeta «Mira primero el vídeo» de la sección que explica esa tabla
 const SECCION_BRUTA = juntar(MOMENTOS_SECCION_TABLAS_FIN, MOM_SEC_COMPRAS, ANADIR_SECCION, MOMENTOS_SECCION_TUT_FIN, MOMENTOS_SECCION_WORKFLOW, MOMENTOS_SECCION_VENTAS, MOMENTOS_SECCION_TESORERIA, MOMENTOS_SECCION_FIN);
 
+/**
+ * Vídeos grabados en otra versión de Axional (cliente web antiguo) o en otra localización (Perú):
+ * no se enseñan en ninguna sección, bloque ni página de módulo; en su lugar hay capturas de la demo actual.
+ * Auditoría 18-12-2026 (grupos A, B y C). Formato «serie|capítulo» o «serie|*» (toda la serie).
+ */
+const OTRA_VERSION = new Set([
+  'fin-asientos|*', // sesión «Contabilización y activos fijos»: cliente web antiguo
+  'fin-tax-tablas|*', // sesión de impuestos con la base de Perú (IGV, reglas 1137/1477/2586)
+  'tab-cartera|4', 'tab-cartera|5', 'tab-cartera|6', // tipos, estados y acciones de efecto: cliente antiguo
+  'tab-activos|3', // grupos contables y fiscales del activo: cliente antiguo
+  'tab-impuestos|3', 'tab-impuestos|4', // tipos y reglas de impuestos: base de Perú
+  'fin-maestros|*', // maestros financieros: VNext anterior (barra azul, «Project explorer», terceros en árbol); grupo C
+]);
+export const esDeOtraVersion = (serie: string | undefined, capitulo: number) =>
+  OTRA_VERSION.has(`${serie ?? 'compras'}|*`) || OTRA_VERSION.has(`${serie ?? 'compras'}|${capitulo}`);
+const sinOtraVersion = (l: MomentoVideo[]) => l.filter((m) => !esDeOtraVersion(m.serie, m.capitulo));
+
 const claveTramo = (m: MomentoVideo) => `${m.serie ?? 'compras'}|${m.capitulo}|${m.t}`;
 
 /** Sin tramos repetidos dentro de la sección, sin los de QUITAR_POR_DUPLICADO y, dentro de cada vídeo, por orden de tiempo (H31) */
 function ordenar(id: string, lista: MomentoVideo[]): MomentoVideo[] {
   const quitar = new Set(QUITAR_POR_DUPLICADO[id] ?? []);
   const vistos = new Set<string>();
-  const util = lista.filter((m) => {
+  const util = sinOtraVersion(lista).filter((m) => {
     const k = `${claveTramo(m)}|${m.fin ?? ''}`;
     if (quitar.has(claveTramo(m)) || vistos.has(k)) return false;
     vistos.add(k);
@@ -139,16 +156,18 @@ export function momentosDeSeccion(id: string): MomentoVideo[] {
 }
 
 export function momentosDeEjercicio(id: string): MomentoVideo[] {
-  return EJERCICIO[id] ?? [];
+  return sinOtraVersion(EJERCICIO[id] ?? []);
 }
 
 /** Vídeo de presentación del módulo (tarjeta «Mira primero el vídeo» de su página) */
 export function momentosDeModulo(id: string): MomentoVideo[] {
-  return MOMENTOS_MODULO[id] ?? [];
+  return sinOtraVersion(MOMENTOS_MODULO[id] ?? []);
 }
 
 /** Series que pertenecen a un módulo (para mostrar sus capítulos en la página del módulo) */
 export function seriesDeModulo(modulo: string): SerieVideo[] {
   if (modulo === 'compras') return [SERIES.compras, ...SERIES_WORKFLOW.filter((s) => s.modulos.includes('compras'))];
-  return [...SERIES_PREVIA.map((s) => ({ ...s, porTabla: true })), ...SERIES_TABLAS_FIN, ...SERIES_TUT_FIN, ...SERIES_WORKFLOW, ...SERIES_VENTAS, ...SERIES_TESORERIA, ...SERIES_FIN].filter((s) => s.modulos.includes(modulo));
+  return [...SERIES_PREVIA.map((s) => ({ ...s, porTabla: true })), ...SERIES_TABLAS_FIN, ...SERIES_TUT_FIN, ...SERIES_WORKFLOW, ...SERIES_VENTAS, ...SERIES_TESORERIA, ...SERIES_FIN].filter((s) => s.modulos.includes(modulo))
+    .map((s) => ({ ...s, capitulos: s.capitulos.filter((c) => !esDeOtraVersion(s.id, c.n)) }))
+    .filter((s) => s.capitulos.length > 0);
 }
