@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Reorder } from 'framer-motion';
 import type { Ejercicio } from '../../types';
 import { imgSrc } from '../../content';
-import { conIni } from '../../lib/texto';
+import { conIni, sinMarcas } from '../../lib/texto';
 import { Icon } from '../Icon';
 import { Captura, CajaHotspot, Fallos, type Marca } from './Captura';
 import { barajarDistinto, dentro, pasosPlanos, useMedia, type PasoPlano } from './util';
@@ -34,7 +34,7 @@ function DondeClic({ pasos, modulo, ini, onListo }: { pasos: PasoPlano[]; modulo
   const [aciertos, setAciertos] = useState(0);
   const [fin, setFin] = useState(false);
   const idM = useRef(0);
-  const t = (x: string) => conIni(x, ini);
+  const t = (x: string) => conIni(sinMarcas(x), ini);
   const actual = lista[i];
   const h = actual?.paso.hotspot;
   const consigna = actual ? t(actual.paso.pregunta ?? actual.paso.texto) : '';
@@ -145,7 +145,7 @@ function Ordenar({ ej, secciones, ini, onListo }: { ej: Ejercicio; secciones: { 
   const [k, setK] = useState(0);
   const [fin, setFin] = useState(false);
   const sec = ej.secciones[secciones[Math.min(k, secciones.length - 1)].i];
-  const correctos = useMemo<Item[]>(() => sec.pasos.slice(0, 7).map((p, id) => ({ id, texto: conIni(p.texto, ini) })), [sec, ini]);
+  const correctos = useMemo<Item[]>(() => sec.pasos.slice(0, 7).map((p, id) => ({ id, texto: conIni(sinMarcas(p.texto), ini) })), [sec, ini]);
   const [items, setItems] = useState<Item[]>(() => barajarDistinto(correctos));
   const [comprobado, setComprobado] = useState(false);
   const [clave, setClave] = useState(k);

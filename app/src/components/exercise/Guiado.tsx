@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion';
 import type { Ejercicio } from '../../types';
 import { imgSrc } from '../../content';
 import { acciones, useProgreso } from '../../lib/progress';
-import { conIni } from '../../lib/texto';
+import { conIni, sinMarcas } from '../../lib/texto';
 import { Captura, CajaHotspot, Fallos, type Marca } from './Captura';
 import { RutaMenu } from './SeccionVista';
 import { dentro, pasosPlanos, useMedia } from './util';
@@ -69,7 +69,7 @@ export function Guiado({ ej, modulo, ini, onListo }: { ej: Ejercicio; modulo: st
   const rutaPaso = useMemo(() => {
     if (!actual) return null;
     if (actual.seccion.ruta && actual.seccion.ruta.length) return actual.seccion.ruta;
-    return rutaDeTexto(actual.paso.texto);
+    return rutaDeTexto(sinMarcas(actual.paso.texto));
   }, [actual]);
   const hecho = actual ? hechos.includes(actual.idx) : false;
 
@@ -224,7 +224,7 @@ export function Guiado({ ej, modulo, ini, onListo }: { ej: Ejercicio; modulo: st
 
       {img ? (
         <div className="pl-shot" key={i}>
-          <Captura src={imgSrc(modulo, img)} alt={`Captura del ERP: ${t(actual.paso.texto)}`} onPunto={onPunto} clicable={conClic && fase === 'jugando'} ampliable instruccion={t(actual.paso.texto)}>
+          <Captura src={imgSrc(modulo, img)} alt={`Captura del ERP: ${sinMarcas(t(actual.paso.texto))}`} onPunto={onPunto} clicable={conClic && fase === 'jugando'} ampliable instruccion={t(actual.paso.texto)}>
             {h && fase === 'acierto' && <CajaHotspot h={h} modo="acierto" />}
             {h && fase === 'jugando' && <CajaHotspot h={h} modo={fallos >= 2 ? 'pista' : 'aro'} />}
             {h && fase === 'jugando' && (

@@ -2,7 +2,7 @@ import { lazy, Suspense, useMemo, useState } from 'react';
 import { Glosa } from '../Glosario';
 import { Icon } from '../Icon';
 import type { Ejercicio, Pregunta } from '../../types';
-import { conIni } from '../../lib/texto';
+import { conIni, sinMarcas } from '../../lib/texto';
 import { barajar, barajarDistinto } from './util';
 import './comprueba.css';
 
@@ -199,7 +199,7 @@ function TestCorto({ preguntas, t }: { preguntas: Pregunta[]; t: (x: string) => 
                 </span>
                 <div className="qz-feedback-txt">
                   <p className="pl-expl">
-                    <b>No es correcta.</b> {t(q.explicacion)}
+                    <b>No es correcta.</b> {sinMarcas(t(q.explicacion))}
                   </p>
                 </div>
               </div>

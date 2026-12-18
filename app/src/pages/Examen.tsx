@@ -11,7 +11,7 @@ import { copiar, descargar, reloj, useAhora, useArriba } from '../components/exa
 import { useProgreso } from '../lib/progress';
 import { INSIGNIAS } from '../lib/badges';
 import { MODULOS } from '../content';
-import { num2 } from '../lib/texto';
+import { num2, sinMarcas } from '../lib/texto';
 import {
   APROBADO_EXAMEN,
   MIN_TEORIA,
@@ -890,7 +890,7 @@ function ResultadoVista({ ex, onNuevo }: { ex: EstadoExamen; onNuevo: () => void
               <li key={k} className={bien ? 'ok' : 'mal'}>
                 <span className="ex-origen">{etiquetaOrigen(q.origen)}</span> <span className="exq-tipo">{NOMBRE_TIPO[tipoDe(q)]}</span> <b>{q.pregunta}</b>
                 <RevisionPregunta q={q} r={ex.respTeoria[k]} />
-                <div className="small muted">{q.explicacion}</div>
+                <div className="small muted">{sinMarcas(q.explicacion)}</div>
               </li>
             );
           })}

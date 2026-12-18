@@ -14,7 +14,7 @@ import { useSyncExternalStore } from 'react';
 import { avisarCambio } from './sync';
 import { META, MODULOS, ORDEN, esFinanzas } from '../content';
 import type { Pregunta } from '../types';
-import { conIni, num2, redondea } from './texto';
+import { conIni, num2, redondea, sinMarcas } from './texto';
 
 /* ---------------------------------------------------------------- azar determinista */
 
@@ -704,7 +704,7 @@ function pasosClic(moduloId: string) {
         if (et.length < 3 || /^[\d\s.,:/-]+$/.test(et) || /\d{2}-\d{2}-\d{4}/.test(et)) continue;
         // Chips de filtro de una lista («Diario Está en la lista EA»): no son un sitio donde se hace clic
         if (/\b(est[áa] en la lista|es igual a|contiene|mayor que|menor que|entre)\b/i.test(et)) continue;
-        out.push({ pantalla: s.titulo, texto: p.texto, imagen: p.imagen, zona: { x: h.x, y: h.y, w: h.w, h: h.h }, etiqueta: h.etiqueta, detalle: p.detalle });
+        out.push({ pantalla: s.titulo, texto: sinMarcas(p.texto), imagen: p.imagen, zona: { x: h.x, y: h.y, w: h.w, h: h.h }, etiqueta: h.etiqueta, detalle: p.detalle && sinMarcas(p.detalle) });
       }
   return out;
 }
@@ -776,11 +776,11 @@ export function generarTeoria(codigo: string): PreguntaExamen[] {
         modulo: m.id,
         pantalla: p.pantalla,
         pregunta: `¿Dónde tocas «${p.etiqueta.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Es igual a.*$/i, '').trim()}»?`,
-        paso: p.texto,
+        paso: sinMarcas(p.texto),
         imagen: p.imagen,
         zona: p.zona,
         etiqueta: p.etiqueta,
-        explicacion: `Es «${p.etiqueta}».${p.detalle ? ` ${p.detalle}` : ''}`,
+        explicacion: `Es «${p.etiqueta}».${p.detalle ? ` ${sinMarcas(p.detalle)}` : ''}`,
       });
     }
   }
@@ -846,11 +846,11 @@ export function generarTeoria(codigo: string): PreguntaExamen[] {
       modulo: 'tesoreria',
       pantalla: p.pantalla,
       pregunta: `¿Dónde tocas «${p.etiqueta.replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+Es igual a.*$/i, '').trim()}»?`,
-      paso: p.texto,
+      paso: sinMarcas(p.texto),
       imagen: p.imagen,
       zona: p.zona,
       etiqueta: p.etiqueta,
-      explicacion: `Es «${p.etiqueta}».${p.detalle ? ` ${p.detalle}` : ''}`,
+      explicacion: `Es «${p.etiqueta}».${p.detalle ? ` ${sinMarcas(p.detalle)}` : ''}`,
     });
     cupoTes--;
   }

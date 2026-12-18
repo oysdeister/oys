@@ -165,6 +165,25 @@ export function GlosaAmbito({ children }: { children: ReactNode }) {
  * Sin glosario cargado devuelve el texto tal cual. No usar dentro de <button> ni <a>.
  */
 export function Glosa({ children }: { children: string | null | undefined }) {
+  if (!children) return null;
+  if (!children.includes('**')) return <GlosaTexto>{children}</GlosaTexto>;
+  // **texto** → negrita (lo importante del párrafo); el glosario sigue funcionando dentro
+  return (
+    <>
+      {children.split(/\*\*(.+?)\*\*/g).map((x, i) =>
+        !x ? null : i % 2 ? (
+          <strong key={i} className="neg">
+            <GlosaTexto>{x}</GlosaTexto>
+          </strong>
+        ) : (
+          <GlosaTexto key={i}>{x}</GlosaTexto>
+        ),
+      )}
+    </>
+  );
+}
+
+function GlosaTexto({ children }: { children: string | null | undefined }) {
   const ambito = useContext(AmbitoGlosa);
   const yo = useId();
   if (!children) return null;

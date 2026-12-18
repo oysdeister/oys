@@ -19,15 +19,15 @@
       "ruta": null,
       "explicacion": [
         "Una venta pasa por varios documentos encadenados, como las etapas de un encargo:",
-        "La oferta es lo que propones al cliente: producto, cantidad y precio. No mueve nada.",
-        "El pedido es lo que el cliente te compra en firme. El almacén lo prepara.",
-        "El albarán es la mercancía que sale del almacén hacia el cliente. En tu venta del caso no genera asiento: lo genera la factura. Algunas empresas sí contabilizan el albarán; lo practicarás en «Vender del albarán a la factura».",
-        "La factura es el documento fiscal con el que cobras. Suma el IVA, el impuesto que cobras al cliente y luego ingresas a Hacienda.",
+        "**La oferta** es lo que propones al cliente: producto, cantidad y precio. No mueve nada.",
+        "**El pedido** es lo que el cliente te compra en firme. El almacén lo prepara.",
+        "**El albarán** es la mercancía que sale del almacén hacia el cliente. En tu venta del caso no genera asiento: lo genera la factura. Algunas empresas sí contabilizan el albarán; lo practicarás en «Vender del albarán a la factura».",
+        "**La factura** es el documento fiscal con el que cobras. Suma el IVA, el impuesto que cobras al cliente y luego ingresas a Hacienda.",
         "Cada documento nace del anterior copiando sus líneas. Así el ERP sabe en todo momento qué falta por servir y qué falta por facturar.",
         "Al contabilizar la factura se genera el asiento de la venta, con una línea para el cliente, otra para el IVA y otra para las ventas. También se crea el vencimiento, el efecto de cobro que entra en la cartera de cobros. El Docflow, el mapa de documentos enlazados que usaste en Compras, dibuja toda la cadena (pedido, albarán, factura); lo verás al final de «Vender: pedido, albarán y factura».",
         "Cada documento se comporta según su tipología, el «tipo de documento». Decide de qué documento viene, si copia las líneas, qué serie lo numera, si mueve stock y con qué plantilla se contabiliza. Por eso primero configuras las tipologías y después creas los documentos.",
         "Ejemplo: primero preparas tu cliente y los tres documentos (pedido, albarán y factura). Después vendes de pedido › albarán › factura y contabilizas solo la factura. En los bloques de práctica recorres otros dos circuitos: albarán › factura, contabilizando los dos, y oferta › pedido › albarán › factura, contabilizando solo la factura.",
-        "Ojo: este módulo reutiliza datos que ya creaste en otros bloques: tu tercero C{INI}, tu cliente C{INI} con su condición de cobro, y, de la demo, el artículo 13500620 y el agente A01. «Preparar el cliente» te dice dónde se creó cada uno. Si algo falta, vuelve a ese bloque: no lo crees en Ventas."
+        "Ojo: este módulo **reutiliza datos que ya creaste en otros bloques**: tu tercero C{INI}, tu cliente C{INI} con su condición de cobro, y, de la demo, el artículo 13500620 y el agente A01. «Preparar el cliente» te dice dónde se creó cada uno. Si algo falta, vuelve a ese bloque: no lo crees en Ventas."
       ],
       "campos": [],
       "pasos": [],
@@ -71,7 +71,7 @@
       "numero": 3,
       "titulo": "Preparar el cliente",
       "objetivo": "Comprobarás que tu tercero C{INI} es cliente y completarás lo que le falte para venderle: tipo, comercial, facturación, divisa, condición de cobro y relación contable.",
-      "concepto": "Un cliente es una persona o empresa a la que le vendes. Si el ERP no tiene bien sus datos, no te deja hacerle un pedido, o la factura sale sin vencimiento o sin cuenta contable. En el ERP el cliente son dos fichas que se complementan: el tercero y el cliente.\n\nEl tercero es la ficha de identidad que conoces de Datos maestros: nombre, NIF, direcciones y su relación contable (la cuenta que le corresponde en la contabilidad). Se guarda una sola vez en Finanzas, aunque a esa persona le compres y le vendas. El cliente es la ficha comercial: tipo de cliente, comercial, a quién se factura, cómo se agrupan los albaranes y en qué moneda. Vive en Gestión. El ERP los separa para que Finanzas y Ventas compartan la identidad sin pisarse.\n\nDos datos mandan sobre los documentos de venta.\n\nPrimero, la condición de cobro del tercero: dice con qué tipo de efecto y en cuántos días cobras. El pedido, el albarán y la factura la copian. Cada cobro pendiente que deja la factura es un efecto, como viste en Fundamentos.\n\nSegundo, la relación contable «Clientes» (CLI): dice a qué cuenta del cliente, la 43000, va el asiento de la factura. Con la regla de debe y haber de Fundamentos, el cliente va al debe (te debe dinero) y las ventas y el IVA, al haber.\n\nOjo: antes de empezar, comprueba que ya tienes lo que se reutiliza aquí. Este bloque no crea nada de cero. El tercero C{INI}, con su relación «Clientes» (CLI), se creó en el bloque «Dar de alta los datos básicos de contabilidad» (módulo Contabilidad), junto con el tipo de efecto R{INI} y el plazo P{INI}. El cliente C{INI} y su condición de cobro, que usa ese tipo de efecto y ese plazo, se crearon en «Dar de alta los datos básicos de gestión» (módulo Compras). Si algo falta, vuelve a ese bloque y hazlo allí: aquí no lo crees.\n\nEjemplo: tu cliente del caso es C{INI}. Aquí lo compruebas y completas lo que falte, sin crear otro. Después le venderás 10 unidades a 20,00: 200,00 más 42,00 de IVA, 242,00 a cobrar.\n\nFíjate: «Estado» significa cosas distintas según la ficha. En el tercero, «Provisional» es un borrador que aún se puede cambiar y «Validado», una ficha comprobada; se pasa de uno a otro con el botón «Validar». En el cliente, al guardar queda «Activo».\n\nFíjate: las capturas son del cliente CCP de la demo, no del tuyo. Cambia solo el código; los pasos son los mismos.\n\nOjo: al tocar la condición de cobro, el tercero vuelve a «Provisional» y hay que validarlo otra vez. Es el workflow TER, el circuito de aprobación de los terceros: cualquier cambio deja la ficha pendiente de una nueva validación. Por eso se valida al final. La condición de C{INI} es la que creaste en «Dar de alta los datos básicos de gestión»: aquí no la cambias, solo la compruebas.\n\nAl final repasas lo que un consultor también mira en un cliente: impuestos, banco y mandato, riesgo, descuentos, agente y de dónde sale la cuenta de ventas.\n\nDónde: «Finanzas › Maestros › Terceros › Registro terceros» y «Gestión › Maestros › Terceros › Clientes › Registro».",
+      "concepto": "Un cliente es una persona o empresa a la que le vendes. Si el ERP no tiene bien sus datos, no te deja hacerle un pedido, o la factura sale sin vencimiento o sin cuenta contable. En el ERP el cliente son **dos fichas que se complementan**: el tercero y el cliente.\n\nEl tercero es la **ficha de identidad** que conoces de Datos maestros: nombre, NIF, direcciones y su relación contable (la cuenta que le corresponde en la contabilidad). Se guarda una sola vez en Finanzas, aunque a esa persona le compres y le vendas. El cliente es la **ficha comercial**: tipo de cliente, comercial, a quién se factura, cómo se agrupan los albaranes y en qué moneda. Vive en Gestión. El ERP los separa para que Finanzas y Ventas compartan la identidad sin pisarse.\n\nDos datos mandan sobre los documentos de venta.\n\nPrimero, **la condición de cobro del tercero**: dice con qué tipo de efecto y en cuántos días cobras. El pedido, el albarán y la factura la copian. Cada cobro pendiente que deja la factura es un efecto, como viste en Fundamentos.\n\nSegundo, **la relación contable «Clientes» (CLI)**: dice a qué cuenta del cliente, la 43000, va el asiento de la factura. Con la regla de debe y haber de Fundamentos, el cliente va al debe (te debe dinero) y las ventas y el IVA, al haber.\n\nOjo: antes de empezar, comprueba que ya tienes lo que se reutiliza aquí. **Este bloque no crea nada de cero.** El tercero C{INI}, con su relación «Clientes» (CLI), se creó en el bloque «Dar de alta los datos básicos de contabilidad» (módulo Contabilidad), junto con el tipo de efecto R{INI} y el plazo P{INI}. El cliente C{INI} y su condición de cobro, que usa ese tipo de efecto y ese plazo, se crearon en «Dar de alta los datos básicos de gestión» (módulo Compras). Si algo falta, vuelve a ese bloque y hazlo allí: aquí no lo crees.\n\nEjemplo: tu cliente del caso es C{INI}. Aquí lo compruebas y completas lo que falte, sin crear otro. Después le venderás 10 unidades a 20,00: 200,00 más 42,00 de IVA, 242,00 a cobrar.\n\nFíjate: «Estado» significa cosas distintas según la ficha. En el tercero, **«Provisional»** es un borrador que aún se puede cambiar y «Validado», una ficha comprobada; se pasa de uno a otro con el botón **«Validar»**. En el cliente, al guardar queda «Activo».\n\nFíjate: las capturas son del cliente CCP de la demo, no del tuyo. Cambia solo el código; los pasos son los mismos.\n\nOjo: al tocar la condición de cobro, **el tercero vuelve a «Provisional»** y hay que validarlo otra vez. Es el workflow TER, el circuito de aprobación de los terceros: cualquier cambio deja la ficha pendiente de una nueva validación. Por eso se valida al final. La condición de C{INI} es la que creaste en «Dar de alta los datos básicos de gestión»: aquí no la cambias, solo la compruebas.\n\nAl final repasas lo que un consultor también mira en un cliente: impuestos, banco y mandato, riesgo, descuentos, agente y de dónde sale la cuenta de ventas.\n\nDónde: «Finanzas › Maestros › Terceros › Registro terceros» y «Gestión › Maestros › Terceros › Clientes › Registro».",
       "duracionMin": 35,
       "secciones": [
         {
@@ -85,11 +85,11 @@
             "Registro terceros"
           ],
           "explicacion": [
-            "La pantalla se titula «TERCEROS». La ficha tiene pestañas en horizontal: «Terceros», «Relaciones», «Datos bancarios», «Condiciones de pago», «Condiciones de cobro», «Direcciones», «Contactos», «Mandato», «Impuestos» y «E-mails».",
-            "C{INI} ya existe: lo creaste en «Dar de alta los datos básicos de contabilidad». Ábrelo desde la lista: pulsa su código en azul (o el número de fila) y se abre su ficha. Para encontrarlo entre muchos, usa «Filtros». No pulses «Nuevo»: no crees otro tercero. Si C{INI} no aparece, vuelve a ese bloque.",
-            "En la pestaña «Terceros», la «Categoría» es «Clientes» (001). Con esa categoría el ERP ofrece la relación de cliente (CLI) y la cuenta contable de cliente (43000).",
-            "La relación contable une al tercero con su cuenta del plan contable. Para un cliente, el «Tipo relación» es «Clientes» (CLI) y la cuenta es una 43000 propia de ese cliente.",
-            "Si «Cuenta» está vacía, déjala así: al guardar, el ERP crea la cuenta del cliente. Si C{INI} ya tiene la suya (la que diste de alta en «Dar de alta los datos básicos de contabilidad»), no la toques."
+            "La pantalla se titula **«TERCEROS»**. La ficha tiene pestañas en horizontal: «Terceros», «Relaciones», «Datos bancarios», «Condiciones de pago», «Condiciones de cobro», «Direcciones», «Contactos», «Mandato», «Impuestos» y «E-mails».",
+            "C{INI} ya existe: lo creaste en «Dar de alta los datos básicos de contabilidad». Ábrelo desde la lista: pulsa su código en azul (o el número de fila) y se abre su ficha. Para encontrarlo entre muchos, usa «Filtros». **No pulses «Nuevo»**: no crees otro tercero. Si C{INI} no aparece, vuelve a ese bloque.",
+            "En la pestaña «Terceros», la **«Categoría» es «Clientes» (001)**. Con esa categoría el ERP ofrece la relación de cliente (CLI) y la cuenta contable de cliente (43000).",
+            "La **relación contable** une al tercero con su cuenta del plan contable. Para un cliente, el «Tipo relación» es «Clientes» (CLI) y la cuenta es una 43000 propia de ese cliente.",
+            "Si «Cuenta» está vacía, **déjala así**: al guardar, el ERP crea la cuenta del cliente. Si C{INI} ya tiene la suya (la que diste de alta en «Dar de alta los datos básicos de contabilidad»), no la toques."
           ],
           "campos": [
             {
@@ -125,7 +125,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Registro terceros», entra en la ficha de C{INI} y pulsa la pestaña «Relaciones»",
+              "texto": "Abre **«Registro terceros»**, entra en la ficha de C{INI} y pulsa la pestaña «Relaciones»",
               "pregunta": "Tienes abierta la ficha del tercero C{INI}. ¿Qué pestaña abres para ver su cuenta de cliente?",
               "detalle": "Ruta: Finanzas › Maestros › Terceros › Registro terceros. En el buscador: ctercero. En la lista, pulsa el código azul de C{INI} para abrir su ficha. La captura es del tercero CCP de la demo; la tuya es C{INI}.",
               "imagen": "ventas-n-03.webp",
@@ -185,8 +185,8 @@
             "Registro"
           ],
           "explicacion": [
-            "La pantalla es el «MAESTRO DE CLIENTES». La lista muestra cada cliente con su tipo, su agrupación de empresas, su tercero de facturación y su divisa.",
-            "C{INI} ya es cliente: lo diste de alta en «Dar de alta los datos básicos de gestión» (módulo Compras). Ábrelo desde la lista pulsando su código en azul y comprueba cada dato de la tabla. Rellena solo lo que falte; no crees otro cliente. Si no está en la lista, vuelve a ese bloque.",
+            "La pantalla es el **«MAESTRO DE CLIENTES»**. La lista muestra cada cliente con su tipo, su agrupación de empresas, su tercero de facturación y su divisa.",
+            "C{INI} ya es cliente: lo diste de alta en «Dar de alta los datos básicos de gestión» (módulo Compras). Ábrelo desde la lista pulsando su código en azul y comprueba cada dato de la tabla. Rellena solo lo que falte; **no crees otro cliente**. Si no está en la lista, vuelve a ese bloque.",
             "La ficha son cajas con pestañas internas: «Identificación»; «Información general», «Facturación», «Cobros», «Agente» y «Riesgo»; y «Datos financieros», «Tarifas» y «Reservas».",
             "«Agrupación albaranes» decide cómo salen juntos en una factura los albaranes de un mismo cliente: «Tercero y más campos», «Tercero facturación», «Tercero comercial», «Por tipos de IVA» o «No agrupar».",
             "«Método facturación» dice cuántos documentos entran en cada factura, por ejemplo «1 Albarán-1 Factura»: cada albarán genera su propia factura.",
@@ -267,7 +267,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Registro» de Clientes y, en la lista, pulsa el código azul de C{INI}. No pulses «Nuevo»: el cliente ya existe",
+              "texto": "Abre **«Registro»** de Clientes y, en la lista, pulsa el código azul de C{INI}. No pulses «Nuevo»: el cliente ya existe",
               "pregunta": "Estás en el Maestro de clientes. ¿Qué pulsas en la lista para abrir un cliente que ya existe?",
               "detalle": "Ruta: Gestión › Maestros › Terceros › Clientes › Registro. En el buscador: gcliente. Cada código de la columna «Cliente» es un enlace azul: púlsalo (o el número de fila de su izquierda) y se abre la ficha. En la captura salen los clientes de la demo; tu C{INI} saldrá entre ellos. Si la lista es larga, «Filtros» (arriba, junto a «Ordenar») te ayuda a encontrarlo. «Nuevo» crea un cliente: aquí no lo necesitas. Si C{INI} no está, vuelve a «Dar de alta los datos básicos de gestión».",
               "imagen": "ventas-n-06.webp",
@@ -350,11 +350,11 @@
             "Registro terceros"
           ],
           "explicacion": [
-            "Vuelves a la ficha del tercero C{INI}, pestaña «Condiciones de cobro». Ahí se dice con qué tipo de efecto cobras y en qué plazo.",
-            "El tipo de efecto es la forma de cobro: EF «Al contado», RC «Recibo», DD «Recibo domiciliado», TF «Transferencia», CH «Cheque»… El plazo dice cuándo vence: por ejemplo 30D «30 días», o T2D «2 Vtos. 30 y 60 días», que reparte el cobro en dos.",
-            "C{INI} ya tiene su condición: la que creaste en «Dar de alta los datos básicos de gestión», con el tipo de efecto R{INI} y el plazo P{INI}, que reparte el cobro en dos vencimientos (30 y 60 días). No la cambies: el caso del curso necesita esos dos vencimientos, de 121,00 cada uno.",
+            "Vuelves a la ficha del tercero C{INI}, pestaña **«Condiciones de cobro»**. Ahí se dice con qué tipo de efecto cobras y en qué plazo.",
+            "**El tipo de efecto** es la forma de cobro: EF «Al contado», RC «Recibo», DD «Recibo domiciliado», TF «Transferencia», CH «Cheque»… **El plazo** dice cuándo vence: por ejemplo 30D «30 días», o T2D «2 Vtos. 30 y 60 días», que reparte el cobro en dos.",
+            "C{INI} ya tiene su condición: la que creaste en «Dar de alta los datos básicos de gestión», con el tipo de efecto R{INI} y el plazo P{INI}, que reparte el cobro en dos vencimientos (30 y 60 días). **No la cambies**: el caso del curso necesita esos dos vencimientos, de 121,00 cada uno.",
             "Las capturas son del cliente CCP de la demo, que tiene una sola condición con 30 días. Sirven como ejemplo de dónde está la condición y cómo se ve; en la tuya verás R{INI} y P{INI}.",
-            "Cada vez que añades o cambias una condición de cobro, el tercero vuelve a «Provisional» (lo explica el aviso de abajo). Por eso lo validas el último, cuando ya tiene relación, dirección y condición de cobro."
+            "Cada vez que añades o cambias una condición de cobro, el tercero **vuelve a «Provisional»** (lo explica el aviso de abajo). Por eso **lo validas el último**, cuando ya tiene relación, dirección y condición de cobro."
           ],
           "campos": [
             {
@@ -410,7 +410,7 @@
               }
             },
             {
-              "texto": "Pulsa «Validar» en la barra superior y comprueba que el «Estado» es «Validado»",
+              "texto": "Pulsa **«Validar»** en la barra superior y comprueba que el «Estado» es «Validado»",
               "detalle": "Si no validas al final, el tercero se queda «Provisional». Valida cuando ya tiene relación, dirección y condición de cobro.",
               "imagen": "ventas-n-13.webp",
               "hotspot": {
@@ -429,7 +429,7 @@
             },
             {
               "tipo": "solucion",
-              "texto": "Pulsa «Validar» otra vez al final."
+              "texto": "Pulsa **«Validar»** otra vez al final."
             },
             {
               "tipo": "nota",
@@ -448,9 +448,9 @@
             "Registro terceros"
           ],
           "explicacion": [
-            "En la pestaña «Terceros», caja «Más datos», la «Clave fiscal tercero» viene como «Régimen general». Dice cómo tributa el tercero en el IVA.",
-            "En la pestaña «Direcciones», cada dirección lleva su «Zona impositiva». En España peninsular es ESCO. La zona decide si la venta lleva IVA peninsular o va exenta, como una venta a Canarias o a otro país de la UE.",
-            "La pestaña «Impuestos» es una tabla de excepciones del tercero. Por sus columnas («Operación Origen», «Impuesto origen», «Operación Destino», «Impuesto destino», fechas y «Justificación»), cambia un impuesto por otro solo para ese tercero. Vacía: el tercero usa los impuestos normales. En C{INI} y en los clientes de la demo está vacía."
+            "En la pestaña «Terceros», caja «Más datos», la **«Clave fiscal tercero»** viene como «Régimen general». Dice cómo tributa el tercero en el IVA.",
+            "En la pestaña «Direcciones», cada dirección lleva su **«Zona impositiva»**. En España peninsular es ESCO. La zona decide si la venta lleva IVA peninsular o va exenta, como una venta a Canarias o a otro país de la UE.",
+            "La pestaña «Impuestos» es una **tabla de excepciones** del tercero. Por sus columnas («Operación Origen», «Impuesto origen», «Operación Destino», «Impuesto destino», fechas y «Justificación»), cambia un impuesto por otro solo para ese tercero. Vacía: el tercero usa los impuestos normales. En C{INI} y en los clientes de la demo está vacía."
           ],
           "campos": [
             {
@@ -502,9 +502,9 @@
             "Registro terceros"
           ],
           "explicacion": [
-            "La pestaña «Datos bancarios» guarda las cuentas del tercero: «Domiciliación» (número de la cuenta), «Empresas», «Banco» e «IBAN o Cuenta bancaria». La pestaña «Mandato» guarda la autorización SEPA del cliente para cargarle recibos.",
-            "Que haga falta o no lo decide el tipo de efecto. En «Finanzas › Cobros y Pagos › Maestros › Efectos › Tipos», la columna «Domiciliación bancaria» puede ser «No requiere», «Tercero» o «Empresa».",
-            "«Tercero» (DD, y tu R{INI} «Recibo domiciliado {INI}») pide el IBAN del cliente; para remesarlo, también el mandato. «Empresa» (TF, GI) pide la domiciliación bancaria de la empresa. «No requiere» (EF, RC, CH) no pide nada.",
+            "La pestaña «Datos bancarios» guarda las cuentas del tercero: «Domiciliación» (número de la cuenta), «Empresas», «Banco» e «IBAN o Cuenta bancaria». La pestaña **«Mandato»** guarda la autorización SEPA del cliente para cargarle recibos.",
+            "Que haga falta o no lo decide **el tipo de efecto**. En «Finanzas › Cobros y Pagos › Maestros › Efectos › Tipos», la columna «Domiciliación bancaria» puede ser «No requiere», «Tercero» o «Empresa».",
+            "**«Tercero»** (DD, y tu R{INI} «Recibo domiciliado {INI}») pide el IBAN del cliente; para remesarlo, también el mandato. **«Empresa»** (TF, GI) pide la domiciliación bancaria de la empresa. **«No requiere»** (EF, RC, CH) no pide nada.",
             "C{INI} no tiene datos bancarios ni mandato. Para vender en este módulo no hace falta: aquí solo ves dónde están y qué los pide."
           ],
           "campos": [
@@ -538,7 +538,7 @@
               }
             },
             {
-              "texto": "Abre «Tipos de efectos» y mira la columna «Domiciliación bancaria»: DD «Tercero», EF «No requiere», TF «Empresa»",
+              "texto": "Abre **«Tipos de efectos»** y mira la columna «Domiciliación bancaria»: DD «Tercero», EF «No requiere», TF «Empresa»",
               "pregunta": "Quieres saber si un tipo de efecto pide el IBAN del cliente. ¿Qué columna de «Tipos de efectos» miras?",
               "detalle": "Ruta: Finanzas › Cobros y Pagos › Maestros › Efectos › Tipos (ctipoefe). Tu R{INI} lleva «Tercero»: lo pusiste al crearlo en «Dar de alta los datos básicos de contabilidad».",
               "imagen": "ventas-n-72.webp",
@@ -570,9 +570,9 @@
             "Registro"
           ],
           "explicacion": [
-            "Pestaña «Riesgo»: «Riesgo cliente», «Riesgo tercero facturación», «Riesgo federación», «Riesgo grupo» y «Tiempo cartera». El riesgo es lo máximo que el cliente puede deberte. Si se supera, el ERP puede bloquear sus pedidos. En C{INI} están sin marcar y «Tiempo cartera» en 0.",
+            "Pestaña «Riesgo»: «Riesgo cliente», «Riesgo tercero facturación», «Riesgo federación», «Riesgo grupo» y «Tiempo cartera». **El riesgo es lo máximo que el cliente puede deberte**. Si se supera, el ERP puede bloquear sus pedidos. En C{INI} están sin marcar y «Tiempo cartera» en 0.",
             "Caja «Datos financieros»: «Descuento comercial 1/2/3» y «% pronto pago» (descuento por pagar antes), «Mínimo pedido» y «Mínimo Facturación». En C{INI} los descuentos están vacíos.",
-            "Pestaña «Agente»: «Agente» e «Informar agente». El agente es el comercial que lleva las ventas y cobra comisión. C{INI} no tiene agente: por eso en el pedido lo eliges a mano (A01). El «Agente» del pedido es obligatorio: compruébalo siempre allí, venga relleno o no.",
+            "Pestaña «Agente»: «Agente» e «Informar agente». El agente es el comercial que lleva las ventas y cobra comisión. C{INI} no tiene agente: por eso en el pedido lo eliges a mano (A01). **El «Agente» del pedido es obligatorio**: compruébalo siempre allí, venga relleno o no.",
             "Pestaña «Tarifas»: el «Grupo precio», que lo pones en «Preparar los precios de venta»."
           ],
           "campos": [
@@ -646,8 +646,8 @@
             "Tipos"
           ],
           "explicacion": [
-            "El cliente da la cuenta del debe: su 43000 (relación CLI). La cuenta del haber, la de ventas, sale del artículo.",
-            "El 13500620 tiene «Tipo contable» PRODUCTO (lo comprobaste en Compras). En «TIPOS DE CONTABILIZACIÓN», PRODUCTO lleva la 70000.00000 «Ventas mercancías» en «ALBARAN DE VENTA» y en «FACTURA DE VENTAS».",
+            "El cliente da la cuenta del debe: su **43000** (relación CLI). La cuenta del haber, la **de ventas, sale del artículo**.",
+            "El 13500620 tiene «Tipo contable» **PRODUCTO** (lo comprobaste en Compras). En «TIPOS DE CONTABILIZACIÓN», PRODUCTO lleva la 70000.00000 «Ventas mercancías» en «ALBARAN DE VENTA» y en «FACTURA DE VENTAS».",
             "El IVA también sale del artículo: su clave fiscal BOG (bienes a tipo general, 21 %), que propone la familia.",
             "Las plantillas de asiento, que reúnen la cuenta del cliente, la de ventas y el IVA, las verás en detalle en «Conocer las tipologías de venta»."
           ],
@@ -670,7 +670,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Tipos» de Contabilización, el tipo PRODUCTO, y busca «FACTURA DE VENTAS»: cuenta 70000.00000",
+              "texto": "Abre **«Tipos»** de Contabilización, el tipo PRODUCTO, y busca «FACTURA DE VENTAS»: cuenta 70000.00000",
               "detalle": "Ruta: Gestión › Maestros › Contabilización › Tipos (gcontipo). Solo miras: no cambies nada.",
               "imagen": "ventas-n-66.webp",
               "hotspot": {
@@ -869,7 +869,7 @@
       "numero": 7,
       "titulo": "Preparar los precios de venta",
       "objetivo": "Crearás tu lista de precios de venta LV{INI} con el 13500620 a 20,00, la meterás en tu grupo GV{INI} y se lo asignarás a C{INI}, para que el pedido proponga el precio solo.",
-      "concepto": "La tarifa de venta es el precio que tienes pactado con el cliente para cada artículo. Es como la carta de un restaurante: el precio está escrito y nadie lo teclea en cada pedido. Sin tarifa, cada vendedor escribe el precio a mano y cada uno puede poner uno distinto.\n\nEn Axional la tarifa tiene dos piezas, igual que en compras. La lista de precios guarda los precios línea a línea, cada uno con su vigencia (el periodo en que vale). El grupo de precios reúne una o varias listas, en orden y con una condición opcional.\n\nEl cliente no apunta a la lista, sino al grupo: es el campo «Grupo precio» de la pestaña «Tarifas» del Maestro de clientes. Así varios clientes comparten tarifa, y cambias de lista sin tocar cada cliente.\n\nEjemplo: creas la lista LV{INI} con una línea, el 13500620 a 20,00 la unidad. Creas el grupo GV{INI} con esa lista en orden 1 y lo pones en C{INI}. Al guardar la línea del pedido, el precio sale solo: 10 × 20,00 = 200,00.\n\nFíjate: el precio se rellena al guardar la línea, no al elegir el artículo. En la demo, con el grupo 00002 «CLIENTE», la línea guardada salió a 5,25, el precio de la lista TV «Tarifa Ventas».\n\nDónde: «Gestión › Ventas › Maestros › Tarifas › Precios» (Listas de precios y Grupos de precios) y «Gestión › Maestros › Terceros › Clientes › Registro».",
+      "concepto": "**La tarifa de venta** es el precio que tienes pactado con el cliente para cada artículo. Es como la carta de un restaurante: el precio está escrito y nadie lo teclea en cada pedido. Sin tarifa, cada vendedor escribe el precio a mano y cada uno puede poner uno distinto.\n\nEn Axional la tarifa tiene dos piezas, igual que en compras. **La lista de precios** guarda los precios línea a línea, cada uno con su vigencia (el periodo en que vale). **El grupo de precios** reúne una o varias listas, en orden y con una condición opcional.\n\nEl cliente **no apunta a la lista, sino al grupo**: es el campo «Grupo precio» de la pestaña «Tarifas» del Maestro de clientes. Así varios clientes comparten tarifa, y cambias de lista sin tocar cada cliente.\n\nEjemplo: creas la lista LV{INI} con una línea, el 13500620 a 20,00 la unidad. Creas el grupo GV{INI} con esa lista en orden 1 y lo pones en C{INI}. Al guardar la línea del pedido, el precio sale solo: 10 × 20,00 = 200,00.\n\nFíjate: el precio se rellena **al guardar la línea, no al elegir el artículo**. En la demo, con el grupo 00002 «CLIENTE», la línea guardada salió a 5,25, el precio de la lista TV «Tarifa Ventas».\n\nDónde: «Gestión › Ventas › Maestros › Tarifas › Precios» (Listas de precios y Grupos de precios) y «Gestión › Maestros › Terceros › Clientes › Registro».",
       "duracionMin": 25,
       "secciones": [
         {
@@ -885,9 +885,9 @@
             "Listas de precios"
           ],
           "explicacion": [
-            "La pantalla es «LISTA DE PRECIOS DE VENTA» (gven_pricelist). Se abre en modo ficha, con la lista TV «Tarifa Ventas» de la demo. No la cambies: crea la tuya.",
-            "La cabecera lleva «Código», «Descripción», «Agrupación empresa» y «Divisa». El «Código» admite como máximo 12 caracteres.",
-            "Cada línea de «Líneas de lista de precios» es un precio: «Fecha inicio», «Fecha fin», «Artículo», «Precio» (sin IVA) o «Precio con IVA», «Descuento 1/2/3» y «Cantidad mínima» (para precios por volumen)."
+            "La pantalla es «LISTA DE PRECIOS DE VENTA» (gven_pricelist). Se abre en modo ficha, con la lista TV «Tarifa Ventas» de la demo. **No la cambies: crea la tuya.**",
+            "La cabecera lleva «Código», «Descripción», «Agrupación empresa» y «Divisa». El «Código» admite como **máximo 12 caracteres**.",
+            "Cada línea de «Líneas de lista de precios» **es un precio**: «Fecha inicio», «Fecha fin», «Artículo», «Precio» (sin IVA) o «Precio con IVA», «Descuento 1/2/3» y «Cantidad mínima» (para precios por volumen)."
           ],
           "campos": [
             {
@@ -933,7 +933,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Listas de precios» y fíjate en la lista TV de la demo: el 6000-2RS ISB está a 5,25",
+              "texto": "Abre **«Listas de precios»** y fíjate en la lista TV de la demo: el 6000-2RS ISB está a 5,25",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Tarifas › Precios › Listas de precios. En el buscador: gven_pricelist. Es la única lista de venta de la demo.",
               "imagen": "ventas-n-74.webp",
               "hotspot": {
@@ -991,7 +991,7 @@
           ],
           "explicacion": [
             "La pantalla es «GRUPO DE PRECIOS DE VENTAS» (gven_pricegroup). En la demo hay tres: 00002 «CLIENTE», GROUP_GEN «Grupo en general» y RMS «RMS test».",
-            "Cada fila de «Listas de grupo de precios» dice qué lista se usa, en qué orden y con qué condición. El ERP prueba las filas por «Orden» y usa la primera que cumple la condición.",
+            "Cada fila de «Listas de grupo de precios» dice qué lista se usa, en qué orden y con qué condición. El ERP prueba las filas por «Orden» y **usa la primera que cumple la condición**.",
             "Ejemplo: el grupo 00002 tiene tres filas con la lista TV. La de orden 400 no tiene condición: vale siempre. Tu grupo tendrá una sola fila, sin condición."
           ],
           "campos": [
@@ -1028,7 +1028,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Grupos de precios», pulsa «Nuevo» (arriba a la derecha) y crea el grupo: Grupo GV{INI} y Nombre «Grupo venta {INI}»; pulsa «Guardar»",
+              "texto": "Abre **«Grupos de precios»**, pulsa «Nuevo» (arriba a la derecha) y crea el grupo: Grupo GV{INI} y Nombre «Grupo venta {INI}»; pulsa «Guardar»",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Tarifas › Precios › Grupos de precios. Se abre en modo lista. Al guardar, la ficha de tu grupo queda abierta con la caja «Listas de grupo de precios» vacía, que rellenas en el paso siguiente. La captura es el grupo 00002 de la demo, ya con sus tres filas.",
               "imagen": "ventas-n-77.webp",
               "hotspot": {
@@ -1067,9 +1067,9 @@
             "Registro"
           ],
           "explicacion": [
-            "El «Grupo precio» está en la caja «Datos financieros | Tarifas | Reservas» del Maestro de clientes, pestaña «Tarifas».",
+            "El **«Grupo precio»** está en la caja «Datos financieros | Tarifas | Reservas» del Maestro de clientes, pestaña «Tarifas».",
             "En esa pestaña hay también «Descuentos generales», «Rápeles» (descuentos por volumen de compra en un periodo), «Descuentos familia», «Márgenes venta» y «Grupo descuento». En este curso los dejas vacíos.",
-            "Al guardar la línea del pedido, el ERP busca el precio en el grupo del cliente. Si encuentra una línea vigente del artículo, rellena el «Precio». Si no, el precio queda vacío y lo tecleas tú."
+            "Al guardar la línea del pedido, el ERP busca el precio en el grupo del cliente. Si encuentra una línea vigente del artículo, **rellena el «Precio»**. Si no, el precio queda vacío y lo tecleas tú."
           ],
           "campos": [
             {
@@ -1240,7 +1240,7 @@
       "numero": 6,
       "titulo": "Conocer las tipologías de venta",
       "objetivo": "Sabrás qué tipologías de venta trae la demo, cómo se encadenan de la oferta a la factura y qué tipologías tuyas vas a crear y para qué circuito.",
-      "concepto": "Cada documento de venta tiene un tipo: la tipología. Es el molde del documento: dice con qué serie se numera, de qué documento copia las líneas, a qué documento da paso, si mueve stock y con qué plantilla se contabiliza. Si un molde está mal, todos los documentos que salen de él están mal.\n\nLa venta completa es una cadena de cuatro documentos: oferta › pedido › albarán › factura. Cada tipología apunta a la anterior con su «Tabla origen» (de dónde copia) y a la siguiente con un campo de destino («Albarán ventas» en el pedido, «Tipo factura» en el albarán). No todas las ventas recorren la cadena entera: puedes empezar en el pedido o incluso en el albarán.\n\nLa contabilidad no la decide la tipología sola. La tipología elige una plantilla de asiento (en el ERP, «Tipo asiento» o «Asiento albaranes»). La plantilla dice qué cuentas lleva el asiento. Y la cuenta de ventas, la 70000, sale del tipo contable del artículo.\n\nEjemplo: tu venta del caso, 10 unidades a 20,00, recorre pedido PD{INI} › albarán AP{INI} › factura FP{INI}. Solo la factura contabiliza: 242,00 al debe del cliente, 42,00 de IVA y 200,00 de ventas al haber.\n\nFíjate: en este curso usas un único juego de seis tipologías, todas creadas en Configurar: O{INI}, PD{INI}, PV{INI}, AP{INI}, A{INI} y FP{INI}. Los bloques de Operar las reutilizan.\n\nDónde: «Gestión › Ventas › Maestros › Documentos» (Ofertas, Pedidos, Albaranes y Facturas) y «Gestión › Maestros › Contabilización» (Tipos y Asientos).",
+      "concepto": "Cada documento de venta tiene un tipo: **la tipología**. **Es el molde del documento**: dice con qué serie se numera, de qué documento copia las líneas, a qué documento da paso, si mueve stock y con qué plantilla se contabiliza. Si un molde está mal, todos los documentos que salen de él están mal.\n\nLa venta completa es una cadena de cuatro documentos: **oferta › pedido › albarán › factura**. Cada tipología apunta a la anterior con su «Tabla origen» (de dónde copia) y a la siguiente con un campo de destino («Albarán ventas» en el pedido, «Tipo factura» en el albarán). No todas las ventas recorren la cadena entera: puedes empezar en el pedido o incluso en el albarán.\n\nLa contabilidad no la decide la tipología sola. La tipología elige una **plantilla de asiento** (en el ERP, «Tipo asiento» o «Asiento albaranes»). La plantilla dice qué cuentas lleva el asiento. Y la cuenta de ventas, **la 70000, sale del tipo contable del artículo**.\n\nEjemplo: tu venta del caso, 10 unidades a 20,00, recorre pedido PD{INI} › albarán AP{INI} › factura FP{INI}. **Solo la factura contabiliza**: 242,00 al debe del cliente, 42,00 de IVA y 200,00 de ventas al haber.\n\nFíjate: en este curso usas un único juego de seis tipologías, todas creadas en Configurar: O{INI}, PD{INI}, PV{INI}, AP{INI}, A{INI} y FP{INI}. Los bloques de Operar las reutilizan.\n\nDónde: «Gestión › Ventas › Maestros › Documentos» (Ofertas, Pedidos, Albaranes y Facturas) y «Gestión › Maestros › Contabilización» (Tipos y Asientos).",
       "duracionMin": 25,
       "secciones": [
         {
@@ -1285,7 +1285,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Ofertas» de Documentos y localiza OV «Oferta de Venta»: no tiene «Tabla origen»",
+              "texto": "Abre **«Ofertas»** de Documentos y localiza OV «Oferta de Venta»: no tiene «Tabla origen»",
               "pregunta": "Estás en las tipologías de oferta. ¿Qué tipología de la demo es la oferta sin origen que vas a copiar?",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Documentos › Ofertas. En el buscador: gvenofed. OVRM sí tiene origen («Ofertas de venta»): es de un circuito especial que no usas.",
               "imagen": "ventas-n-57.webp",
@@ -1298,7 +1298,7 @@
               }
             },
             {
-              "texto": "Abre «Pedidos» y compara PED y POF: PED no tiene origen y POF copia de la «Oferta» con «Sumando»",
+              "texto": "Abre **«Pedidos»** y compara PED y POF: PED no tiene origen y POF copia de la «Oferta» con «Sumando»",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Documentos › Pedidos (gvenpedd). Las dos dan paso al albarán AV «Albarán de Ventas (Picking)»: es su «Albarán ventas».",
               "imagen": "ventas-n-58.webp",
               "hotspot": {
@@ -1310,7 +1310,7 @@
               }
             },
             {
-              "texto": "Abre «Albaranes» y localiza AV «Albarán de Ventas (Picking)»: serie AV, de DISP a NSAL, «Salida»",
+              "texto": "Abre **«Albaranes»** y localiza AV «Albarán de Ventas (Picking)»: serie AV, de DISP a NSAL, «Salida»",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Documentos › Albaranes (gvenmovd). Su origen es «Propuesta de movimiento» (el picking del almacén). Por eso no la copias para un albarán desde pedido.",
               "imagen": "ventas-n-59.webp",
               "hotspot": {
@@ -1353,12 +1353,12 @@
             "Pedidos"
           ],
           "explicacion": [
-            "Los tres campos de enlace están en la caja «Documento origen» de cualquier tipología: «Tabla origen», «Copiar línea origen» (en albarán y factura, «Copiar líneas») y «Actualización tabla origen».",
-            "«Copiar líneas» tiene tres opciones, con su ayuda literal: «Sí» «Inserta automáticamente líneas del documento origen»; «Validar» «Inserta desde un selector de líneas del documento origen»; y «No» «No copia ni permite seleccionar líneas del documento origen».",
-            "«Actualización tabla origen» también tiene tres: «Sumando» «Actualiza la línea del documento origen sumando»; «Restando» «Actualiza la línea del documento origen restando»; y «No» «No afecta a las líneas del documento origen».",
+            "Los tres campos de enlace están en la caja «Documento origen» de cualquier tipología: **«Tabla origen»**, **«Copiar línea origen»** (en albarán y factura, «Copiar líneas») y **«Actualización tabla origen»**.",
+            "**«Copiar líneas»** tiene tres opciones, con su ayuda literal: «Sí» «Inserta automáticamente líneas del documento origen»; «Validar» «Inserta desde un selector de líneas del documento origen»; y «No» «No copia ni permite seleccionar líneas del documento origen».",
+            "**«Actualización tabla origen»** también tiene tres: «Sumando» «Actualiza la línea del documento origen sumando»; «Restando» «Actualiza la línea del documento origen restando»; y «No» «No afecta a las líneas del documento origen».",
             "Ejemplo de «Sumando»: el pedido es de 10 unidades y el albarán sirve 4. El pedido anota 4 servidas y le quedan 6 por servir: sigue «Pendiente» (o «Parcial») y no pasa a «Servido o Facturado» hasta que se sirven las 10.",
-            "«Restando» hace lo contrario: descuenta del origen. Sirve para documentos que deshacen otro, como una devolución. En este curso no lo usas.",
-            "«Condición selección» (text/sql) filtra qué documentos origen se pueden elegir. Lo usarás en la factura: tipdoc IN (…) limita los albaranes a tus tipologías."
+            "**«Restando»** hace lo contrario: descuenta del origen. Sirve para documentos que deshacen otro, como una devolución. En este curso no lo usas.",
+            "**«Condición selección»** (text/sql) filtra qué documentos origen se pueden elegir. Lo usarás en la factura: tipdoc IN (…) limita los albaranes a tus tipologías."
           ],
           "campos": [
             {
@@ -1462,7 +1462,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Asientos» de Contabilización y la plantilla AV «ALBARAN DE VENTA»: mira sus tres líneas",
+              "texto": "Abre **«Asientos»** de Contabilización y la plantilla AV «ALBARAN DE VENTA»: mira sus tres líneas",
               "detalle": "Ruta: Gestión › Maestros › Contabilización › Asientos. En el buscador: gconasih. Abajo, «Documentos del tipo de asiento» lista las tipologías que la usan (ACL y CAPV, de otros alumnos).",
               "imagen": "ventas-n-64.webp",
               "hotspot": {
@@ -1486,7 +1486,7 @@
               }
             },
             {
-              "texto": "Abre «Tipos» de Contabilización y el tipo contable PRODUCTO: «FACTURA DE VENTAS» lleva la 70000.00000",
+              "texto": "Abre **«Tipos»** de Contabilización y el tipo contable PRODUCTO: «FACTURA DE VENTAS» lleva la 70000.00000",
               "pregunta": "La plantilla dice «Relación artículos» M. ¿Dónde está la cuenta de ventas que usa el artículo 13500620?",
               "detalle": "Ruta: Gestión › Maestros › Contabilización › Tipos (gcontipo), pantalla «TIPOS DE CONTABILIZACIÓN». La relación M de cada plantilla busca aquí su cuenta.",
               "imagen": "ventas-n-66.webp",
@@ -1636,7 +1636,7 @@
       "numero": 4,
       "titulo": "Configurar los documentos de venta",
       "objetivo": "Crearás las seis tipologías de venta del curso, enlazadas entre sí, en el orden en que se configuran: primero lees la numeración; después creas la factura FP{INI}, el albarán AP{INI}, el albarán A{INI}, el pedido PD{INI}, la oferta O{INI} y el pedido PV{INI}; al final compruebas los enlaces.",
-      "concepto": "Ya sabes que cada documento de venta sale de una tipología, su molde. Aquí creas las tuyas. Si una tipología está mal, los documentos salen sin número, sin líneas o sin asiento, y la venta no cuadra con la contabilidad.\n\nPara cada documento, la tipología dice con qué serie se numera, de qué documento copia las líneas, a qué documento da paso y si genera asiento al contabilizarlo.\n\nLa serie y el numerador funcionan igual que en Compras («Preparar la numeración y los tipos de documento»): la máscara arma el número con la empresa, la serie y un contador de 6 cifras. Tú no lo escribes: lo pone el ERP al guardar.\n\nEl documento origen es aquel del que nace otro, y el documento destino, aquel al que da paso. «Copiar líneas» decide si el documento nuevo trae las líneas del origen: «Sí» las copia solo. «Actualizar origen» «Sumando» anota en el origen lo ya servido o facturado, para no repetirlo.\n\nEn este bloque creas un único juego de seis tipologías, el que usan todos los bloques de Operar. Para tu venta del caso: el pedido PD{INI} (sin origen), el albarán AP{INI} (desde el pedido, sin asiento) y la factura FP{INI} (desde los albaranes, con asiento). Para «Vender de la oferta a la factura»: la oferta O{INI} y el pedido PV{INI}, que copia de la oferta; el albarán y la factura son AP{INI} y FP{INI}. Para «Vender del albarán a la factura»: el albarán A{INI}, sin origen y con asiento; la factura es FP{INI}.\n\nEjemplo: tu venta de 10 unidades a 20,00 recorre PD{INI} › AP{INI} › FP{INI}. Solo la factura genera asiento: 43000 al debe por 242,00, 47000 al haber por 42,00 y 70000 al haber por 200,00. Ojo: la demo lleva el IVA repercutido a la 47000.00000; en el plan contable español va a la 477. No lo copies.\n\nOrden de configuración: primero la numeración (las series tienen que existir); después, de atrás adelante, la factura, los albaranes y los pedidos. Así, al crear cada tipología, su destino ya existe y lo eliges en el momento: el albarán apunta a la factura y el pedido, al albarán.\n\nNorma para crear una tipología: si en la demo hay una con el mismo origen que la tuya, cópiala con «Nuevo › Nuevo como» y cambia solo lo que se dice. Si las dos tienen origen pero distinto, cópiala y cambia la «Tabla origen» en la misma ventana (así haces AP{INI} desde AV). Si la tuya no tiene origen y la de la demo sí, créala con «Nuevo › Nuevo» (en blanco): al vaciar la «Tabla origen» de una copia, el ERP no deja guardar. Las capturas son de las tipologías PDCP, APCP y FPCP de la demo; las tuyas son PD{INI}, AP{INI} y FP{INI}.\n\nOjo: el código de una tipología admite como máximo 4 caracteres: con tus 2 iniciales, PD{INI}, AP{INI} y FP{INI} ocupan justo 4.\n\nDónde: «Gestión › Maestros › Auxiliares › Numerador de documentos» y «Gestión › Ventas › Maestros › Documentos».",
+      "concepto": "Ya sabes que cada documento de venta sale de una tipología, su molde. **Aquí creas las tuyas.** Si una tipología está mal, los documentos salen sin número, sin líneas o sin asiento, y la venta no cuadra con la contabilidad.\n\nPara cada documento, la tipología dice con qué serie se numera, de qué documento copia las líneas, a qué documento da paso y si genera asiento al contabilizarlo.\n\nLa serie y el numerador funcionan igual que en Compras («Preparar la numeración y los tipos de documento»): la máscara arma el número con la empresa, la serie y **un contador de 6 cifras**. Tú no lo escribes: lo pone el ERP al guardar.\n\nEl **documento origen** es aquel del que nace otro, y el **documento destino**, aquel al que da paso. «Copiar líneas» decide si el documento nuevo trae las líneas del origen: «Sí» las copia solo. «Actualizar origen» «Sumando» anota en el origen lo ya servido o facturado, para no repetirlo.\n\nEn este bloque creas **un único juego de seis tipologías**, el que usan todos los bloques de Operar. Para tu venta del caso: el pedido PD{INI} (sin origen), el albarán AP{INI} (desde el pedido, sin asiento) y la factura FP{INI} (desde los albaranes, con asiento).\n\nPara «Vender de la oferta a la factura»: la oferta O{INI} y el pedido PV{INI}, que copia de la oferta; el albarán y la factura son AP{INI} y FP{INI}.\n\nPara «Vender del albarán a la factura»: el albarán A{INI}, sin origen y con asiento; la factura es FP{INI}.\n\nEjemplo: tu venta de 10 unidades a 20,00 recorre PD{INI} › AP{INI} › FP{INI}. Solo la factura genera asiento: 43000 al debe por 242,00, 47000 al haber por 42,00 y 70000 al haber por 200,00. Ojo: la demo lleva el IVA repercutido a la 47000.00000; en el plan contable español va a la 477. No lo copies.\n\n**Orden de configuración**: primero la numeración (las series tienen que existir); después, de atrás adelante, la factura, los albaranes y los pedidos. Así, al crear cada tipología, su destino ya existe y lo eliges en el momento: el albarán apunta a la factura y el pedido, al albarán.\n\n**Norma para crear una tipología**: si en la demo hay una con el mismo origen que la tuya, cópiala con «Nuevo › Nuevo como» y cambia solo lo que se dice.\n\nSi las dos tienen origen pero distinto, cópiala y cambia la «Tabla origen» en la misma ventana (así haces AP{INI} desde AV). Si la tuya no tiene origen y la de la demo sí, créala con «Nuevo › Nuevo» (en blanco): al vaciar la «Tabla origen» de una copia, el ERP no deja guardar.\n\nLas capturas son de las tipologías PDCP, APCP y FPCP de la demo; las tuyas son PD{INI}, AP{INI} y FP{INI}.\n\nOjo: el código de una tipología admite como máximo 4 caracteres: con tus 2 iniciales, PD{INI}, AP{INI} y FP{INI} ocupan justo 4.\n\nDónde: «Gestión › Maestros › Auxiliares › Numerador de documentos» y «Gestión › Ventas › Maestros › Documentos».",
       "duracionMin": 70,
       "secciones": [
         {
@@ -1650,10 +1650,10 @@
             "Numerador de documentos"
           ],
           "explicacion": [
-            "Es la pantalla «NUMERADORES DE DOCUMENTOS» que viste en Compras: cada fila es una serie. Sus columnas: «Tabla origen» (el documento que numera), «Código», «Descripción», «Rotura», «Numerador», «Control cronológico» y «Fecha baja».",
+            "Es la pantalla **«NUMERADORES DE DOCUMENTOS»** que viste en Compras: cada fila es una serie. Sus columnas: «Tabla origen» (el documento que numera), «Código», «Descripción», «Rotura», «Numerador», «Control cronológico» y «Fecha baja».",
             "En ventas usas cuatro series: OV (oferta de venta), PV (pedido de venta), AV (albarán de venta) y FV (factura de venta). También hay series de anticipos.",
-            "«Rotura» decide cuándo empieza un contador nuevo. En ventas es #e#s: #e es la empresa y #s la serie. Hay un contador para cada empresa y serie, pero no uno por año.",
-            "«Numerador» es la máscara del número: #e#s#6n significa empresa (#e), serie (#s) y contador de 6 cifras rellenado con ceros (#6n). Ejemplo: empresa 0, serie PV y contador 000006 dan 0PV000006.",
+            "**«Rotura»** decide cuándo empieza un contador nuevo. En ventas es #e#s: #e es la empresa y #s la serie. Hay un contador para cada empresa y serie, pero no uno por año.",
+            "**«Numerador»** es la máscara del número: #e#s#6n significa empresa (#e), serie (#s) y contador de 6 cifras rellenado con ceros (#6n). Ejemplo: empresa 0, serie PV y contador 000006 dan 0PV000006.",
             "Aquí solo los lees: tus tipologías usan las series que ya existen. No cambies nada.",
             "Abajo, la caja «Línea (n)» lista los contadores de la serie: «Serie», «Fecha último documento» y «Último número». Ninguno de los de ventas tiene marcado «Control cronológico», que obligaría a que fecha y número vayan en orden."
           ],
@@ -1696,7 +1696,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Numerador de documentos» y localiza las series OV, PV, AV y FV",
+              "texto": "Abre **«Numerador de documentos»** y localiza las series OV, PV, AV y FV",
               "pregunta": "Estás en los numeradores. ¿Dónde localizas la serie del pedido de venta?",
               "detalle": "Ruta: Gestión › Maestros › Auxiliares › Numerador de documentos. La lista tiene 16 filas; las de ventas son las que tienen «Tabla origen» gvenofeh, gvenpedh, gvenmovh y gvenfach.",
               "imagen": "ventas-n-14.webp",
@@ -1743,9 +1743,9 @@
             "Identificadores"
           ],
           "explicacion": [
-            "El numerador de gestión (serie FV) numera el documento en Ventas. La numeración fiscal es otra: la de los registros de IVA. Está en «SERIES DE NUMERADORES DE DOCUMENTOS» (cdocnumh), en Finanzas.",
+            "El numerador de gestión (serie FV) numera el documento en Ventas. La **numeración fiscal** es otra: la de los registros de IVA. Está en «SERIES DE NUMERADORES DE DOCUMENTOS» (cdocnumh), en Finanzas.",
             "Cada serie fiscal tiene «Rotura» y «Máscara número». En las de venta la rotura lleva el año (#yy): cada año empieza un contador nuevo. Ejemplo de la demo: la serie FVN «Fact. venta» tiene el contador 026FVN y su último documento es FVN026-000006.",
-            "«Control cronológico» obliga a que número y fecha vayan en orden: no puedes emitir una factura con fecha anterior a la última. En la demo está marcado en FVN «Fact. venta»: las facturas emitidas tienen que ser correlativas, es una obligación legal.",
+            "«Control cronológico» obliga a que número y fecha vayan en orden: no puedes emitir una factura con fecha anterior a la última. En la demo está marcado en FVN «Fact. venta»: las facturas emitidas tienen que ser **correlativas, es una obligación legal**.",
             "La «Clase» de la tipología de factura («Factura completa», «Factura simplificada», «Rectificativa»…) también pasa a los registros fiscales. Tu FP{INI} hereda de FV «Factura completa»."
           ],
           "campos": [
@@ -1779,7 +1779,7 @@
               }
             },
             {
-              "texto": "Abre «Series de numeradores de documentos» y la serie FVN: «Control cronológico» marcado",
+              "texto": "Abre **«Series de numeradores de documentos»** y la serie FVN: «Control cronológico» marcado",
               "pregunta": "Quieres saber si las facturas de venta deben ir en orden de fecha. ¿Qué casilla de la serie fiscal lo dice?",
               "detalle": "Ruta: Finanzas › Maestros › Auxiliares › Identificadores (cdocnumh). Solo lees: no cambies nada.",
               "imagen": "ventas-n-69.webp",
@@ -1806,7 +1806,7 @@
             "Facturas"
           ],
           "explicacion": [
-            "La pantalla se titula «TIPOLOGÍA DE FACTURAS DE VENTAS». Copia la tipología FV «Factura de Ventas» con «Nuevo como».",
+            "La pantalla se titula **«TIPOLOGÍA DE FACTURAS DE VENTAS»**. Copia la tipología FV «Factura de Ventas» con «Nuevo como».",
             "Su «Tabla origen» es «Expediciones»: así llama el ERP a los albaranes de venta.",
             "«Condición selección» filtra qué albaranes puede facturar esta tipología. tipdoc es la columna «tipo de documento» del albarán: guarda el código de su tipología. La condición tipdoc IN ('AP{INI}','A{INI}') significa «solo los albaranes de tipología AP{INI} o A{INI}». Así tu factura sirve para los tres circuitos del curso y no recoge los albaranes de otros alumnos. Escríbela con apóstrofos rectos ('), no con comillas curvas, y con las mayúsculas y los paréntesis exactos.",
             "FV trae «Copiar líneas» en «Validar». Cámbialo a «Sí»: la factura copia sola las líneas de los albaranes. «Actualización tabla origen» «Sumando» marca en el albarán lo ya facturado.",
@@ -1935,7 +1935,9 @@
             "Albaranes"
           ],
           "explicacion": [
-            "La pantalla se titula «TIPOLOGÍA DE ALBARANES Y EXPEDICIONES DE VENTAS». Copia la tipología estándar de la demo, AV «Albarán de Ventas (Picking)», con «Nuevo como» y, en la misma ventana, cambia su «Tabla origen» de «Propuesta de movimiento» (el picking del almacén) a «Pedidos de venta». Lo demás ya viene como lo necesitas: serie AV, DISP › NSAL, asientos vacíos, «Copiar líneas» «Sí» y «Actualizar origen» «Sumando». No copies las filas con CL, CP o VD: son de otros alumnos.",
+            "La pantalla se titula «TIPOLOGÍA DE ALBARANES Y EXPEDICIONES DE VENTAS». Copia la tipología estándar de la demo, AV «Albarán de Ventas (Picking)», con «Nuevo como» y, en la misma ventana, cambia su **«Tabla origen»** de «Propuesta de movimiento» (el picking del almacén) a «Pedidos de venta».",
+            "Lo demás ya viene como lo necesitas: serie AV, DISP › NSAL, asientos vacíos, «Copiar líneas» «Sí» y «Actualizar origen» «Sumando».",
+            "No copies las filas con CL, CP o VD: son de otros alumnos.",
             "«Documento origen» es el documento del que nace este. En un albarán desde pedido, es «Pedidos de venta».",
             "«Copiar líneas» «Sí» inserta automáticamente las líneas del documento origen. Las otras opciones («Validar» y «No») las viste en «Entender los campos que encadenan los documentos».",
             "«Actualizar origen» «Sumando» actualiza la línea del pedido sumando lo servido. Así el pedido sabe qué falta por servir y puede pasar a «Servido o Facturado».",
@@ -2084,12 +2086,12 @@
             "Albaranes"
           ],
           "explicacion": [
-            "Algunas empresas contabilizan la venta al entregar, aunque la factura salga después. Así la venta entra en el mes de la entrega. El albarán apunta la venta en la 43090 «Clientes, facturas pendientes de formalizar» contra la 70000.",
-            "Para eso la tipología lleva la plantilla AV «ALBARAN DE VENTA» en «Asiento expediciones» y «Asiento albaranes», y «Datos contables» activado.",
-            "No hay en la demo un albarán propio sin origen que copiar: AV tiene origen «Propuesta de movimiento». Por la norma de este bloque, A{INI} se crea con «Nuevo › Nuevo», en blanco.",
+            "Algunas empresas **contabilizan la venta al entregar**, aunque la factura salga después. Así la venta entra en el mes de la entrega. El albarán apunta la venta en la 43090 «Clientes, facturas pendientes de formalizar» contra la 70000.",
+            "Para eso la tipología lleva la plantilla **AV «ALBARAN DE VENTA»** en «Asiento expediciones» y «Asiento albaranes», y «Datos contables» activado.",
+            "No hay en la demo un albarán propio sin origen que copiar: AV tiene origen «Propuesta de movimiento». Por la norma de este bloque, A{INI} se crea con **«Nuevo › Nuevo»**, en blanco.",
             "En el formulario en blanco, el «Tipo movimiento» de «Indicativos» viene mal puesto (lo explica el aviso de abajo): hay que corregirlo.",
-            "La factura de A{INI} es FP{INI}: su condición ya incluye A{INI}. En «Documento destino», «Tipo factura» FP{INI}.",
-            "Ojo: si el albarán contabiliza, la factura debería saldar la 43090 con la plantilla FVOA. En la demo FVOA da error, así que en «Vender del albarán a la factura» descontabilizas el albarán antes de facturar: la venta cuenta una sola vez."
+            "La factura de A{INI} es **FP{INI}**: su condición ya incluye A{INI}. En «Documento destino», «Tipo factura» FP{INI}.",
+            "Ojo: si el albarán contabiliza, la factura debería saldar la 43090 con la plantilla FVOA. En la demo FVOA da error, así que en «Vender del albarán a la factura» **descontabilizas el albarán antes de facturar**: la venta cuenta una sola vez."
           ],
           "campos": [
             {
@@ -2310,9 +2312,9 @@
             "Ofertas"
           ],
           "explicacion": [
-            "La oferta es la propuesta de precio que envías al cliente antes de que compre. No mueve stock ni contabilidad. Si el cliente la acepta, se convierte en pedido.",
-            "La pantalla es «TIPOLOGÍA DE OFERTAS DE VENTAS» (gvenofed). Copias OV «Oferta de Venta» con «Nuevo como»: no tiene «Tabla origen», como tu O{INI}.",
-            "La serie es OV, la de las ofertas. La vigencia no va en la tipología: va en cada oferta («Inicio vigencia» y «Fin vigencia»)."
+            "**La oferta** es la propuesta de precio que envías al cliente antes de que compre. No mueve stock ni contabilidad. Si el cliente la acepta, se convierte en pedido.",
+            "La pantalla es **«TIPOLOGÍA DE OFERTAS DE VENTAS»** (gvenofed). Copias OV «Oferta de Venta» con «Nuevo como»: no tiene «Tabla origen», como tu O{INI}.",
+            "La serie es OV, la de las ofertas. La vigencia **no va en la tipología: va en cada oferta** («Inicio vigencia» y «Fin vigencia»)."
           ],
           "campos": [
             {
@@ -2380,8 +2382,8 @@
             "Pedidos"
           ],
           "explicacion": [
-            "Copias POF «Pedido (con Oferta)» con «Nuevo como»: ya trae «Tabla origen» «Oferta», «Copiar línea origen» «Sí» y «Sumando».",
-            "Solo cambias el código, la descripción y el destino: en «Destinos», «Albarán ventas» pasa de AV a tu AP{INI}. Así el pedido da paso al mismo albarán que tu venta del caso.",
+            "Copias **POF «Pedido (con Oferta)»** con «Nuevo como»: ya trae «Tabla origen» «Oferta», «Copiar línea origen» «Sí» y «Sumando».",
+            "Solo cambias el código, la descripción y el destino: en «Destinos», **«Albarán ventas» pasa de AV a tu AP{INI}**. Así el pedido da paso al mismo albarán que tu venta del caso.",
             "Ojo: PV{INI} lleva tu código con PV delante. PV más tus 2 iniciales ocupa justo 4 (PVJA)."
           ],
           "campos": [
@@ -2466,9 +2468,10 @@
             "Documentos"
           ],
           "explicacion": [
-            "Como has creado las tipologías de atrás adelante, ya elegiste el «Tipo factura» del albarán y el «Albarán ventas» del pedido al crearlos. Aquí solo lo compruebas y, si falta algo, lo corriges.",
+            "Como has creado las tipologías de atrás adelante, ya elegiste el «Tipo factura» del albarán y el «Albarán ventas» del pedido al crearlos. **Aquí solo lo compruebas** y, si falta algo, lo corriges.",
             "El «Documento destino» es el documento al que da paso otro. El pedido da paso al albarán y el albarán, a la factura.",
-            "Si hay que corregirlos, se cambian en la ficha ya guardada de cada tipología y se guardan con el icono del disquete de la barra superior. Para abrir una tipología que ya existe: en la lista, pulsa su código en azul; si estás en una ficha, pasa de un registro a otro con las flechas ‹ › de la barra superior."
+            "Si hay que corregirlos, se cambian en la ficha ya guardada de cada tipología y **se guardan con el icono del disquete** de la barra superior.",
+            "Para abrir una tipología que ya existe: en la lista, pulsa su código en azul; si estás en una ficha, pasa de un registro a otro con las flechas ‹ › de la barra superior."
           ],
           "campos": [
             {
@@ -2712,7 +2715,7 @@
       "numero": 5,
       "titulo": "Vender: pedido, albarán y factura",
       "objetivo": "Harás la venta del caso a tu cliente C{INI}: 10 unidades a 20,00, del pedido a la factura de 242,00, con su asiento y su cobro pendiente.",
-      "concepto": "Vender es entregar la mercancía y cobrarla. En el ERP la venta pasa por tres documentos encadenados: el pedido (lo que el cliente te encarga), el albarán (la mercancía que sale del almacén) y la factura (el documento fiscal con el que cobras, que suma el IVA). Cada uno nace del anterior y copia sus líneas. Así el ERP sabe qué falta por servir y qué falta por facturar. Si no los encadenas bien, puedes entregar sin facturar o facturar dos veces.\n\nOjo: antes de empezar, comprueba que tienes lo que aquí se reutiliza. 1) Tu tercero y tu cliente C{INI}, con su condición de cobro (tipo de efecto R{INI} y plazo P{INI}): los comprobaste en «Preparar el cliente». 2) El artículo 13500620 «6000-2RS ISB» y el agente A01 «Agente 01»: ya existen en la demo, no se crean. 3) Las tipologías PD{INI}, AP{INI} y FP{INI}, creadas en «Configurar los documentos de venta». Si falta algo, vuelve a ese bloque: aquí no lo crees.\n\nAl contabilizar la factura, el ERP crea el asiento, con el cliente al debe y las ventas y el IVA al haber, como viste en «Preparar el cliente». También crea el vencimiento, la fecha en que el cliente debe pagarte, y con él su efecto de cobro. La cartera de cobros (en pantalla, «Cartera de efectos») es la lista de los efectos pendientes de cobrar de la empresa.\n\nEjemplo: vendes 10 unidades del artículo 13500620 a 20,00. La base imponible, el precio sin impuestos, es 200,00. El IVA del 21 % suma 42,00 y la factura es de 242,00. Los vencimientos son los que marque la condición de cobro del cliente: con la de C{INI}, dos de 121,00.\n\nEl asiento tiene tres líneas: la cuenta de cliente 43000 al debe por 242,00 (lo que te debe el cliente); la 47000 (IVA) al haber por 42,00; y la 70000 (ventas) al haber por 200,00. Debe y haber suman 242,00.\n\nPara llegar a ese asiento recorres tres pantallas, una por documento. Al final verás la cadena pedido › albarán › factura en el Docflow, que ya usaste en Compras.\n\nDos pasos van en orden fijo. En el albarán eliges primero el «Origen» (tu pedido) y después el cliente. En la factura no copias nada a mano: «conformas» el albarán, que es decirle a la factura qué albarán factura.\n\nOjo: la demo tiene dos fallos que no son tuyos. La línea del albarán se copia con el «Importe neto» mal calculado (50,00 en vez de 200,00), y la empresa no tiene domiciliación bancaria, así que la prevista del asiento puede fallar. Los corriges más adelante, en su sitio.\n\nFíjate: las capturas son de un cliente con un solo plazo (el CCP de la demo), así que muestran un único vencimiento; en tu caso salen dos. Además, son de las tipologías PDCP, APCP y FPCP de la demo, con los documentos 0PV000006, 0AV000006 y 0FV000007. Tus números serán otros: la demo es compartida. La cuenta de cliente de la captura es 43000.00CCP; la tuya es la de C{INI}.\n\nDónde: «Gestión › Ventas › Pedidos › Pedidos», «Gestión › Ventas › Albaranes › Albaranes» y «Gestión › Ventas › Facturas › Facturas».",
+      "concepto": "Vender es entregar la mercancía y cobrarla. En el ERP la venta pasa por tres documentos encadenados: **el pedido** (lo que el cliente te encarga), **el albarán** (la mercancía que sale del almacén) y **la factura** (el documento fiscal con el que cobras, que suma el IVA). Cada uno nace del anterior y copia sus líneas. Así el ERP sabe qué falta por servir y qué falta por facturar. Si no los encadenas bien, puedes entregar sin facturar o facturar dos veces.\n\nOjo: antes de empezar, **comprueba que tienes lo que aquí se reutiliza**. 1) Tu tercero y tu cliente C{INI}, con su condición de cobro (tipo de efecto R{INI} y plazo P{INI}): los comprobaste en «Preparar el cliente». 2) El artículo 13500620 «6000-2RS ISB» y el agente A01 «Agente 01»: ya existen en la demo, no se crean. 3) Las tipologías PD{INI}, AP{INI} y FP{INI}, creadas en «Configurar los documentos de venta». Si falta algo, vuelve a ese bloque: aquí no lo crees.\n\nAl contabilizar la factura, el ERP crea **el asiento**, con el cliente al debe y las ventas y el IVA al haber, como viste en «Preparar el cliente». También crea **el vencimiento**, la fecha en que el cliente debe pagarte, y con él su efecto de cobro.\n\nLa cartera de cobros (en pantalla, «Cartera de efectos») es la lista de los efectos pendientes de cobrar de la empresa.\n\nEjemplo: vendes 10 unidades del artículo 13500620 a 20,00. La base imponible, el precio sin impuestos, es 200,00. El IVA del 21 % suma 42,00 y la factura es de 242,00. Los vencimientos son los que marque la condición de cobro del cliente: con la de C{INI}, dos de 121,00.\n\nEl asiento tiene **tres líneas**: la cuenta de cliente 43000 al debe por 242,00 (lo que te debe el cliente); la 47000 (IVA) al haber por 42,00; y la 70000 (ventas) al haber por 200,00. Debe y haber suman 242,00.\n\nPara llegar a ese asiento recorres tres pantallas, una por documento. Al final verás la cadena pedido › albarán › factura en el Docflow, que ya usaste en Compras.\n\nDos pasos van en **orden fijo**. En el albarán eliges primero el «Origen» (tu pedido) y después el cliente. En la factura no copias nada a mano: «conformas» el albarán, que es decirle a la factura qué albarán factura.\n\nOjo: la demo tiene **dos fallos que no son tuyos**. La línea del albarán se copia con el «Importe neto» mal calculado (50,00 en vez de 200,00), y la empresa no tiene domiciliación bancaria, así que la prevista del asiento puede fallar. Los corriges más adelante, en su sitio.\n\nFíjate: las capturas son de un cliente con un solo plazo (el CCP de la demo), así que muestran un único vencimiento; **en tu caso salen dos**. Además, son de las tipologías PDCP, APCP y FPCP de la demo, con los documentos 0PV000006, 0AV000006 y 0FV000007. Tus números serán otros: la demo es compartida. La cuenta de cliente de la captura es 43000.00CCP; la tuya es la de C{INI}.\n\nDónde: «Gestión › Ventas › Pedidos › Pedidos», «Gestión › Ventas › Albaranes › Albaranes» y «Gestión › Ventas › Facturas › Facturas».",
       "duracionMin": 60,
       "secciones": [
         {
@@ -2726,12 +2729,12 @@
             "Pedidos"
           ],
           "explicacion": [
-            "La pantalla se titula «PEDIDOS DE VENTAS». «Nuevo» abre el formulario en una ventana, y «Guardar», abajo a la derecha, lo graba.",
-            "Con la tipología PD{INI} el campo «Origen» queda bloqueado: no hay documento origen. «Empresa» (0, «Deister Software» en la demo), «Delegación» (CENTRAL) y «Departamento» (VENTAS) vienen puestos: no los cambies.",
-            "«Almacén» es desde dónde saldrá la mercancía: «ALMACEN CENTRAL». Su código es 0 y en la lista se muestra el nombre: teclea CENTRAL y elige la fila.",
-            "Elige el «Cliente» y sal del campo con Tab. El ERP rellena la dirección, «Entregar en», el tipo de identificación, el CIF, la divisa, el «Tipo efecto» y la «Forma pago». Estos dos últimos salen de la condición de cobro del cliente.",
-            "«Agente» es quien lleva esta venta. Es obligatorio y no se rellena solo (no es el «Comercial» del cliente): elige A01 «Agente 01», que ya existe en la demo.",
-            "Al guardar, el pedido nace «Provisional» (en borrador, aún se puede cambiar) y con número. En la pestaña «Líneas» añades el artículo. Después «Validar» lo deja «Validado» (comprobado y listo para dar paso al albarán), con importe 200,00."
+            "La pantalla se titula **«PEDIDOS DE VENTAS»**. «Nuevo» abre el formulario en una ventana, y «Guardar», abajo a la derecha, lo graba.",
+            "Con la tipología PD{INI} el campo «Origen» queda bloqueado: no hay documento origen. «Empresa» (0, «Deister Software» en la demo), «Delegación» (CENTRAL) y «Departamento» (VENTAS) vienen puestos: **no los cambies**.",
+            "«Almacén» es desde dónde saldrá la mercancía: «ALMACEN CENTRAL». Su código es 0 y en la lista se muestra el nombre: **teclea CENTRAL y elige la fila**.",
+            "Elige el «Cliente» y **sal del campo con Tab**. El ERP rellena la dirección, «Entregar en», el tipo de identificación, el CIF, la divisa, el «Tipo efecto» y la «Forma pago». Estos dos últimos salen de la condición de cobro del cliente.",
+            "«Agente» es quien lleva esta venta. **Es obligatorio y no se rellena solo** (no es el «Comercial» del cliente): elige A01 «Agente 01», que ya existe en la demo.",
+            "Al guardar, el pedido nace **«Provisional»** (en borrador, aún se puede cambiar) y con número. En la pestaña «Líneas» añades el artículo. Después **«Validar»** lo deja «Validado» (comprobado y listo para dar paso al albarán), con importe 200,00."
           ],
           "campos": [
             {
@@ -2787,7 +2790,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Pedidos» y pulsa «Nuevo»",
+              "texto": "Abre **«Pedidos»** y pulsa «Nuevo»",
               "detalle": "Ruta: Gestión › Ventas › Pedidos › Pedidos. En el buscador: gvenpedh. Verás la lista «PEDIDOS DE VENTAS».",
               "imagen": "ventas-n-25.webp",
               "hotspot": {
@@ -2865,7 +2868,7 @@
               }
             },
             {
-              "texto": "Pulsa «Guardar»: la línea sale con importe 200,00",
+              "texto": "Pulsa **«Guardar»**: la línea sale con importe 200,00",
               "detalle": "En la rejilla verás 13500620 · 10,000 · UNIDAD · 20,000000 · 200,00.",
               "imagen": "ventas-n-31.webp",
               "hotspot": {
@@ -2877,7 +2880,7 @@
               }
             },
             {
-              "texto": "Pulsa «Validar»: el pedido pasa a «Validado» con importe 200,00",
+              "texto": "Pulsa **«Validar»**: el pedido pasa a «Validado» con importe 200,00",
               "detalle": "Después aparecen «Pasar a provisional», «Anular» y «Marcar como servido». En «Acciones» no hay «Generar albarán»: el albarán se crea desde su propia pantalla.",
               "imagen": "ventas-n-32.webp",
               "hotspot": {
@@ -2915,7 +2918,7 @@
             "Hazlo en este orden: primero eliges el «Origen» (tu pedido) y después el «Cliente».",
             "En «Origen» teclea 0PV: sale una lista con «Pedido», «Empresa» y «Fecha pedido». Como la demo es compartida, salen los pedidos de todos los alumnos: elige el número que apuntaste al crear tu pedido.",
             "Al guardar, las líneas se copian solas del pedido, porque «Copiar líneas» está en «Sí» en la tipología AP{INI}.",
-            "Fallo de la demo, no tuyo: la línea copiada puede traer el «Importe neto» mal calculado (50,00 en vez de 200,00, con precio 20,000000 y 10 unidades). Para obligar al ERP a recalcular, cambias un dato de la ficha de la línea y deshaces el cambio (pasos siguientes).",
+            "**Fallo de la demo, no tuyo**: la línea copiada puede traer el «Importe neto» mal calculado (50,00 en vez de 200,00, con precio 20,000000 y 10 unidades). Para obligar al ERP a recalcular, cambias un dato de la ficha de la línea y deshaces el cambio (pasos siguientes).",
             "Al validar, el albarán queda «Validado» pero no genera asiento: lo generará la factura."
           ],
           "campos": [
@@ -2952,7 +2955,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Albaranes», pulsa «Nuevo» y en «Tipo documento» elige AP{INI}",
+              "texto": "Abre **«Albaranes»**, pulsa «Nuevo» y en «Tipo documento» elige AP{INI}",
               "detalle": "Ruta: Gestión › Ventas › Albaranes › Albaranes. En el buscador: gvenalbh. «Almacén» (ALMACEN CENTRAL), «Empresa», «Delegación» y «Departamento» ya vienen puestos."
             },
             {
@@ -3041,7 +3044,7 @@
               }
             },
             {
-              "texto": "Pulsa «Validar»: el albarán pasa a «Validado» con importe 200,00",
+              "texto": "Pulsa **«Validar»**: el albarán pasa a «Validado» con importe 200,00",
               "detalle": "Quedan los botones «Acciones», «Anular», «Pasar a provisional», «No facturable» y «Nuevo». El menú «Acciones» tiene «Generar factura», «Expedir» y «Copiar». Aquí facturarás conformando el albarán desde la factura.",
               "imagen": "ventas-n-39.webp",
               "hotspot": {
@@ -3079,11 +3082,11 @@
             "Facturas"
           ],
           "explicacion": [
-            "La pantalla se titula «FACTURAS DE VENTAS». Creas la factura con la tipología FP{INI} y el cliente, y después le añades el albarán con «Albaranes de ventas a conformar».",
-            "Ese comando está en el desplegable ⌄ junto al título de la ficha. El menú tiene «Docflow», «Registros fiscales», «Albaranes de ventas a conformar» y «Desconformar Albaranes de ventas».",
-            "«Albaranes de ventas a conformar» abre una ventana con los albaranes validados y pendientes de facturar del cliente. Marcas el tuyo y pulsas «Conformar» (o «Conformar todos»).",
-            "Después de conformar, el albarán pasa a «Albaranes conformados» y su estado de documento a «Facturado». Cierra la ventana y pulsa Recargar (icono ⟳).",
-            "La factura queda «Validado» directamente, con «Base imponible» 200,00 e «Importe» 242,00. El importe lleva el IVA del 21 %: 42,00."
+            "La pantalla se titula **«FACTURAS DE VENTAS»**. Creas la factura con la tipología FP{INI} y el cliente, y después le añades el albarán con **«Albaranes de ventas a conformar»**.",
+            "Ese comando está en el desplegable ⌄ junto al título de la ficha. El menú tiene «Docflow», «Registros fiscales», **«Albaranes de ventas a conformar»** y «Desconformar Albaranes de ventas».",
+            "«Albaranes de ventas a conformar» abre una ventana con los albaranes validados y pendientes de facturar del cliente. Marcas el tuyo y pulsas **«Conformar»** (o «Conformar todos»).",
+            "Después de conformar, el albarán pasa a «Albaranes conformados» y su estado de documento a **«Facturado»**. Cierra la ventana y pulsa Recargar (icono ⟳).",
+            "La factura queda «Validado» directamente, con **«Base imponible» 200,00** e **«Importe» 242,00**. El importe lleva el IVA del 21 %: 42,00."
           ],
           "campos": [
             {
@@ -3114,7 +3117,7 @@
           ],
           "pasos": [
             {
-              "texto": "Abre «Facturas», pulsa «Nuevo», elige «Tipo documento» FP{INI} y «Cliente» C{INI} y pulsa «Guardar»",
+              "texto": "Abre **«Facturas»**, pulsa «Nuevo», elige «Tipo documento» FP{INI} y «Cliente» C{INI} y pulsa «Guardar»",
               "detalle": "Ruta: Gestión › Ventas › Facturas › Facturas. En el buscador: gvenfach. Sal del cliente con Tab. La factura nace «Provisional», con situación «Entrada» y 0,00. En la captura, 0FV000007.",
               "imagen": "ventas-n-40.webp",
               "hotspot": {
@@ -3151,7 +3154,7 @@
               }
             },
             {
-              "texto": "Pulsa «Conformar» y, en la confirmación, pulsa «Aceptar»",
+              "texto": "Pulsa **«Conformar»** y, en la confirmación, pulsa «Aceptar»",
               "detalle": "La confirmación dice «¿Estás seguro que quieres ejecutar la acción 'Conformar'?».",
               "imagen": "ventas-n-43.webp",
               "hotspot": {
@@ -3205,11 +3208,12 @@
             "Facturas"
           ],
           "explicacion": [
-            "«Contabilizar» abre una confirmación con la casilla «Prevista de Asiento Contable». Si la marcas, el ERP te enseña el asiento que generaría, sin grabarlo.",
-            "La prevista es la ventana «Esquema de Asiento Contable - Facturas ventas». Si todo está bien, el «Proceso de Apuntes» tiene tres líneas: la cuenta 43000 del cliente al debe por 242,00; la 47000 al haber por 42,00; y la 70000 al haber por 200,00.",
-            "La 43000 es lo que te debe el cliente. La 47000 recoge el IVA de la venta: el IVA repercutido, que cobras al cliente y debes ingresar a Hacienda. La 70000 «Ventas mercancías» recoge la venta, sin IVA.",
+            "«Contabilizar» abre una confirmación con la casilla **«Prevista de Asiento Contable»**. Si la marcas, el ERP te enseña el asiento que generaría, sin grabarlo.",
+            "La prevista es la ventana «Esquema de Asiento Contable - Facturas ventas». Si todo está bien, el «Proceso de Apuntes» tiene **tres líneas**: la cuenta 43000 del cliente al debe por 242,00; la 47000 al haber por 42,00; y la 70000 al haber por 200,00.",
+            "**La 43000** es lo que te debe el cliente. **La 47000** recoge el IVA de la venta: el IVA repercutido, que cobras al cliente y debes ingresar a Hacienda. **La 70000** «Ventas mercancías» recoge la venta, sin IVA.",
             "Fíjate: la demo rotula la 47000.00000 «Hacienda Pública, deudora por IVA», pero aquí guarda una deuda con Hacienda. En el plan contable español el IVA repercutido va a la 477. Es configuración de la demo: no la copies.",
-            "Para contabilizar de verdad, pulsa «Contabilizar» con la casilla desmarcada y «Aceptar». Se abre el asiento: diario DV «Ventas» (el «libro» donde se anotan las ventas), justificante AC (el tipo de justificante del asiento), banda FINALIZADO (solo el color con que se muestra un asiento ya contabilizado) y estado «Contabilizado».",
+            "Para contabilizar de verdad, pulsa **«Contabilizar» con la casilla desmarcada** y «Aceptar».",
+            "Se abre el asiento: diario DV «Ventas» (el «libro» donde se anotan las ventas), justificante AC (el tipo de justificante del asiento), banda FINALIZADO (solo el color con que se muestra un asiento ya contabilizado) y estado «Contabilizado».",
             "El asiento cuadra: Debe 242,00, Haber 242,00 y Cuadre 0,00.",
             "La factura queda «Contabilizada», con su «Fecha contabilización», y el botón pasa a ser «Descontabilizar»."
           ],
@@ -3247,7 +3251,7 @@
           ],
           "pasos": [
             {
-              "texto": "Pulsa «Contabilizar», marca la casilla «Prevista de Asiento Contable» y pulsa «Aceptar»",
+              "texto": "Pulsa **«Contabilizar»**, marca la casilla «Prevista de Asiento Contable» y pulsa «Aceptar»",
               "pregunta": "Vas a contabilizar tu factura. ¿Qué casilla marcas para ver antes el asiento sin grabarlo?",
               "detalle": "Se abre la ventana «Esquema de Asiento Contable - Facturas ventas». Si todo está bien, verás las tres líneas del asiento.",
               "imagen": "ventas-n-46.webp",
@@ -3636,7 +3640,7 @@
       "numero": 1,
       "titulo": "Vender del albarán a la factura",
       "objetivo": "Registrarás la venta de 10 unidades: su albarán, su factura de 242,00 y el cobro pendiente en la cartera.",
-      "concepto": "Aquí recorres un circuito más corto que el anterior: sin pedido, del albarán a la factura. El albarán es el papel de entrega; la factura, el documento fiscal con el que cobras al cliente y que lleva IVA. Si no registras bien los dos, el almacén no sabe qué ha salido, no cobras lo que te deben y el IVA que entregas a Hacienda sale mal.\n\nAquí no creas tipologías: reutilizas las que creaste en «Configurar los documentos de venta». El albarán es A{INI}: sin pedido y con asiento. La factura es FP{INI}, la misma de tu venta del caso. Al principio solo compruebas que están bien.\n\nContabilizar es pasar el documento a la contabilidad: genera un asiento, como en el bloque anterior. Con A{INI}, el albarán apunta la venta como pendiente de facturar: la 43090 «Clientes, facturas pendientes de formalizar» al debe contra la 70000 al haber. La factura genera el asiento con el cliente, el IVA y las ventas, y crea el vencimiento: la fecha en que el cliente debe pagarte.\n\nOjo, esto es lo importante del bloque. Si el albarán contabiliza, la factura tiene que saldar la 43090 y no volver a apuntar la venta. Eso lo hace la plantilla FVOA «FACTURA VENTA ORIGEN ALBARAN CONT. TOTAL»: lleva la 43090 al haber y anula la venta repetida en la 70000. Su asiento neto queda así: 43000 al debe por 242,00, 43090 al haber por 200,00 y 47000 al haber por 42,00. Pero en la demo FVOA da error al contabilizar, y FP{INI} usa FV, que apunta otra vez 200,00 en la 70000. Si contabilizas el albarán y la factura tal cual, las ventas suman 400,00 por una venta de 200,00 y la 43090 se queda con 200,00 para siempre. Para evitarlo, en este bloque ves el asiento del albarán y lo descontabilizas antes de facturar. «Descontabilizar» deshace el asiento del albarán; el albarán sigue Validado y se puede facturar.\n\nEjemplo: practicas con una venta igual a la de tu caso, 10 unidades a 20,00. Esas unidades no son las que compraste en Compras (ya las vendiste en el pedido): salen del stock de ALMACEN CENTRAL, que la demo comparte. La venta real de tu caso ya la hiciste en «Vender: pedido, albarán y factura»; esta es otra, sin pedido: no la sumes a la anterior. La base imponible es 10 × 20,00 = 200,00, el IVA del 21 % suma 42,00 y la factura es de 242,00. Si las hubieras comprado a 12,50 como en Compras, el margen sería 200,00 − 125,00 = 75,00.\n\nFíjate: vendes a tu cliente C{INI}. Su cuenta es su subcuenta propia, la 43000.00901 que creaste en «Dar de alta los datos básicos de contabilidad» (o la que te dio el ERP). Las capturas son de otro cliente de la demo: cambia solo el código.\n\nFíjate: tus operaciones se graban en la empresa 0 «Deister Software» de la demo. Los números de documento de los ejemplos (0AV000001, 0FV000001…) son orientativos: la demo es compartida y el ERP te dará otros.\n\nDónde: «Gestión › Ventas › Albaranes › Albaranes» y «Gestión › Ventas › Facturas › Facturas».",
+      "concepto": "Aquí recorres un circuito más corto que el anterior: **sin pedido, del albarán a la factura**. El albarán es el papel de entrega; la factura, el documento fiscal con el que cobras al cliente y que lleva IVA. Si no registras bien los dos, el almacén no sabe qué ha salido, no cobras lo que te deben y el IVA que entregas a Hacienda sale mal.\n\nAquí no creas tipologías: reutilizas las que creaste en «Configurar los documentos de venta». El albarán es A{INI}: sin pedido y con asiento. La factura es FP{INI}, la misma de tu venta del caso. Al principio solo compruebas que están bien.\n\nContabilizar es pasar el documento a la contabilidad: genera un asiento, como en el bloque anterior. Con A{INI}, el albarán apunta la venta como pendiente de facturar: la 43090 «Clientes, facturas pendientes de formalizar» al debe contra la 70000 al haber. La factura genera el asiento con el cliente, el IVA y las ventas, y crea el vencimiento: la fecha en que el cliente debe pagarte.\n\nOjo: esto es lo importante del bloque. Si el albarán contabiliza, **la factura tiene que saldar la 43090** y no volver a apuntar la venta. Eso lo hace la **plantilla FVOA** «FACTURA VENTA ORIGEN ALBARAN CONT. TOTAL»: lleva la 43090 al haber y anula la venta repetida en la 70000. Su asiento neto queda así: 43000 al debe por 242,00, 43090 al haber por 200,00 y 47000 al haber por 42,00.\n\nPero en la demo FVOA da error al contabilizar, y FP{INI} usa FV, que apunta otra vez 200,00 en la 70000. Si contabilizas el albarán y la factura tal cual, las ventas suman 400,00 por una venta de 200,00 y la 43090 se queda con 200,00 para siempre.\n\nPara evitarlo, en este bloque ves el asiento del albarán y **lo descontabilizas antes de facturar**. «Descontabilizar» deshace el asiento del albarán; el albarán sigue Validado y se puede facturar.\n\nEjemplo: practicas con una venta igual a la de tu caso, 10 unidades a 20,00. Esas unidades no son las que compraste en Compras (ya las vendiste en el pedido): salen del stock de ALMACEN CENTRAL, que la demo comparte. La venta real de tu caso ya la hiciste en «Vender: pedido, albarán y factura»; esta es otra, sin pedido: **no la sumes a la anterior**. La base imponible es 10 × 20,00 = 200,00, el IVA del 21 % suma 42,00 y la factura es de 242,00. Si las hubieras comprado a 12,50 como en Compras, el margen sería 200,00 − 125,00 = 75,00.\n\nFíjate: vendes a tu cliente C{INI}. Su cuenta es su subcuenta propia, la **43000.00901** que creaste en «Dar de alta los datos básicos de contabilidad» (o la que te dio el ERP). Las capturas son de otro cliente de la demo: cambia solo el código.\n\nFíjate: tus operaciones se graban en la empresa 0 «Deister Software» de la demo. Los números de documento de los ejemplos (0AV000001, 0FV000001…) son orientativos: la demo es compartida y el ERP te dará otros.\n\nDónde: «Gestión › Ventas › Albaranes › Albaranes» y «Gestión › Ventas › Facturas › Facturas».",
       "duracionMin": 60,
       "secciones": [
         {
@@ -3651,7 +3655,7 @@
             "Albaranes"
           ],
           "explicacion": [
-            "A{INI} la creaste en «Configurar los documentos de venta», parte «Crear la tipología de albarán A{INI}, que contabiliza». Aquí no creas nada: abres su ficha y repasas cada caja.",
+            "A{INI} la creaste en «Configurar los documentos de venta», parte «Crear la tipología de albarán A{INI}, que contabiliza». **Aquí no creas nada**: abres su ficha y repasas cada caja.",
             "Si algo no está como dice cada paso, corrígelo en la ficha y guarda con el disquete. Si A{INI} no existe, vuelve a esa parte y créala allí."
           ],
           "campos": [
@@ -3823,9 +3827,9 @@
             "Facturas"
           ],
           "explicacion": [
-            "Reutilizas FP{INI}, de «Configurar los documentos de venta». Su condición tipdoc IN ('AP{INI}','A{INI}') ya admite tus albaranes A{INI}.",
+            "Reutilizas **FP{INI}**, de «Configurar los documentos de venta». Su condición tipdoc IN ('AP{INI}','A{INI}') ya admite tus albaranes A{INI}.",
             "FP{INI} se contabiliza con FV «FACTURA DE VENTAS»: cliente al debe, IVA y ventas al haber. No toca la 43090.",
-            "La plantilla que sí salda la 43090 es FVOA «FACTURA VENTA ORIGEN ALBARAN CONT. TOTAL». En la demo da error (lo ves en el paso «Fíjate en el error que da FVOA en la demo»). Por eso FP{INI} sigue con FV.",
+            "La plantilla que sí salda la 43090 es **FVOA** «FACTURA VENTA ORIGEN ALBARAN CONT. TOTAL». En la demo da error (lo ves en el paso «Fíjate en el error que da FVOA en la demo»). Por eso FP{INI} sigue con FV.",
             "Fíjate: como en los bloques anteriores, la demo lleva el IVA repercutido a la 47000.00000 (en el plan español va a la 477). Es configuración de la demo: no la copies.",
             "La numeración de facturas debe ser correlativa por serie: es una obligación fiscal."
           ],
@@ -3919,8 +3923,8 @@
             "Registro"
           ],
           "explicacion": [
-            "Un tercero es cualquier persona o empresa con la que trabajas. Solo admite ventas si está en el Maestro de clientes.",
-            "C{INI} ya es cliente. Abre su ficha desde la lista y comprueba que sale «Activo» con divisa EUR. No pulses «Nuevo»: crearías otro cliente. Si no aparece en la lista, vuelve a «Preparar el cliente».",
+            "Un tercero es cualquier persona o empresa con la que trabajas. Solo admite ventas si está en el **Maestro de clientes**.",
+            "C{INI} ya es cliente. Abre su ficha desde la lista y comprueba que sale «Activo» con divisa EUR. **No pulses «Nuevo»**: crearías otro cliente. Si no aparece en la lista, vuelve a «Preparar el cliente».",
             "El cliente tiene pantalla propia, el «Maestro de clientes». No es una pestaña de la ficha del tercero."
           ],
           "campos": [
@@ -4025,7 +4029,7 @@
           ],
           "explicacion": [
             "El albarán es el papel de entrega: dice qué, cuánto y a quién. Todavía no es la factura.",
-            "Al crearlo queda en estado Provisional, es decir, en borrador: todavía se puede cambiar. Lo validas con el botón «Validar» de la barra superior, que lo da por bueno para que siga el circuito.",
+            "Al crearlo queda en estado Provisional, es decir, en borrador: todavía se puede cambiar. Lo validas con el botón **«Validar»** de la barra superior, que lo da por bueno para que siga el circuito.",
             "Más tarde lo conformas en la factura, es decir, pasas sus líneas a ella.",
             "Su tipología A{INI} tiene la plantilla AV: al contabilizarlo, apunta la venta como pendiente de facturar (43090)."
           ],
@@ -4145,7 +4149,7 @@
               }
             },
             {
-              "texto": "Pulsa «Guardar»: el albarán recibe el número 0AV000001. Abre su ficha con un clic en el número de fila o con «Ver registro».",
+              "texto": "Pulsa **«Guardar»**: el albarán recibe el número 0AV000001. Abre su ficha con un clic en el número de fila o con «Ver registro».",
               "detalle": "El albarán recibe su número (el tuyo puede ser otro) y queda en estado Provisional."
             },
             {
@@ -4195,8 +4199,8 @@
             "Botón «Contabilizar»"
           ],
           "explicacion": [
-            "Contabilizar es pasar el documento a la contabilidad como un asiento: líneas al Debe y al Haber que siempre cuadran.",
-            "Antes de contabilizar necesitas dos cosas. El tercero debe tener su relación contable «Clientes» (CLI), que comprobaste en «Preparar el cliente». La tipología del albarán debe tener la plantilla AV.",
+            "**Contabilizar** es pasar el documento a la contabilidad como un asiento: líneas al Debe y al Haber que siempre cuadran.",
+            "Antes de contabilizar necesitas **dos cosas**. El tercero debe tener su relación contable «Clientes» (CLI), que comprobaste en «Preparar el cliente». La tipología del albarán debe tener la plantilla AV.",
             "Ejemplo: tu albarán de 10 × 20,00 = 200,00 genera la 43090.00000 al debe por 200,00 y la 70000.00000 al haber por 200,00. Es el total del albarán, sin IVA: el IVA se apunta con la factura.",
             "Ojo: después de ver el asiento, lo descontabilizarás antes de facturar (parte siguiente). Si no, la venta contaría dos veces."
           ],
@@ -4452,7 +4456,7 @@
               }
             },
             {
-              "texto": "Pulsa «Contabilizar». En el diálogo marca la casilla «Prevista de Asiento Contable» y pulsa «Aceptar».",
+              "texto": "Pulsa **«Contabilizar»**. En el diálogo marca la casilla «Prevista de Asiento Contable» y pulsa «Aceptar».",
               "pregunta": "La factura ya tiene la línea y está validada. ¿Qué botón pulsas para generar su asiento?",
               "detalle": "Con la casilla marcada, el ERP solo te enseña el asiento que generaría. No graba nada.",
               "imagen": "ventas-d-169.webp",
@@ -4680,7 +4684,7 @@
       "numero": 2,
       "titulo": "Vender de la oferta a la factura",
       "objetivo": "Harás una venta completa, de la oferta a la factura de 133,10, y comprobarás que solo la factura se contabiliza.",
-      "concepto": "Una venta completa es como encargar un mueble. Te dan un presupuesto (la oferta), lo aceptas con un encargo (el pedido), te lo entregan con un albarán y al final llega la factura. Si el ERP no encadena bien los documentos, no sabes qué falta por entregar ni qué falta por cobrar, y puedes facturar dos veces o no facturar nada.\n\nEn Axional cada documento nace del anterior copiando sus líneas. Por eso cada tipología (el molde de cada documento, que conoces de «Conocer las tipologías de venta») tiene como origen la anterior. La tipología dice cómo se numera el documento, de dónde viene y cómo se contabiliza. Aquí no creas tipologías: reutilizas O{INI} y PV{INI}, que creaste en «Configurar los documentos de venta», y el mismo albarán AP{INI} y la misma factura FP{INI} de tu venta del caso.\n\nAquí no se contabilizan ni la oferta, ni el pedido, ni el albarán. Solo la factura genera el asiento (con cliente, IVA y ventas) y crea el vencimiento de cobro, como en tu venta del caso.\n\nEjemplo: ofreces 5 unidades a 22,00. La base imponible, el precio sin impuestos, es 110,00 y el IVA del 21 % suma 23,10. La factura total es de 133,10, que el cliente te debe.\n\nEs una venta de práctica, distinta de la de tu caso (10 × 20,00 = 200,00 más 42,00 de IVA, 242,00), que ya hiciste en «Vender: pedido, albarán y factura». Sirve para recorrer el circuito largo con oferta y pedido: no la sumes a tu caso. Como en el bloque anterior, vendes a C{INI} y su cuenta es su subcuenta propia (43000.00901); las capturas son de otro cliente.\n\nFíjate: los números de documento de los ejemplos (0AV000001, 0FV000001…) son orientativos. La demo es compartida y el ERP te dará otros. Usa siempre los tuyos.\n\nDónde: «Gestión › Ventas › Ofertas › Ofertas», y después Pedidos, Albaranes y Facturas, todos bajo «Gestión › Ventas».",
+      "concepto": "Una venta completa es **como encargar un mueble**. Te dan un presupuesto (la oferta), lo aceptas con un encargo (el pedido), te lo entregan con un albarán y al final llega la factura. Si el ERP no encadena bien los documentos, no sabes qué falta por entregar ni qué falta por cobrar, y puedes facturar dos veces o no facturar nada.\n\nEn Axional cada documento nace del anterior copiando sus líneas. Por eso cada tipología (el molde de cada documento, que conoces de «Conocer las tipologías de venta») tiene como origen la anterior. La tipología dice cómo se numera el documento, de dónde viene y cómo se contabiliza. Aquí no creas tipologías: **reutilizas O{INI} y PV{INI}**, que creaste en «Configurar los documentos de venta», y el mismo albarán AP{INI} y la misma factura FP{INI} de tu venta del caso.\n\nAquí no se contabilizan ni la oferta, ni el pedido, ni el albarán. **Solo la factura genera el asiento** (con cliente, IVA y ventas) y crea el vencimiento de cobro, como en tu venta del caso.\n\nEjemplo: ofreces 5 unidades a 22,00. La base imponible, el precio sin impuestos, es 110,00 y el IVA del 21 % suma 23,10. La factura total es de 133,10, que el cliente te debe.\n\nEs una venta de práctica, distinta de la de tu caso (10 × 20,00 = 200,00 más 42,00 de IVA, 242,00), que ya hiciste en «Vender: pedido, albarán y factura». Sirve para recorrer el circuito largo con oferta y pedido: **no la sumes a tu caso**. Como en el bloque anterior, vendes a C{INI} y su cuenta es su subcuenta propia (43000.00901); las capturas son de otro cliente.\n\nFíjate: los números de documento de los ejemplos (0AV000001, 0FV000001…) son orientativos. La demo es compartida y el ERP te dará otros. Usa siempre los tuyos.\n\nDónde: «Gestión › Ventas › Ofertas › Ofertas», y después Pedidos, Albaranes y Facturas, todos bajo «Gestión › Ventas».",
       "duracionMin": 75,
       "secciones": [
         {
@@ -4769,7 +4773,7 @@
             "Pedidos"
           ],
           "explicacion": [
-            "El pedido es el compromiso del cliente: qué quiere, cuánto y cuándo. Reserva la demanda y es lo que el almacén prepara y sirve.",
+            "**El pedido** es el compromiso del cliente: qué quiere, cuánto y cuándo. Reserva la demanda y es lo que el almacén prepara y sirve.",
             "PV{INI} la creaste en «Configurar los documentos de venta» copiando POF. Aquí solo la repasas."
           ],
           "campos": [
@@ -4874,7 +4878,7 @@
             "Albaranes"
           ],
           "explicacion": [
-            "No creas otro albarán: AP{INI} ya copia de «Pedidos de venta», da igual que el pedido venga de una oferta o no.",
+            "**No creas otro albarán**: AP{INI} ya copia de «Pedidos de venta», da igual que el pedido venga de una oferta o no.",
             "AP{INI} no se contabiliza: la venta se apunta solo con la factura."
           ],
           "campos": [
@@ -4968,10 +4972,10 @@
             "Ofertas"
           ],
           "explicacion": [
-            "La vigencia es el periodo en que el precio ofertado es válido. Si la oferta vence, ya no aparece como origen del pedido.",
+            "**La vigencia** es el periodo en que el precio ofertado es válido. Si la oferta vence, ya no aparece como origen del pedido.",
             "La adjudicación dice si el cliente la ha aceptado: Pendiente o Cursada.",
-            "Por defecto, el «Fin vigencia» es el mismo día de la oferta. Una vigencia de un solo día es poco habitual y no deja pasar la oferta a pedido al día siguiente. Por eso lo amplías hasta el 31-12-2026.",
-            "La línea de la oferta (pestaña «Líneas» › «Nuevo») lleva Artículo 13500620, Cantidad ofertada 5 y Precio 22,00. El Precio con IVA queda vacío.",
+            "Por defecto, el «Fin vigencia» es el mismo día de la oferta. Una vigencia de un solo día es poco habitual y no deja pasar la oferta a pedido al día siguiente. Por eso **lo amplías hasta el 31-12-2026**.",
+            "La línea de la oferta (pestaña «Líneas» › «Nuevo») lleva **Artículo 13500620**, **Cantidad ofertada 5** y **Precio 22,00**. El Precio con IVA queda vacío.",
             "Ejemplo: 5 × 22,00 = 110,00 de importe neto, que se calcula solo. Los grupos de campos «Agente» y «Fechas de entrega» de la línea son opcionales."
           ],
           "campos": [
@@ -5077,7 +5081,7 @@
               }
             },
             {
-              "texto": "Pulsa «Guardar»: oferta 0OV000001.",
+              "texto": "Pulsa **«Guardar»**: oferta 0OV000001.",
               "detalle": "La oferta recibe su número (en el ejemplo, 0OV000001) y queda Provisional."
             },
             {
@@ -5214,12 +5218,12 @@
               }
             },
             {
-              "texto": "Pulsa «Guardar» (en el ejemplo, pedido 0PV000002). La pestaña Líneas ya trae la línea de la oferta.",
+              "texto": "Pulsa **«Guardar»** (en el ejemplo, pedido 0PV000002). La pestaña Líneas ya trae la línea de la oferta.",
               "detalle": "La línea se copia sola (5 × 22,00 = 110,00) porque PV{INI} tiene Copiar línea origen «Sí».",
               "imagen": "ventas-d-182.webp"
             },
             {
-              "texto": "Pulsa «Validar».",
+              "texto": "Pulsa **«Validar»**.",
               "detalle": "El pedido pasa a Validado y queda listo para servirse: el almacén ya puede prepararlo."
             }
           ],
@@ -5299,7 +5303,7 @@
               "detalle": "El Agente A01 se trae del pedido."
             },
             {
-              "texto": "Pulsa «Guardar» (en el ejemplo, albarán 0AV000002). La pestaña Líneas trae la línea del pedido.",
+              "texto": "Pulsa **«Guardar»** (en el ejemplo, albarán 0AV000002). La pestaña Líneas trae la línea del pedido.",
               "detalle": "El albarán recibe su número (en el ejemplo, 0AV000002) y la línea llega copiada del pedido."
             },
             {
@@ -5321,7 +5325,7 @@
               }
             },
             {
-              "texto": "Pulsa «Validar». No aparece «Contabilizar», porque AP{INI} no tiene asientos",
+              "texto": "Pulsa **«Validar»**. No aparece «Contabilizar», porque AP{INI} no tiene asientos",
               "detalle": "Fíjate en el resultado: albarán validado por 110,00, sin botón Contabilizar.",
               "imagen": "ventas-d-186.webp"
             }
@@ -5350,7 +5354,7 @@
           "explicacion": [
             "Funciona igual que en el bloque «Vender del albarán a la factura» (Conformar y contabilizar la factura de ventas).",
             "Usas Tipo documento FP{INI}, Cliente C{INI} y dirección 0. Si la dirección no se rellena sola, sal del campo Cliente con Tab.",
-            "Lo habitual es que la ventana de conformar solo muestre albaranes validados y pendientes de facturar. Los ya facturados no vuelven a salir.",
+            "Lo habitual es que la ventana de conformar solo muestre albaranes validados y pendientes de facturar. **Los ya facturados no vuelven a salir.**",
             "Ejemplo: base 110,00 + IVA 23,10 = 133,10. El asiento pone la subcuenta de C{INI} (43000.00901) al Debe por 133,10. Al Haber van 47000.00000 por 23,10 y 70000.00000 por 110,00. Fíjate: la demo lleva el IVA repercutido a la 47000.00000 (en el plan español va a la 477). Es configuración de la demo: no la copies."
           ],
           "campos": [
@@ -5393,7 +5397,7 @@
               "imagen": "ventas-d-188.webp"
             },
             {
-              "texto": "Pulsa «Contabilizar» › «Aceptar». Se abre la ventana del asiento generado: mira su pestaña «Líneas de apuntes».",
+              "texto": "Pulsa **«Contabilizar»** › «Aceptar». Se abre la ventana del asiento generado: mira su pestaña «Líneas de apuntes».",
               "pregunta": "Has contabilizado la factura y se ha abierto el asiento. ¿Qué pestaña miras para ver sus apuntes?",
               "detalle": "Es la pestaña con los apuntes completos; la sección «Resumen de apuntes» de la pestaña «Asiento», que usaste en «Vender: pedido, albarán y factura», muestra los mismos. Apuntes: la subcuenta de C{INI} Debe 133,10 / 47000.00000 Hacienda Pública, deudora por IVA 23,10 / 70000.00000 Ventas mercancías 110,00. Debe = Haber = 133,10, cuadre 0,00. En la captura, la cuenta del cliente es la de otro tercero.",
               "imagen": "ventas-d-189.webp",

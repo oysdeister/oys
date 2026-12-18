@@ -13,3 +13,6 @@ export function redondea(n: number) {
 export function baseUrl(ruta: string) {
   return `${import.meta.env.BASE_URL}${ruta.replace(/^\//, '')}`;
 }
+
+/** Quita las marcas **…** (negrita) donde el texto se pinta sin <Glosa>: botones, atributos, examen. */
+export const sinMarcas = (s: string) => s.replace(/\*\*(.+?)\*\*/g, '$1');

@@ -50,7 +50,7 @@ let INDICE: Entrada[] | null = null;
 function indice(): Entrada[] {
   if (INDICE) return INDICE;
   const out: Entrada[] = [];
-  const add = (e: Omit<Entrada, 'nTitulo' | 'nTexto'>) => out.push({ ...e, nTitulo: sinTildes(e.titulo), nTexto: sinTildes(e.texto) });
+  const add = (e: Omit<Entrada, 'nTitulo' | 'nTexto'>) => out.push({ ...e, texto: e.texto.replace(/\*\*/g, ''), nTitulo: sinTildes(e.titulo), nTexto: sinTildes(e.texto.replace(/\*\*/g, '')) });
   MODULOS.forEach((m) => {
     const nombre = META[m.id]?.corto ?? m.titulo;
     m.ejercicios.forEach((ej) => {

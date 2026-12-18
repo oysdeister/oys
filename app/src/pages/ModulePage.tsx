@@ -3,7 +3,7 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import { META, MODULOS, getModulo } from '../content';
 import { ejercicioCompletado, useProgreso, APROBADO } from '../lib/progress';
 import { MAX_PREG, notaExamen, preguntasDe } from '../lib/examenModulo';
-import { conIni } from '../lib/texto';
+import { conIni, sinMarcas } from '../lib/texto';
 import { momentosDeModulo, seriesDeModulo } from '../content/videoSeries';
 import { VideoPrimero } from '../components/exercise/VideoPrimero';
 import { SIMS } from '../sims/registro';
@@ -150,7 +150,7 @@ export default function ModulePage() {
                       <strong>
                         {t(b.titulo)}{opc ? ' (ampliación, opcional)' : ''}
                       </strong>
-                      <span>{t(b.objetivo)}</span>
+                      <span>{sinMarcas(t(b.objetivo))}</span>
                       <span className="md-b-pasos" aria-label={`${ps.filter((x) => h[x.id]).length} de ${ps.length} pasos hechos`}>
                         {ps.map((x) => (
                           <i key={x.id} className={h[x.id] ? 'ok' : ''} title={x.label} />
