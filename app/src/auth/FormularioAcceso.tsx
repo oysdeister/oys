@@ -7,6 +7,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { useClerk } from '@clerk/react';
 import { useSignIn, useSignUp } from '@clerk/react/legacy';
+import type { SignUpResource } from '@clerk/shared/types';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { DOMINIO, PARAM_VUELTA, URL_APP, URL_VUELTA, correoPermitido, correoValido } from './config';
 import type { FaseEscena } from './EscenaAcceso';
@@ -59,11 +60,22 @@ function textoError(code: string, texto: string): string {
     case 'identifier_already_signed_in':
     case 'session_exists':
       return 'Ya tienes la sesión abierta. Recarga la página.';
+    case 'action_blocked':
+    case 'captcha_invalid':
+    case 'captcha_missing_token':
+      return 'El servicio de acceso ha bloqueado el intento por seguridad. Espera unos minutos, recarga la página y vuelve a probar.';
+    case 'requiere_password':
+      return 'El acceso está configurado para pedir contraseña y esta pantalla no la usa. Avisa a tu formador: tiene que quitar la contraseña obligatoria en Clerk.';
+    case 'faltan_campos':
+      return 'Tu cuenta está a medio crear. Pulsa «Entrar» con tu correo; si no puedes, avisa a tu formador.';
+    case 'form_password_pwned':
+    case 'form_password_length_too_short':
+      return 'El acceso pide una contraseña y esta pantalla no la usa. Avisa a tu formador.';
     case 'red':
       return 'No hay conexión con el servicio de acceso. Revisa tu red y vuelve a probar.';
     default:
       if (texto) console.warn('[acceso]', code, texto);
-      return 'Algo ha fallado. Vuelve a intentarlo y, si se repite, avisa a tu formador.';
+      return `Algo ha fallado${code ? ` (${code})` : ''}. Vuelve a intentarlo y, si se repite, avisa a tu formador con este mensaje.`;
   }
 }
 
@@ -301,6 +313,28 @@ export function FormularioAcceso({ onFase }: { onFase: (f: FaseEscena) => void }
     if (enfocar && m === 'entrar') window.setTimeout(() => correoRef.current?.focus(), 30);
   };
 
+  /** Termina un alta con el correo ya verificado: rellena nombre y apellidos si faltan; si falta otra cosa, lo dice claro */
+  const completarAlta = async (r: SignUpResource): Promise<SignUpResource> => {
+    if (r.status === 'complete') return r;
+    const faltan = r.missingFields ?? [];
+    const nombres = faltan.filter((f) => f === 'first_name' || f === 'last_name');
+    if (nombres.length && nombres.length === faltan.length && nombre.trim() && apellidos.trim()) {
+      r = await r.update({ firstName: nombre.trim(), lastName: apellidos.trim() });
+      if (r.status === 'complete') return r;
+    }
+    console.warn('[acceso] faltan campos', r.missingFields);
+    throw { code: (r.missingFields ?? []).includes('password') ? 'requiere_password' : 'faltan_campos' };
+  };
+
+  /** Entrar con código (también cuando alguien intenta crear una cuenta que ya existe) */
+  const pedirCodigoEntrada = async (c: string) => {
+    if (!signIn) throw { code: 'red' };
+    const r = await signIn.create({ identifier: c });
+    const f = r.supportedFirstFactors?.find((x) => x.strategy === 'email_code');
+    if (!f || !('emailAddressId' in f)) throw { code: 'sin_codigo' };
+    await signIn.prepareFirstFactor({ strategy: 'email_code', emailAddressId: f.emailAddressId });
+  };
+
   const enviarCodigo = async (ev?: FormEvent) => {
     ev?.preventDefault();
     if (!listo || ocupado) return;
@@ -311,16 +345,28 @@ export function FormularioAcceso({ onFase }: { onFase: (f: FaseEscena) => void }
     setAviso(null);
     setOcupado('enviar');
     try {
-      if (modo === 'entrar') {
-        const r = await signIn.create({ identifier: c });
-        const f = r.supportedFirstFactors?.find((x) => x.strategy === 'email_code');
-        if (!f || !('emailAddressId' in f)) throw { code: 'sin_codigo' };
-        await signIn.prepareFirstFactor({ strategy: 'email_code', emailAddressId: f.emailAddressId });
-      } else {
+      if (modo === 'entrar') await pedirCodigoEntrada(c);
+      else {
+        // Alta a medias de este mismo correo con el correo ya verificado: se intenta terminar sin pedir otro código
+        const previa = signUp.emailAddress?.toLowerCase() === c.toLowerCase() && signUp.verifications?.emailAddress?.status === 'verified';
+        if (previa) {
+          const r = await completarAlta(signUp);
+          await terminar(r.createdSessionId);
+          return;
+        }
         const datos = { emailAddress: c, firstName: nombre.trim(), lastName: apellidos.trim() };
-        // Si la instancia no tiene activados nombre y apellidos, se crea sin ellos
-        await signUp.create(datos).catch((e) => (codigoError(e).code === 'form_param_unknown' ? signUp.create({ emailAddress: c }) : Promise.reject(e)));
-        await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
+        try {
+          // Si la instancia no tiene activados nombre y apellidos, se crea sin ellos
+          await signUp.create(datos).catch((e) => (codigoError(e).code === 'form_param_unknown' ? signUp.create({ emailAddress: c }) : Promise.reject(e)));
+          await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
+        } catch (e) {
+          // El correo ya tiene cuenta: se pasa a «Entrar» y se manda el código de entrada
+          if (codigoError(e).code !== 'form_identifier_exists') throw e;
+          setModo('entrar');
+          await pedirCodigoEntrada(c);
+          setReenviado(false);
+          setAviso(null);
+        }
       }
       setCodigo('');
       setPaso('codigo');
@@ -369,11 +415,8 @@ export function FormularioAcceso({ onFase }: { onFase: (f: FaseEscena) => void }
         if (r.status === 'needs_second_factor') throw { code: 'segundo_factor' };
         await terminar(r.status === 'complete' ? r.createdSessionId : null);
       } else {
-        const r = await signUp.attemptEmailAddressVerification({ code: valor });
-        if (r.status !== 'complete') {
-          console.warn('[acceso] faltan campos', r.missingFields);
-          throw { code: 'faltan_campos' };
-        }
+        let r = await signUp.attemptEmailAddressVerification({ code: valor });
+        r = await completarAlta(r);
         await terminar(r.createdSessionId);
       }
     } catch (e) {
