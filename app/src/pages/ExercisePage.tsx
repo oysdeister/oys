@@ -128,7 +128,7 @@ export default function ExercisePage() {
   // Tras Guiado el «Siguiente» lleva a «De memoria», pero se puede saltar al Test
   const saltoTest = siguiente && pasoOpcional(siguiente.id) && pasos.some((x) => x.id === 'test') ? pasos.find((x) => x.id === 'test') : undefined;
   const esperar = interno && !(listo.clave === claveListo && listo.ok);
-  const queFalta = tab === 'test' ? 'Aprueba el test' : tab === 'guiado' ? 'Termina el recorrido' : 'Termina las pantallas';
+  const queFalta = tab === 'test' ? 'Aprueba el test' : tab === 'guiado' ? 'Termina el recorrido (o, si el bloque es de lectura, pulsa «Lo he leído»)' : 'Termina las pantallas';
 
   return (
     <div className="wrap bq" style={{ ['--mod' as string]: meta.color }}>

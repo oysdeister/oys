@@ -807,6 +807,7 @@
         "Sabes qué datos fiscales, bancarios y comerciales del cliente revisa un consultor, y que la cuenta de ventas sale del artículo."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"Vas a venderle al cliente CVID. Antes, mira cómo está dado de alta en la demo, sin tocar nada.","donde":"«Gestión › Maestros › Terceros › Clientes › Registro» (MAESTRO DE CLIENTES).","pasos":["Abre el maestro de clientes y localiza el cliente CVID.","Lee su nombre, su «Tipo cliente» y su «Divisa».","Sal sin guardar."],"campos":[{"etiqueta":"Nombre del cliente CVID","tipo":"opcion","opciones":["Suministros Vidal, S.L.","Tercero Claude","Maestros DC"],"esperado":"Suministros Vidal, S.L.","pista":"Es el cliente con el que se practica la venta de la empresa DIS."},{"etiqueta":"«Tipo cliente» de CVID","tipo":"opcion","opciones":["GENERAL","MOSTRADOR","EXPORTACIÓN"],"esperado":"GENERAL","pista":"Todos los clientes de la demo son del tipo GENERAL."},{"etiqueta":"«Divisa» de CVID","tipo":"opcion","opciones":["EUR","USD","GBP"],"esperado":"EUR","pista":"Columna «Divisa» de la lista: EUR."}]},
         "relacionar": [
           {
             "termino": "Tercero",
@@ -1177,6 +1178,7 @@
         "Has asignado el grupo a C{INI} y sabes que el precio sale al guardar la línea del pedido."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"Comprueba de dónde saca el precio de venta el cliente 00002.","donde":"«Gestión › Maestros › Terceros › Clientes › Registro» y «Gestión › Ventas › Maestros › Tarifas › Precios › Listas de precios».","pasos":["En el maestro de clientes, localiza el 00002 y lee la columna «Precios».","Abre «Listas de precios» y busca ese código.","Anota su descripción y su divisa. Sal sin guardar."],"campos":[{"etiqueta":"Lista de «Precios» del cliente 00002","tipo":"texto","esperado":"TV","placeholder":"Código","pista":"Columna «Precios» del maestro de clientes: TV."},{"etiqueta":"Descripción de esa lista de precios","tipo":"opcion","opciones":["Tarifa Ventas","Tarifa de venta DC","Tarifa venta OO"],"esperado":"Tarifa Ventas","pista":"En «Listas de precios», la TV se llama «Tarifa Ventas» y va en EUR."}]},
         "relacionar": [
           {
             "termino": "Tarifa de venta",
@@ -1320,7 +1322,7 @@
               }
             },
             {
-              "texto": "Abre «Facturas» y localiza FV «Factura de Ventas»: origen «Expediciones», «Sumando» y «Copiar líneas» «Validar»",
+              "texto": "Abre «Facturas» y localiza FV «Factura de Ventas»: origen «Expediciones» (así llama el ERP a los albaranes de venta), «Sumando» y «Copiar líneas» «Validar»",
               "detalle": "Ruta: Gestión › Ventas › Maestros › Documentos › Facturas (gvenfacd). Es la única factura propia de la demo. La copiarás para crear FP{INI}.",
               "imagen": "ventas-n-60.webp",
               "hotspot": {
@@ -2644,6 +2646,7 @@
         "Sabes que la factura lleva una clase fiscal y una numeración fiscal correlativa, aparte del número de gestión."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"Mira cómo está montada la tipología PED antes de crear la tuya.","donde":"«Gestión › Ventas › Maestros › Documentos › Pedidos» (TIPOLOGÍA DE PEDIDOS DE VENTAS).","pasos":["Abre la tipología de pedidos y localiza PED «Pedido (sin Oferta)».","Lee su «Serie» y su «Tabla origen».","Lee qué tipo de albarán genera (columna «Albarán ventas»). Sal sin guardar."],"campos":[{"etiqueta":"«Serie» de PED","tipo":"texto","esperado":"PV","placeholder":"Serie","pista":"Todos los pedidos de venta de la demo numeran con la serie PV."},{"etiqueta":"«Tabla origen» de PED","tipo":"opcion","opciones":["Vacía (sin origen)","Oferta","Expediciones"],"esperado":"Vacía (sin origen)","pista":"PED es el pedido sin oferta: no copia de ningún documento. El POF sí tiene «Oferta»."},{"etiqueta":"Albarán que genera PED","tipo":"opcion","opciones":["Albarán de Ventas (Picking)","Albarán venta DC desde pedido","Factura de Ventas"],"esperado":"Albarán de Ventas (Picking)","pista":"Columna «Albarán ventas»: es la tipología AV."}]},
         "relacionar": [
           {
             "termino": "Serie",
@@ -3061,7 +3064,7 @@
             },
             {
               "tipo": "nota",
-              "texto": "Stock: en Compras metiste 10 unidades del 13500620 en ALMACEN CENTRAL y este albarán las saca. En «Vender del albarán a la factura» vendes otras 10 y en «Vender de la oferta a la factura», 5: esas 15 salen del stock que la demo ya tiene en ALMACEN CENTRAL (83 unidades disponibles el 26-11-2026, compartidas por todos). Si al validar un albarán el ERP avisa de falta de stock, avisa al formador."
+              "texto": "Stock: en Compras metiste 10 unidades del 13500620 en ALMACEN CENTRAL y este albarán las saca. En «Vender del albarán a la factura» vendes otras 10 y en «Vender de la oferta a la factura», 5: esas 15 salen del stock que la demo ya tiene en ALMACEN CENTRAL (83 unidades disponibles el 26-11-2026, compartidas por todos). Si al validar un albarán el ERP avisa de falta de stock, avisa al tutor."
             }
           ]
         },
@@ -3350,7 +3353,7 @@
             "Una factura contabilizada tiene situación «Contabilizada» y un botón «Descontabilizar». Su pestaña «Vencimientos» lista los cobros pendientes: «Fecha vencimiento», «Tipo Efecto», importes, «Naturaleza»…",
             "Los vencimientos son los que marca la condición de cobro de la factura. Con la condición de C{INI} (R{INI} y P{INI}) salen dos, de 121,00 cada uno (30 y 60 días). Si cambiaste el «Tipo efecto» de la factura a EF, siguen siendo dos de 121,00, con tipo EF. La captura es de un cliente con un solo plazo: un vencimiento de 242,00, con 42,00 de IVA y «Naturaleza» «Ordinario». Allí la factura es del 25-11-2026 y vence el 28-12-2026: la fecha la calcula el ERP desde la fecha valor y puede no coincidir con tu cuenta exacta de días.",
             "Cada vencimiento vive en la «Cartera de efectos» como un efecto: Clase «Cobrar», Estado «PE» «Pendiente» y su tipo de efecto. El cobro se registra después, sobre ese efecto.",
-            "El Docflow dibuja el recorrido de la venta: «Pedidos ventas» › «Expediciones» › «Facturas ventas». Muestra el estado de cada documento: el pedido, «Servido o Facturado»; el albarán, «Facturado»; y la factura, «Validado».",
+            "El Docflow dibuja el recorrido de la venta: «Pedidos ventas» › «Expediciones» (así llama el Docflow a los albaranes) › «Facturas ventas». Muestra el estado de cada documento: el pedido, «Servido o Facturado»; el albarán, «Facturado»; y la factura, «Validado».",
             "Aunque la factura esté contabilizada, el Docflow la sigue mostrando como «Validado»."
           ],
           "campos": [
@@ -3577,6 +3580,7 @@
         "Has comprobado los vencimientos de la factura en la cartera (los que marca la condición del cliente) y el recorrido pedido › albarán › factura en el Docflow."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"El albarán de venta mueve stock entre dos cuentas logísticas. Una cuenta logística es un «cajón» de stock del almacén (por ejemplo, el stock disponible o la mercancía que ya ha salido); la tipología del albarán dice de qué cajón sale y a cuál va. Averigua cuáles usa AV y escribe solo su código, en mayúsculas (4 letras, sin la descripción).","donde":"«Gestión › Ventas › Maestros › Documentos › Albaranes» (TIPOLOGÍA DE ALBARANES Y EXPEDICIONES DE VENTAS).","pasos":["Localiza la tipología AV «Albarán de Ventas (Picking)».","Lee «Cuenta origen» y «Cuenta destino».","Sal sin guardar."],"campos":[{"etiqueta":"«Cuenta origen» de AV","tipo":"texto","esperado":"DISP","placeholder":"Código","pista":"DISP es el stock disponible: de ahí sale la mercancía."},{"etiqueta":"«Cuenta destino» de AV","tipo":"texto","esperado":"NSAL","placeholder":"Código","pista":"NSAL es la salida de stock. En el albarán de compra AC es al revés: de NSAL a DISP."}]},
         "relacionar": [
           {
             "termino": "Pedido",
@@ -4624,6 +4628,7 @@
         "Has conformado y contabilizado la factura de 242,00 y has visto su vencimiento en la cartera."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"La factura de venta y el albarán generan asiento. Mira en qué diario caen.","donde":"«Gestión › Maestros › Contabilización › Asientos» (CABECERAS ASIENTOS PROGRAMABLES).","pasos":["Abre la lista de asientos programables.","Localiza FV «FACTURA DE VENTAS» y lee su «Diario».","Localiza AV y lee su descripción. Sal sin guardar."],"campos":[{"etiqueta":"«Diario» del asiento FV","tipo":"opcion","opciones":["DV","DC","DG"],"esperado":"DV","pista":"DV es el diario de Ventas; las compras van al DC."},{"etiqueta":"Descripción del asiento AV","tipo":"opcion","opciones":["ALBARAN DE VENTA","ANTICIPO DE VENTAS","FACTURA DE VENTAS"],"esperado":"ALBARAN DE VENTA","pista":"AV es el asiento del albarán de venta; también va al diario DV."}]},
         "relacionar": [
           {
             "termino": "A{INI}",
@@ -5421,7 +5426,7 @@
             },
             {
               "tipo": "solucion",
-              "texto": "Si al contabilizar sale un error de domiciliación bancaria, haz el mismo atajo que en «Vender: pedido, albarán y factura»: «Pasar a provisional», «Tipo efecto» EF, disquete, «Validar» y vuelve a contabilizar. Si sale «fechas fuera de rango de vigencia en empresa», la fecha de la factura cae fuera de los ejercicios de la empresa 0: no lo cambies tú, avisa al formador (es configuración de la empresa, compartida por todos)."
+              "texto": "Si al contabilizar sale un error de domiciliación bancaria, haz el mismo atajo que en «Vender: pedido, albarán y factura»: «Pasar a provisional», «Tipo efecto» EF, disquete, «Validar» y vuelve a contabilizar. Si sale «fechas fuera de rango de vigencia en empresa», la fecha de la factura cae fuera de los ejercicios de la empresa 0: no lo cambies tú, avisa al tutor (es configuración de la empresa, compartida por todos)."
             },
             {
               "tipo": "nota",
@@ -5521,7 +5526,7 @@
         },
         {
           "problema": "Al contabilizar la factura sale «fechas fuera de rango de vigencia en empresa».",
-          "solucion": "La fecha de la factura cae fuera de los ejercicios contables de la empresa 0. No toques el Maestro de empresas ni los ejercicios: es configuración compartida. Avisa al formador."
+          "solucion": "La fecha de la factura cae fuera de los ejercicios contables de la empresa 0. No toques el Maestro de empresas ni los ejercicios: es configuración compartida. Avisa al tutor."
         },
         {
           "problema": "Al contabilizar la factura sale un error de domiciliación bancaria («DOMICILIACION BANCARIA DE LA EMPRESA NO ENCONTRADA.» con TF) y faltan líneas.",
@@ -5537,6 +5542,7 @@
         "Has recorrido el circuito largo con una venta de práctica de 133,10. La de tu caso sigue siendo la de 242,00."
       ],
       "actividadesConcepto": {
+        "retoWic": {"encargo":"En el circuito con oferta, comprueba cómo enlazan oferta y pedido.","donde":"«Gestión › Ventas › Maestros › Documentos › Ofertas» y «… › Pedidos».","pasos":["En la tipología de ofertas, localiza OV «Oferta de Venta» y lee su «Serie».","En la de pedidos, localiza POF «Pedido (con Oferta)».","Lee su «Actualización tabla origen». Sal sin guardar."],"campos":[{"etiqueta":"«Serie» de la oferta OV","tipo":"texto","esperado":"OV","placeholder":"Serie","pista":"Las ofertas de venta numeran con la serie OV."},{"etiqueta":"«Actualización tabla origen» de POF","tipo":"opcion","opciones":["Sumando","Restando","No actualiza"],"esperado":"Sumando","pista":"El pedido suma lo servido sobre la oferta de origen, así la oferta sabe qué se ha pedido."}]},
         "relacionar": [
           {
             "termino": "Oferta",

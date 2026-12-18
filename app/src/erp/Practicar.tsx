@@ -151,7 +151,15 @@ function Tira({ practica, ini, abierto, onAbrir, completa, onCompleta }: { pract
 export function Practicar({ ids, ini, alto }: { ids: string[]; ini: string; alto?: string }) {
   const lista = ids.map((id) => PRACTICAS.find((p) => p.id === id)).filter((p): p is Practica => !!p);
   const [actual, setActual] = useState(lista[0]?.id ?? '');
-  const [abierto, setAbierto] = useState(false);
+  // En escritorio el enunciado se ve abierto de entrada; en móvil, plegado para no tapar el ERP.
+  // Si el alumno lo oculta, se recuerda: en las visitas siguientes empieza plegado y deja el ERP entero.
+  const [abierto, setAbiertoBase] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 1024px)').matches && localStorage.getItem('pr-enunciado-oculto') !== '1');
+  const setAbierto = (v: boolean | ((x: boolean) => boolean)) =>
+    setAbiertoBase((prev) => {
+      const nuevo = typeof v === 'function' ? v(prev) : v;
+      try { localStorage.setItem('pr-enunciado-oculto', nuevo ? '0' : '1'); } catch { /* sin almacenamiento */ }
+      return nuevo;
+    });
   const pr = lista.find((p) => p.id === actual) ?? lista[0];
   const notas = useNotas();
   const caja = useRef<HTMLDivElement>(null);

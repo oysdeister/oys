@@ -1015,6 +1015,8 @@ export function parseImporte(s: string): number | null {
   let t = (s ?? '').replace(/[\s€]/g, '');
   if (!t) return null;
   if (t.includes(',')) t = t.replace(/\./g, '').replace(',', '.');
+  // Sin coma, «6.050» o «1.234.567» es punto de miles (formato español), no decimal
+  else if (/^-?\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
   const n = Number(t);
   return Number.isFinite(n) ? n : null;
 }

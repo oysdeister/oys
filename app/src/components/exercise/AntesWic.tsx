@@ -49,7 +49,7 @@ export function AntesDeEntrarWic({ ini, abierto }: { ini: string; abierto: boole
         <li><b>Buscar un registro:</b> pulsa la lupa, rellena solo lo que sepas (por ejemplo tu código) y pulsa «Ejecutar consulta».</li>
         <li><b>Ficha:</b> los datos van en pestañas. El disquete guarda; si no lo pulsas, el cambio se pierde.</li>
         <li><b>Volver a la lista:</b> no hay botón «Volver» ni «Cerrar». Pulsa el título de la pantalla en la miga de pan, arriba a la izquierda (por ejemplo «MAESTRO DE ARTÍCULOS»), y vuelves a la lista.</li>
-        <li><b>Iconos de la barra:</b> pasa el ratón por encima para ver su nombre. «Recargar» vuelve a leer los datos; «Página anterior» y «Página siguiente» pasan al registro anterior o siguiente; en la lista, la lupa «Enseñar filtros» abre la búsqueda.</li>
+        <li><b>Iconos de la barra:</b> pasa el ratón por encima (o mantén el dedo en móvil) para ver su nombre. «Recargar» vuelve a leer los datos; «Página anterior» y «Página siguiente» pasan al registro anterior o siguiente; en la lista, la lupa «Enseñar filtros» abre la búsqueda.</li>
         <li><b>Cuidado con la casilla de la fila:</b> no la marques sin querer. Si la marcas, aparece el botón «Validar»: no lo pulses.</li>
       </ul>
       <p className="small muted">
@@ -84,7 +84,7 @@ export function RecordatorioWic({ ini }: { ini?: string }) {
   const i = ini || p.alumno.ini || 'CL';
   return (
     <p className="wic-recuerda">
-      <strong>Demo real = la WIC</strong> (base «BBDD TUTORIAL», compartida y con datos de prueba). Entra con el usuario de tu tutor, trabaja en la empresa 0 y pon tus iniciales <b>{i}</b> en cada código. No toques lo que no lleve tus iniciales.{' '}
+      <strong>Demo real = la WIC, el ERP de verdad de Deister</strong> (base «BBDD TUTORIAL», compartida y con datos de prueba). Entra con el usuario de tu tutor, trabaja en la empresa 0 y pon tus iniciales <b>{i}</b> en cada código. No toques lo que no lleve tus iniciales. En los «Retos en la WIC» a veces solo miras datos de otras empresas de la demo (DIS, DC…): no grabes nada en ellas.{' '}
       <Link to={ENLACE_WIC}>Repasa «Antes de entrar en la WIC»</Link>
     </p>
   );

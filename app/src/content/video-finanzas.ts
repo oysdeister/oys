@@ -917,7 +917,7 @@ export const SERIES_FIN: SerieFin[] = [
     "id": "fin-tax-intro",
     "titulo": "Impuestos: conceptos básicos",
     "corto": "Conceptos",
-    "intro": "Qué es un impuesto, cómo se clasifica y cómo se liquida el IVA.",
+    "intro": "Qué es un impuesto, cómo se clasifica y cómo se liquida el IVA. Los ejemplos usan impuestos de Perú; en España aplican IVA e IRPF: el funcionamiento en Axional es el mismo.",
     "modulos": [
       "icon-impuestos"
     ],
@@ -950,7 +950,7 @@ export const SERIES_FIN: SerieFin[] = [
           },
           {
             "t": 503,
-            "titulo": "IGV, IVA y GST, impuestos equivalentes"
+            "titulo": "Mismo impuesto, distinto nombre: IVA en España (IGV en Perú, GST en otros países)"
           }
         ],
         "url": "https://github.com/oysdeister/oys/releases/download/video-finanzas-v1/tax-intro-cap01.mp4",
@@ -968,7 +968,7 @@ export const SERIES_FIN: SerieFin[] = [
           },
           {
             "t": 71,
-            "titulo": "SUNAT, DIAN y agencia tributaria"
+            "titulo": "Agencias tributarias: AEAT en España (SUNAT en Perú, DIAN en Colombia)"
           },
           {
             "t": 166,
@@ -1044,7 +1044,7 @@ export const SERIES_FIN: SerieFin[] = [
           },
           {
             "t": 441,
-            "titulo": "Identificación fiscal: DNI, RUC, NIF"
+            "titulo": "Identificación fiscal: NIF en España (RUC en Perú)"
           }
         ],
         "url": "https://github.com/oysdeister/oys/releases/download/video-finanzas-v1/tax-intro-cap04.mp4",
@@ -1122,7 +1122,7 @@ export const SERIES_FIN: SerieFin[] = [
           },
           {
             "t": 47,
-            "titulo": "Ejemplo: 10 cajas a 2 soles"
+            "titulo": "Ejemplo: 10 cajas a 2 soles (moneda de Perú)"
           },
           {
             "t": 104,
@@ -1206,7 +1206,7 @@ export const SERIES_FIN: SerieFin[] = [
     "id": "fin-tax-tablas",
     "titulo": "Impuestos: tablas maestras",
     "corto": "Tablas",
-    "intro": "Las tablas que deciden qué impuesto lleva cada línea de una factura.",
+    "intro": "Las tablas que deciden qué impuesto lleva cada línea de una factura. Los ejemplos usan impuestos de Perú; en España aplican IVA e IRPF: el funcionamiento en Axional es el mismo.",
     "modulos": [
       "icon-impuestos"
     ],
@@ -1405,11 +1405,11 @@ export const SERIES_FIN: SerieFin[] = [
         "escenas": [
           {
             "t": 0,
-            "titulo": "Claves de documento SUNAT"
+            "titulo": "Claves de tipo de documento (ejemplo: códigos SUNAT de Perú)"
           },
           {
             "t": 60,
-            "titulo": "Régimen del tercero y tipo de RUC"
+            "titulo": "Régimen del tercero y tipo de identificación fiscal (RUC en Perú)"
           },
           {
             "t": 208,

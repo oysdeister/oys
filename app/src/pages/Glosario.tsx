@@ -176,7 +176,7 @@ export default function Glosario() {
         <p className="g-kicker">Diccionario del curso</p>
         <h1>Glosario</h1>
         <p className="cs-lead">
-          Las palabras de finanzas y del ERP explicadas en lenguaje llano, sin dar nada por sabido. En los bloques aparecen <span className="gls-demo">subrayadas así</span>: pasa el ratón por encima o tócalas para leer qué significan.
+          Las palabras de finanzas y del ERP explicadas en lenguaje llano, sin dar nada por sabido. En los bloques aparecen <span className="gls-demo">subrayadas así</span>: tócalas o pasa el ratón por encima para leer qué significan.
         </p>
         {!vacio && (
           <p className="cs-datos">

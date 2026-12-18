@@ -29,6 +29,41 @@ export default function Articulos() {
   const extraMenu = useEnlacesCatalogo('garticul');
   const { ini, clave, ir, hacer, noDisp, aviso } = useErp();
   const db = useDb();
+  // Hooks antes de los return anticipados: siempre en el mismo orden (el componente se monta de nuevo al cambiar de clave).
+  const [borrador, setBorrador] = useState<Articulo>(() => {
+    const esAlta = clave === '__nuevo';
+    const registro = esAlta ? undefined : db.articulos.find((a) => a.codigo === clave);
+    if (esAlta) {
+      return {
+        codigo: '',
+        nombre: '',
+        unidad: 'UNIDAD',
+        familia: '',
+        tipoContable: 'VEN',
+        claveFiscal: 'SOG',
+        iva: 21,
+        precioCompra: 0,
+        estado: 'Provisional',
+        autor: ini,
+      };
+    }
+    if (registro) return { ...registro };
+    return {
+      codigo: clave ?? '',
+      nombre: '',
+      unidad: 'UNIDAD',
+      familia: '',
+      tipoContable: 'VEN',
+      claveFiscal: 'SOG',
+      iva: 21,
+      precioCompra: 0,
+      estado: 'Provisional',
+      autor: ini,
+    };
+  });
+
+  const [notaFamilia, setNotaFamilia] = useState('');
+
 
   if (clave === null) {
     // Calcular stock total por artículo para la columna
@@ -130,37 +165,6 @@ export default function Articulos() {
   const esAlta = clave === '__nuevo';
   const registro = esAlta ? undefined : db.articulos.find((a) => a.codigo === clave);
 
-  const [borrador, setBorrador] = useState<Articulo>(() => {
-    if (esAlta) {
-      return {
-        codigo: '',
-        nombre: '',
-        unidad: 'UNIDAD',
-        familia: '',
-        tipoContable: 'VEN',
-        claveFiscal: 'SOG',
-        iva: 21,
-        precioCompra: 0,
-        estado: 'Provisional',
-        autor: ini,
-      };
-    }
-    if (registro) return { ...registro };
-    return {
-      codigo: clave ?? '',
-      nombre: '',
-      unidad: 'UNIDAD',
-      familia: '',
-      tipoContable: 'VEN',
-      claveFiscal: 'SOG',
-      iva: 21,
-      precioCompra: 0,
-      estado: 'Provisional',
-      autor: ini,
-    };
-  });
-
-  const [notaFamilia, setNotaFamilia] = useState('');
 
   if (!esAlta && !registro) {
     return <p className="erp-nota">Artículo no encontrado.</p>;

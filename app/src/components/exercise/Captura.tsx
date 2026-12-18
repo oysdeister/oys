@@ -45,7 +45,7 @@ export function Captura({
   );
   return (
     <div className={`shot${ampliable ? ' shot-amp' : ''}`}>
-      {marco(false)}
+      <div className="shot-scroll">{marco(false)}</div>
       {ampliable && (
         <button type="button" className="shot-lupa" onClick={() => setGrande(true)} aria-label="Ampliar la captura" title="Ampliar la captura">
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2.2" /><path d="M15.5 15.5L21 21M10.5 7.5v6M7.5 10.5h6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
@@ -56,7 +56,7 @@ export function Captura({
         createPortal(
           <div className="shot-zoom" role="dialog" aria-modal="true" aria-label="Captura ampliada" onClick={() => setGrande(false)}>
             <div className="shot-zoom-cab" onClick={(e) => e.stopPropagation()}>
-              <span>{instruccion && <b className="shot-zoom-instr">{instruccion}</b>}{clicable ? 'Puedes hacer clic aquí mismo. Esc o «Cerrar» para volver.' : 'Esc o «Cerrar» para volver.'}</span>
+              <span>{instruccion && <b className="shot-zoom-instr">{instruccion}</b>}{clicable ? 'Puedes tocar o pulsar aquí mismo. Esc o «Cerrar» para volver.' : 'Esc o «Cerrar» para volver.'}</span>
               <button type="button" className="btn sm" onClick={() => setGrande(false)} autoFocus>Cerrar</button>
             </div>
             <div className="shot-zoom-in" onClick={(e) => e.stopPropagation()}>{marco(true)}</div>

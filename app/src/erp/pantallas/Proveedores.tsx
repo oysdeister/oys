@@ -23,6 +23,39 @@ export default function Proveedores() {
   const extraMenu = useEnlacesCatalogo('gproveed');
   const { ini, clave, ir, hacer } = useErp();
   const db = useDb();
+  // Hooks antes de los return anticipados: siempre en el mismo orden (el componente se monta de nuevo al cambiar de clave).
+  const [borrador, setBorrador] = useState<Proveedor>(() => {
+    const k = clave ?? '';
+    const esAlta = k.startsWith('__nuevo');
+    const codigo = clave;
+    if (esAlta) {
+      const propuesto = k.startsWith('__nuevo:') ? k.slice('__nuevo:'.length) : '';
+      return {
+        tercero: propuesto,
+        tipo: 'GENERAL',
+        tipoEfecto: 'TF',
+        plazoPago: '30D',
+        fechaBaja: '2099-12-31',
+        centralCompras: propuesto,
+        centralPagos: propuesto,
+        autor: ini,
+      };
+    }
+    const p = db.proveedores.find((x) => x.tercero === codigo);
+    return p
+      ? { ...p }
+      : {
+          tercero: '',
+          tipo: 'GENERAL',
+          tipoEfecto: 'TF',
+          plazoPago: '30D',
+          fechaBaja: '2099-12-31',
+          centralCompras: '',
+          centralPagos: '',
+          autor: ini,
+        };
+  });
+
 
   if (clave === null) {
     return (
@@ -62,34 +95,6 @@ export default function Proveedores() {
 
   const isTutorial = !esAlta && db.proveedores.find((p) => p.tercero === codigo)?.autor === 'TUTORIAL';
 
-  const [borrador, setBorrador] = useState<Proveedor>(() => {
-    if (esAlta) {
-      const propuesto = clave.startsWith('__nuevo:') ? clave.slice('__nuevo:'.length) : '';
-      return {
-        tercero: propuesto,
-        tipo: 'GENERAL',
-        tipoEfecto: 'TF',
-        plazoPago: '30D',
-        fechaBaja: '2099-12-31',
-        centralCompras: propuesto,
-        centralPagos: propuesto,
-        autor: ini,
-      };
-    }
-    const p = db.proveedores.find((x) => x.tercero === codigo);
-    return p
-      ? { ...p }
-      : {
-          tercero: '',
-          tipo: 'GENERAL',
-          tipoEfecto: 'TF',
-          plazoPago: '30D',
-          fechaBaja: '2099-12-31',
-          centralCompras: '',
-          centralPagos: '',
-          autor: ini,
-        };
-  });
 
   const tercero = db.terceros.find((t) => t.codigo === borrador.tercero);
   const opcionesTerceros = db.terceros

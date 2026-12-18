@@ -27,6 +27,13 @@ export default function Albaranes() {
   const extraMenu = useEnlacesCatalogo('gcomalbh');
   const db = useDb();
   const { ini, clave, ir, hacer, noDisp, aviso } = useErp();
+  // Hooks antes de los return anticipados: siempre en el mismo orden (el componente se monta de nuevo al cambiar de clave).
+  const [borrador, setBorrador] = useState<Albaran>(() => ({ ...(db.albaranes.find((a) => a.numero === clave) as Albaran) }));
+  const [tab, setTab] = useState('cabecera');
+  const [showFactura, setShowFactura] = useState(false);
+  const [facturaProveedor, setFacturaProveedor] = useState('');
+  const [seleccionados, setSeleccionados] = useState<string[]>([]);
+
 
   const albaranes = [...db.albaranes].sort((a, b) => b.numero.localeCompare(a.numero));
 
@@ -87,11 +94,6 @@ export default function Albaranes() {
   const editable = registro.estado === 'Provisional' && !isTutorial;
   const factura = facturaDeAlbaran(db, registro.numero);
 
-  const [borrador, setBorrador] = useState<Albaran>(() => ({ ...registro }));
-  const [tab, setTab] = useState('cabecera');
-  const [showFactura, setShowFactura] = useState(false);
-  const [facturaProveedor, setFacturaProveedor] = useState('');
-  const [seleccionados, setSeleccionados] = useState<string[]>([]);
 
   const dirty = JSON.stringify(borrador) !== JSON.stringify(registro);
   const tot = totales(borrador.lineas);

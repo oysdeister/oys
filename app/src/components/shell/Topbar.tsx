@@ -30,7 +30,7 @@ const SECCIONES: Record<string, string> = {
 };
 
 /** Apartados de la formación previa (pages/previa) */
-const PREVIA: Record<string, string> = { contabilidad: 'Conceptos de contabilidad general', erp: 'Qué es un ERP' };
+const PREVIA: Record<string, string> = { contabilidad: 'Contabilidad desde cero', erp: 'Introducción al ERP y al módulo de finanzas' };
 
 export function migasDe(pathname: string): Miga[] {
   const [, a, b] = pathname.split('/');

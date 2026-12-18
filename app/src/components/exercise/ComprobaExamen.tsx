@@ -32,9 +32,12 @@ export function Ordenar({ datos, t }: { datos: { pregunta: string; pasos: string
       </div>
       <div className="pl-btns cmp-btns" aria-live="polite">
         {!corregido ? (
+          <>
           <button type="button" className="btn arc" onClick={() => setCorregido(true)} disabled={!completo}>
             Comprobar
           </button>
+          {!completo && <p className="muted small">Rellena todas las respuestas para comprobar.</p>}
+          </>
         ) : (
           <>
             <p className={`cmp-res ${ok ? 'bien' : 'mal'}`}>
@@ -150,9 +153,12 @@ export function Reto({ reto, t }: { reto: RetoWic; t: (x: string) => string }) {
       </div>
       <div className="pl-btns cmp-btns" aria-live="polite">
         {!corregido ? (
+          <>
           <button type="button" className="btn arc" onClick={() => setCorregido(true)} disabled={!listo}>
             Comprobar
           </button>
+          {!listo && <p className="muted small">Rellena todas las respuestas para comprobar.</p>}
+          </>
         ) : (
           <>
             <p className={`cmp-res ${aciertos === verificables.length ? 'bien' : 'mal'}`}>

@@ -8,6 +8,13 @@ export default function Facturas() {
   const extraMenu = useEnlacesCatalogo('gcomfach');
   const { ini, clave, ir, hacer, noDisp, aviso } = useErp();
   const db = useDb();
+  // Hooks antes de los return anticipados: siempre en el mismo orden (el componente se monta de nuevo al cambiar de clave).
+  const [borrador, setBorrador] = useState(() => {
+    const r = db.facturas.find((f) => f.numero === clave);
+    return { facturaProveedor: r?.facturaProveedor ?? '', fecha: r?.fecha ?? '' };
+  });
+  const [pestana, setPestana] = useState('facturas');
+
 
   if (clave === null) {
     const filas = [...db.facturas].sort((a, b) => b.numero.localeCompare(a.numero));
@@ -54,8 +61,6 @@ export default function Facturas() {
   const editable = !esTutorial && registro.estado === 'Provisional';
   const proveedor = db.proveedores.find((p) => p.tercero === registro.proveedor);
   const tercero = db.terceros.find((t) => t.codigo === registro.proveedor);
-  const [borrador, setBorrador] = useState(() => ({ facturaProveedor: registro.facturaProveedor, fecha: registro.fecha }));
-  const [pestana, setPestana] = useState('facturas');
 
   const sinCambios = borrador.facturaProveedor === registro.facturaProveedor && borrador.fecha === registro.fecha;
   const totalFactura = totales(lineasFactura(db, registro)).total;

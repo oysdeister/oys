@@ -290,6 +290,9 @@ function VistaFicha({ obj, code, clave }: { obj: CatObjeto; code: string; clave:
     return false;
   }, [original, f]);
 
+  // Antes de cualquier return anticipado: los hooks deben llamarse siempre en el mismo orden.
+  const [tabActiva, setTabActiva] = useState(0);
+
   const foundFila = insertando ? filaNueva(obj) : filasDe(obj, gen).find((x) => x._k === clave);
   if (!insertando && !foundFila) {
     return (
@@ -457,7 +460,6 @@ function VistaFicha({ obj, code, clave }: { obj: CatObjeto; code: string; clave:
     }
   };
 
-  const [tabActiva, setTabActiva] = useState(0);
   const layoutActual = obj.lay?.[tabActiva] ?? obj.lay?.[0];
   const cajas = layoutActual?.cajas ?? [];
 

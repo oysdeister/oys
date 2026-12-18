@@ -321,7 +321,7 @@ export default function Home() {
             <Link to="/formacion/contabilidad">
               <b>1</b>
               <span>
-                <strong>Conceptos de contabilidad general</strong>
+                <strong>Contabilidad desde cero</strong>
                 <small>Debe y haber, balance, resultados y partida doble.</small>
               </span>
               <Icon name="chevron" size={16} />
@@ -331,7 +331,7 @@ export default function Home() {
             <Link to="/formacion/erp">
               <b>2</b>
               <span>
-                <strong>Qué es un ERP</strong>
+                <strong>Introducción al ERP y al módulo de finanzas</strong>
                 <small>Para qué sirve y cómo se organiza Axional.</small>
               </span>
               <Icon name="chevron" size={16} />

@@ -42,7 +42,7 @@ export const GUIAS: Record<SlugPrevia, InfoGuia> = {
   contabilidad: {
     slug: 'contabilidad',
     orden: 1,
-    titulo: 'Conceptos de contabilidad general',
+    titulo: 'Contabilidad desde cero',
     guia: 'Contabilidad desde cero',
     resumen:
       'Ganar dinero y tener dinero, ingresos y gastos, cobros y pagos, balance, pérdidas y ganancias, cuentas del PGC, partida doble, amortización, cierres y ratios. Con ejemplos sencillos y pantallas reales del ERP.',
@@ -53,7 +53,7 @@ export const GUIAS: Record<SlugPrevia, InfoGuia> = {
   erp: {
     slug: 'erp',
     orden: 2,
-    titulo: 'Qué es un ERP',
+    titulo: 'Introducción al ERP y al módulo de finanzas',
     guia: 'Introducción al ERP y al módulo de finanzas',
     resumen:
       'Qué es un ERP y por qué se usa, el mapa de módulos de Axional, datos maestros, circuitos de compras y ventas, del documento al asiento y cada parte del módulo de finanzas.',

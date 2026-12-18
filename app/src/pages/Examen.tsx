@@ -116,7 +116,7 @@ function Portada({ actual, onEmpezar }: { actual: EstadoExamen | null; onEmpezar
           <h2>Cómo funciona</h2>
           <ol className="ex-reglas">
             <li>
-              <b>Teoría.</b> {NUM_TEORIA} preguntas con {MIN_TEORIA} minutos, sorteadas de un banco de {banco.tests + banco.clic + banco.video + banco.criterio + banco.otras}. Hay test, «¿dónde harías clic?» sobre capturas reales de Axional, circuitos que ordenar, parejas que relacionar, datos que calcular y una pregunta de cada capítulo del vídeo de compras. Cubre los seis manuales, tesorería y los módulos de finanzas. Puedes ir adelante y atrás; no verás si aciertas hasta el final. Vale el 30 %.
+              <b>Teoría.</b> {NUM_TEORIA} preguntas con {MIN_TEORIA} minutos, sorteadas de un banco de {banco.tests + banco.clic + banco.video + banco.criterio + banco.otras}. Hay test, «¿dónde harías clic?» sobre capturas reales de Axional, circuitos que ordenar, parejas que relacionar, datos que calcular y una pregunta de cada capítulo del vídeo de compras (la pregunta describe la escena: no tienes que volver a verlo). Cubre lo que has visto en los módulos del curso, de Fundamentos a Activos. Puedes ir adelante y atrás; no verás si aciertas hasta el final. Vale el 30 %.
             </li>
             <li>
               <b>Práctica.</b> {NUM_TAREAS} encargos encadenados que haces de verdad en la Demo real (base TUTORIAL). Al terminar cada uno anotas aquí lo que ves en pantalla: números de documento, importes, cuentas y estados. Vale el 70 %.
@@ -125,7 +125,7 @@ function Portada({ actual, onEmpezar }: { actual: EstadoExamen | null; onEmpezar
               <b>Tus datos son únicos.</b> Proveedor <code className="k">T{ini}EX</code>, cliente <code className="k">C{ini}EX</code> y un código de examen que pondrás en la «Referencia» del pedido, en «Factura proveedor» y en el «Documento» del asiento. Las cantidades y los precios solo los tienes tú.
             </li>
             <li>
-              <b>De memoria.</b> Durante el examen se ocultan la navegación y las ayudas. No abras los manuales ni los vídeos.
+              <b>De memoria.</b> Durante el examen se ocultan la navegación y las ayudas. No abras los módulos, los manuales ni los vídeos: las preguntas de vídeo se responden con lo que recuerdes.
             </li>
             <li>
               <b>Aprobado.</b> Un 80 % en la teoría y un 80 % en la práctica. La coherencia de tu cadena de documentos también puntúa.
@@ -722,7 +722,7 @@ function ResultadoVista({ ex, onNuevo }: { ex: EstadoExamen; onNuevo: () => void
   const d = (s: number) => (reducir ? 0 : s);
   useArriba();
 
-  // Al entregar, el acta se manda sola al correo del formador (una vez por examen).
+  // Al entregar, el acta se manda sola al correo del tutor (una vez por examen).
   const [enviando, setEnviando] = useState(false);
   const enviado = ex.envio?.ok === true;
   const intentado = useRef(false);
@@ -789,10 +789,10 @@ function ResultadoVista({ ex, onNuevo }: { ex: EstadoExamen; onNuevo: () => void
       <section className={`sheet pad ex-envio ${enviado ? 'ok' : ''}`} aria-live="polite">
         {enviado ? (
           <p>
-            <b>Examen enviado a tu formador</b> con tu usuario «{ex.alumno.usuario || ex.alumno.nombre}».
+            <b>Examen enviado a tu tutor</b> con tu usuario «{ex.alumno.usuario || ex.alumno.nombre}».
           </p>
         ) : enviando ? (
-          <p>Enviando tu examen a tu formador…</p>
+          <p>Enviando tu examen a tu tutor…</p>
         ) : ex.envio ? (
           <>
             <p>
@@ -872,7 +872,7 @@ function ResultadoVista({ ex, onNuevo }: { ex: EstadoExamen; onNuevo: () => void
               <summary>
                 <h3>Acta de este intento</h3>
               </summary>
-              <p className="muted small">No sirve para el certificado, pero le cuenta a tu formador qué registraste en Axional. Pásasela si quieres que lo revise contigo.</p>
+              <p className="muted small">No sirve para el certificado, pero le cuenta a tu tutor qué registraste en Axional. Pásasela si quieres que lo revise contigo.</p>
               <ActaBloque texto={texto} codigo={ex.codigo} json={() => JSON.stringify(acta, null, 2)} etiqueta="Acta de este intento" filas={7} />
             </details>
           </div>

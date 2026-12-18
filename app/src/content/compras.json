@@ -58,7 +58,7 @@
    "id": "maestros-2",
    "numero": 1,
    "titulo": "Dar de alta los datos básicos de gestión",
-   "objetivo": "Darás de alta lo que hace falta para comprar y vender con stock: tu cliente C{INI}, un artículo, su proveedor, un almacén y una cuenta logística.",
+   "objetivo": "Darás de alta lo que hace falta para comprar y vender con stock: la ficha de cliente de tu tercero C{INI} (el tercero ya lo creaste en Contabilidad básica), el artículo de práctica ROD{INI} con el proveedor de la demo 00001 que lo sirve, un almacén y una cuenta logística. Tu proveedor T{INI} lo creas en el bloque siguiente.",
    "concepto": "Los datos básicos de gestión son las fichas que Compras y Ventas necesitan además de las contables: el cliente, el artículo, su proveedor y el almacén. Como los maestros de Contabilidad básica, se crean una vez y se reutilizan en muchos documentos. Es como montar una tienda: además de la cuenta del banco, necesitas el producto, el proveedor que te lo trae y la estantería donde guardarlo. Si faltan o están mal, el ERP no puede mover el stock y los documentos dan error.\n\nPrimero das de alta como cliente, en Gestión, al tercero C{INI} que creaste en Contabilidad básica. Es a quien venderás en Ventas, y aquí le asignas cómo te pagará.\n\nEjemplo: C{INI} te paga con el tipo de efecto R{INI}, un recibo domiciliado, y el plazo P{INI}: 50 % a 30 días y 50 % a 60 días. Una venta de 242,00 le deja dos efectos de cobro de 121,00.\n\nDespués pasas a lo físico. Creas un artículo con control de stock, es decir, con recuento de las existencias del almacén, y le asignas su proveedor habitual. Luego creas el almacén donde se guarda y una cuenta logística: un apartado dentro del almacén (stock disponible, en control de calidad, reservado…). Cada movimiento pasa stock de una cuenta logística a otra.\n\nOjo: pedidos, albaranes y movimientos de stock heredan estos datos. Si el almacén no tiene delegación y departamento, o el artículo no tiene familia, los movimientos darán error.\n\nDónde: el cliente, el artículo y su proveedor, en «Gestión › Maestros»; el almacén y la cuenta logística, en «Gestión › Logística › Maestros».",
    "duracionMin": 60,
    "secciones": [
@@ -1381,7 +1381,7 @@
       },
       {
        "tipo": "solucion",
-       "texto": "Comprueba que la línea lleva el 13500620 y que su «Tipo contable» es PRODUCTO (PROD), en la sección «Contabilidad». No lo cambies: la demo es compartida. Si aun así sale el error, avisa al formador."
+       "texto": "Comprueba que la línea lleva el 13500620 y que su «Tipo contable» es PRODUCTO (PROD), en la sección «Contabilidad». No lo cambies: la demo es compartida. Si aun así sale el error, avisa al tutor."
       },
       {
        "tipo": "nota",
@@ -1501,7 +1501,7 @@
     },
     {
      "problema": "Al contabilizar la factura sale «… tipcon [VEN] cuenta no definida».",
-     "solucion": "Comprueba que compras el 13500620 y que su «Tipo contable» es PRODUCTO (PROD), en la sección «Contabilidad». No lo cambies. Si es así y el error sigue, avisa al formador."
+     "solucion": "Comprueba que compras el 13500620 y que su «Tipo contable» es PRODUCTO (PROD), en la sección «Contabilidad». No lo cambies. Si es así y el error sigue, avisa al tutor."
     },
     {
      "problema": "Al guardar los datos bancarios sale «Las siguientes restricciones de verificación fallaron: Entidad y cuenta bancaria, ambos nulos o no nulos».",
@@ -4161,6 +4161,7 @@
     "Has creado el pedido de tipo PC{INI} con tu oferta como origen."
    ],
    "actividadesConcepto": {
+        "retoWic": {"encargo":"Comprueba de dónde copia el pedido de compra con oferta.","donde":"«Gestión › Compras › Maestros › Documentos › Pedidos».","pasos":["Localiza PCOF «PEDIDO COMPRA ORIGEN OFERTA».","Lee su «Serie» y su «Tabla origen».","Sal sin guardar."],"campos":[{"etiqueta":"«Serie» de PCOF","tipo":"texto","esperado":"PC","placeholder":"Serie","pista":"Los pedidos de compra numeran con la serie PC."},{"etiqueta":"«Tabla origen» de PCOF","tipo":"opcion","opciones":["Oferta compras","Solicitud compras","Vacía"],"esperado":"Oferta compras","pista":"PCSO copia de «Solicitud compras»; PC no tiene origen."}]},
     "relacionar": [
      {
       "termino": "Oferta",
@@ -4464,6 +4465,7 @@
     "Has comprobado en el «Stock global» que el artículo 13500620 tiene 10 unidades más."
    ],
    "actividadesConcepto": {
+        "retoWic": {"encargo":"El albarán de compra mueve stock entre dos cuentas logísticas. Averigua cuáles.","donde":"«Gestión › Compras › Maestros › Documentos › Albaranes».","pasos":["Localiza la tipología ACPC «ALBARAN COMPRA ORIGEN PEDIDO».","Lee «Cuenta origen» y «Cuenta destino».","Sal sin guardar."],"campos":[{"etiqueta":"«Cuenta origen» de ACPC","tipo":"texto","esperado":"NSAL","placeholder":"Código","pista":"La mercancía entra desde fuera del almacén (NSAL)."},{"etiqueta":"«Cuenta destino» de ACPC","tipo":"texto","esperado":"DISP","placeholder":"Código","pista":"Y queda en stock disponible. En ventas es al revés."}]},
     "relacionar": [
      {
       "termino": "Albarán",
@@ -4813,7 +4815,7 @@
       },
       {
        "campo": "B · Generar factura desde el albarán",
-       "significado": "El albarán ya está contabilizado. «Acciones › Generar factura» crea la factura y su asiento salda la 40090.",
+       "significado": "El albarán ya está contabilizado. «Acciones › Generar factura» crea la factura y su asiento salda la 40090 (Proveedores, facturas pendientes de recibir: la cuenta puente que abrió el albarán en «Contabilizar el albarán» y que la factura deja a 0).",
        "ejemplo": "Asiento de 5 líneas; con el albarán, 60000 D 125,00 · 47200 D 26,25 · 40000 H 151,25 · 40090 a 0"
       },
       {
@@ -5008,7 +5010,7 @@
       "El botón «Contabilizar» (morado) está en la barra superior de la ficha. Para contabilizar hacen falta tres cosas: la relación contable del tercero, la cuenta bancaria si pagas por transferencia y un tipo contable de compras en el artículo.",
       "La prevista es una simulación: marcas «Prevista de Asiento Contable» y el ERP te enseña el asiento que haría. Si algo lo impide, te enseña el error. No graba nada.",
       "La cuenta de compras de la línea sale de las relaciones contables. Se combinan el tipo de asiento, el tipo de línea, la relación y el Tipo contable del artículo.",
-      "Fíjate: en la demo el IVA soportado va a la 47200.00000, que el plan de la demo rotula «HP, IVA exento». En el Plan General Contable es la 472 «Hacienda Pública, IVA soportado».",
+      "Fíjate: en la demo el IVA soportado va a la 47200.00000, que el plan de la demo rotula «HP, IVA exento». El rótulo engaña: ahí no hay nada exento, la demo recoge el IVA soportado de tus compras, el que luego restas a Hacienda. En el Plan General Contable es la 472 «Hacienda Pública, IVA soportado» (y el repercutido, la 477). Es configuración de la demo: no la copies.",
       "Para ver el recorrido de la factura usa Docflow, el mapa de documentos enlazados: desplegable (⌄) junto a la estrella del título › «Docflow». Muestra el albarán del que viene y, si nació de un pedido, el pedido y la oferta."
      ],
      "campos": [
@@ -5063,7 +5065,7 @@
       {
        "texto": "En ese caso, comprueba que el artículo de la línea es el 13500620 y que su Tipo contable es PRODUCTO (PROD). No lo cambies",
        "pregunta": "Ha salido el error «tipcon [VEN]» y has abierto la ficha del artículo. ¿Dónde compruebas el dato que lo causa?",
-       "detalle": "Si la línea lleva otro artículo, pasa la factura a provisional y corrige la línea al 13500620. Si ya es el 13500620 y sale el error, avisa al formador: la demo es compartida y nadie debe cambiar el artículo. La ficha del artículo y su «Tipo contable» los tienes en «Dar de alta el proveedor y el artículo», parte «Artículo que vas a comprar»."
+       "detalle": "Si la línea lleva otro artículo, pasa la factura a provisional y corrige la línea al 13500620. Si ya es el 13500620 y sale el error, avisa al tutor: la demo es compartida y nadie debe cambiar el artículo. La ficha del artículo y su «Tipo contable» los tienes en «Dar de alta el proveedor y el artículo», parte «Artículo que vas a comprar»."
       },
       {
        "texto": "Fíjate en la prevista del asiento: despliega la fila con la flecha ⌄",
@@ -5132,7 +5134,7 @@
       },
       {
        "tipo": "solucion",
-       "texto": "Revisa que la línea lleva el 13500620 y que su Tipo contable es PRODUCTO (PROD) (Gestión › Maestros › Artículos, sección Contabilidad). No lo cambies: la demo es compartida. Si la línea lleva otro artículo, corrígela; si ya es el 13500620, avisa al formador."
+       "texto": "Revisa que la línea lleva el 13500620 y que su Tipo contable es PRODUCTO (PROD) (Gestión › Maestros › Artículos, sección Contabilidad). No lo cambies: la demo es compartida. Si la línea lleva otro artículo, corrígela; si ya es el 13500620, avisa al tutor."
       },
       {
        "tipo": "nota",
@@ -5144,7 +5146,7 @@
       },
       {
        "tipo": "nota",
-       "texto": "Cuando acabes el módulo, haz las prácticas del documento «Ejercicios Gestión de Compras» que te dará tu formador. Son parecidos a la práctica, pero no iguales."
+       "texto": "Cuando acabes el módulo, haz las prácticas del documento «Ejercicios Gestión de Compras» que te dará tu tutor. Son parecidos a la práctica, pero no iguales."
       }
      ]
     }
@@ -5216,7 +5218,7 @@
     },
     {
      "problema": "«gcomfach [15]: tipast [FC] tipcta [L] relaci [M] tiprel [] tipcon [VEN] cuenta no definida».",
-     "solucion": "Revisa que el artículo es el 13500620 y que su Tipo contable es PRODUCTO (PROD), en Gestión › Maestros › Artículos, sección Contabilidad. No lo cambies. Si la línea lleva otro artículo, corrígela; si ya es el 13500620, avisa al formador."
+     "solucion": "Revisa que el artículo es el 13500620 y que su Tipo contable es PRODUCTO (PROD), en Gestión › Maestros › Artículos, sección Contabilidad. No lo cambies. Si la línea lleva otro artículo, corrígela; si ya es el 13500620, avisa al tutor."
     },
     {
      "problema": "Errores de fechas de la empresa o del periodo contable al contabilizar.",
@@ -5884,7 +5886,7 @@
       },
       {
        "tipo": "solucion",
-       "texto": "Hace falta enlazar el abono con la factura corregida (documento rectificado). Solo en esta demo no se puede hacer: en una base completa ese enlace permite copiar las líneas. Si lo necesitas, avisa al formador."
+       "texto": "Hace falta enlazar el abono con la factura corregida (documento rectificado). Solo en esta demo no se puede hacer: en una base completa ese enlace permite copiar las líneas. Si lo necesitas, avisa al tutor."
       },
       {
        "tipo": "nota",

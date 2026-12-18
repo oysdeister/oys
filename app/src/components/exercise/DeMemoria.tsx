@@ -119,7 +119,7 @@ function DondeClic({ pasos, modulo, ini, onListo }: { pasos: PasoPlano[]; modulo
         <p className="pl-swipe">Desliza la captura a los lados para verla entera.</p>
       </div>
       <p className="pl-fb" aria-live="polite">
-        {res === 'nada' && intentos === 0 && 'Haz clic en la captura donde lo harías en el ERP. Esta vez no hay marca.'}
+        {res === 'nada' && intentos === 0 && 'Toca o pulsa en la captura donde lo harías en el ERP. Esta vez no hay marca.'}
         {res === 'nada' && intentos === 1 && 'No es ahí. Te queda un intento.'}
         {res === 'bien' && (intentos === 0 ? 'Correcto, a la primera.' : 'Correcto.')}
         {res === 'revelado' && h && `Era aquí: «${h.etiqueta}». Fíjate y continúa.`}

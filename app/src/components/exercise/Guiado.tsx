@@ -241,7 +241,7 @@ export function Guiado({ ej, modulo, ini, onListo }: { ej: Ejercicio; modulo: st
             )}
             <Fallos marcas={marcas} />
           </Captura>
-          {conClic && <p className="pl-swipe">Desliza la captura a los lados para verla entera.</p>}
+          {conClic && <p className="pl-swipe">{h?.etiqueta ? <>Busca «{h.etiqueta}». </> : null}Desliza la captura a los lados para verla entera.</p>}
         </div>
       ) : imgRef ? (
         <div className="pl-shot pl-shot-ref" key={i}>
@@ -268,7 +268,7 @@ export function Guiado({ ej, modulo, ini, onListo }: { ej: Ejercicio; modulo: st
         {fase === 'acierto' && 'Correcto.'}
         {fase === 'jugando' && conClic && !hecho && fallos === 1 && `Ahí no. Busca «${h!.etiqueta}», dentro del recuadro.`}
         {fase === 'jugando' && conClic && !hecho && fallos >= 2 && `Pista: «${h!.etiqueta}» está resaltado en la captura.`}
-        {fase === 'jugando' && conClic && !hecho && fallos === 0 && 'Haz clic en la captura, donde lo harías en el ERP.'}
+        {fase === 'jugando' && conClic && !hecho && fallos === 0 && 'Toca o pulsa en la captura, donde lo harías en el ERP.'}
       </p>
 
       <div className="pl-btns">

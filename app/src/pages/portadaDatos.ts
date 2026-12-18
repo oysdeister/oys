@@ -65,7 +65,7 @@ export const FICHAS: Record<string, FichaModulo> = {
       'Contabilizar la factura y ver su asiento y el vencimiento en la cartera de cobros.',
     ],
     circuito: [
-      { t: 'Cliente y precios', d: 'Tu cliente ya sabe cómo te paga y a qué precio le vendes: el pedido lo propone solo.', ej: 'C{INI} · R{INI} + P{INI} · lista LV{INI}: 20,00' },
+      { t: 'Cliente y precios', d: 'Tu cliente ya sabe cómo te paga y a qué precio le vendes: el pedido lo propone solo.', ej: 'Tu cliente C{INI} (tercero y ficha de cliente) · R{INI} + P{INI} · lista LV{INI}: 20,00' },
       { t: 'Pedido', d: 'Lo que el cliente te encarga.', ej: 'PD{INI} · 10 × 20,00 = 200,00' },
       { t: 'Albarán', d: 'La mercancía sale del almacén. Copia las líneas del pedido y no genera asiento.', ej: 'AP{INI} · 200,00' },
       { t: 'Factura', d: 'Lo que le cobras. Se conforma con el albarán y suma el IVA.', ej: 'FP{INI} · 200,00 + IVA 42,00 = 242,00' },
@@ -158,7 +158,7 @@ export const FICHAS: Record<string, FichaModulo> = {
   },
   'icon-impuestos': {
     frase: 'Este módulo explica cómo calcula el ERP el IVA de cada factura y cómo se declara a Hacienda. Empiezas por el IVA desde cero y terminas en la liquidación del trimestre.',
-    recorrido: 'Del IVA en llano a la declaración',
+    recorrido: 'Del IVA paso a paso a la declaración',
     aprendes: [
       'Calcular IVA repercutido, soportado y la liquidación con ejemplos.',
       'Leer y probar las reglas que deciden el impuesto de una línea.',
@@ -175,7 +175,7 @@ export const FICHAS: Record<string, FichaModulo> = {
   },
   'icon-activos': {
     frase: 'Este módulo explica cómo controla el ERP lo que la empresa compra para usar varios años, como un ordenador o una máquina. Aprendes a amortizarlo, lo ordenas en bienes, elementos y componentes y ves cómo nace desde una factura de compra.',
-    recorrido: 'De la amortización en llano a la baja o venta',
+    recorrido: 'De la amortización paso a paso a la baja o venta',
     aprendes: [
       'Calcular amortización, valor neto contable y resultado de una venta.',
       'Configurar maestros y crear activos desde la factura de compra.',

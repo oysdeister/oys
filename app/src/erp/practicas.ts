@@ -443,8 +443,8 @@ export const PRACTICAS_FINANZAS: Practica[] = [
     pantalla: 'asientos',
     enunciado: [
       'Abre Finanzas › Contabilidad General › Diario contable › Asientos › Asientos y pulsa «Nuevo».',
-      'Diario GEN y documento ALQ-{INI}. Añade el apunte 62100.00000 al debe por 500,00 con el concepto «Alquiler {INI}».',
-      'Añade el apunte 57200.00000 al haber por 500,00 con el mismo concepto y guarda.',
+      'Diario GEN y documento ALQ-{INI}. (El ERP de práctica solo trae los diarios GEN, COM, TES y VEN: tu diario {INI} existe solo en la WIC, así que aquí usas GEN, el general.) Añade el apunte 62100.00000 (Arrendamientos: el gasto del alquiler) al debe por 500,00 con el concepto «Alquiler {INI}».',
+      'Añade el apunte 57200.00000 (Bancos: de ahí sale el pago) al haber por 500,00 con el mismo concepto y guarda.',
       'Mira la sección Cuadre: la diferencia debe ser 0. Pulsa «Finalizar».',
       'Prueba a pulsar «Abrir a provisional» y vuelve a «Finalizar»: así se corrige un asiento manual.',
     ],
