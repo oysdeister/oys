@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import type { Hotspot, Seccion } from '../../types';
 import { idModulo, imgSrc, META } from '../../content';
-import { posCampo } from '../../content/camposPos';
+import { ocrAlDia, posCampo } from '../../content/camposPos';
 import { conIni } from '../../lib/texto';
 import { Icon } from '../Icon';
 import './campos.css';
@@ -144,6 +144,9 @@ function compactar(lista: (Loc | null)[], vistas: Vista[], asp: Record<string, n
   return lista;
 }
 
+/** Nombre de la captura sin extensión ni carpeta (maestros-n-02.webp = maestros-n-02.jpg). */
+const sinExt = (f: string) => f.replace(/^.*\//, '').replace(/\.[a-z0-9]+$/i, '').toLowerCase();
+
 /** Nombre del campo sin el asterisco de obligatorio. */
 const limpio = (campo: string) => campo.replace(/\s*\*\s*$/, '');
 
@@ -191,12 +194,17 @@ export function CapturaCampos({ s, modulo, ini }: { s: Seccion; modulo: string; 
 
   /** Para cada fila: dónde se ve su campo. Primero la posición por OCR; si no, el hotspot de un paso. */
   const locs = useMemo<(Loc | null)[]>(() => {
+    const ocrFiable = ocrAlDia(s.id, s.campos.length);
     const base = s.campos.map((c, i): Omit<Loc, 'px' | 'py'> | null => {
-      const p = posCampo(s.id, i);
-      if (p) {
-        const vi = vistas.findIndex((v) => v.imagen === p.imagen);
+      // 1) Posición por OCR (campos-pos.json). Va por ÍNDICE de fila: si alguien añade, quita o reordena campos
+      //    sin regenerar el OCR, apuntaría a otro campo. Por eso se descarta la sección entera si el OCR tiene
+      //    filas que ya no existen, y solo se usa si la captura sigue en esta parte (sin mirar la extensión).
+      const p = ocrFiable ? posCampo(s.id, i) : undefined;
+      if (p && p.w > 0 && p.h > 0 && p.x >= 0 && p.y >= 0 && p.x + p.w <= 100.5 && p.y + p.h <= 100.5) {
+        const vi = vistas.findIndex((v) => sinExt(v.imagen) === sinExt(p.imagen));
         if (vi >= 0) return { vi, caja: { x: p.x, y: p.y, w: p.w, h: p.h } };
       }
+      // 2) Hotspot de un paso cuya etiqueta nombra el campo.
       for (let vi = 0; vi < vistas.length; vi++) {
         const h = vistas[vi].hotspots.find((x) => casa(c.campo, x.etiqueta) && !compuesto(c.campo, x.etiqueta));
         if (h) return { vi, caja: { x: h.x, y: h.y, w: h.w, h: h.h } };
@@ -461,7 +469,15 @@ export function CapturaCampos({ s, modulo, ini }: { s: Seccion; modulo: string; 
             <span>Ejemplo</span> <b>{t(c.ejemplo)}</b>
           </p>
         )}
-        {!visto && vistas.length > 0 && <p className="ccx-nota">Este campo no sale en la captura.</p>}
+        {!visto && vistas.length > 0 && (
+          <p className="ccx-nota">
+            {locs[activa!]
+              ? vistas.length > 1
+                ? `Este campo está marcado en la captura ${locs[activa!]!.vi + 1} de esta parte.`
+                : 'Este campo está marcado en la otra captura de esta parte.'
+              : 'Este campo no está marcado con un número en la captura: búscalo por su nombre.'}
+          </p>
+        )}
         <div className="ccx-nav">
           <button type="button" className="ccx-btn" onClick={() => mover(-1)} aria-label="Campo anterior">
             <Icon name="atras" size={18} />

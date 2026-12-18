@@ -804,12 +804,6 @@ export const MOMENTOS_SECCION: Record<string, MomentoVideo[]> = {
   "compras-2-conformar": [
     {
       "capitulo": 7,
-      "t": 3517,
-      "tCap": 103,
-      "titulo": "La factura nace del albarán"
-    },
-    {
-      "capitulo": 7,
       "t": 3670,
       "tCap": 256,
       "titulo": "Importe declarado frente a calculado"
@@ -909,12 +903,14 @@ export const MOMENTOS_SECCION: Record<string, MomentoVideo[]> = {
       "capitulo": 2,
       "t": 452,
       "tCap": 143,
+      "fin": 284,
       "titulo": "Alta del tercero"
     },
     {
       "capitulo": 2,
       "t": 593,
       "tCap": 284,
+      "fin": 306,
       "titulo": "Validar el tercero"
     }
   ],

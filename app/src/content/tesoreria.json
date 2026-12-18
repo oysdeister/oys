@@ -192,8 +192,8 @@
        "detalle": "En la captura, «España AEB43». Sin formato, el almacén de ficheros no sabe leer el extracto de este banco.",
        "imagen": "tesoreria-n-01.webp",
        "hotspot": {
-        "x": 33.0,
-        "y": 73.0,
+        "x": 33,
+        "y": 73,
         "w": 31.5,
         "h": 5.1,
         "etiqueta": "Formato extracto"
@@ -205,7 +205,7 @@
        "detalle": "No se escriben a mano: se actualizan con cada extracto cargado. Te dicen hasta qué día y con qué saldo tienes el banco. En la captura, 17-11-2026 y -4.507,50.",
        "imagen": "tesoreria-n-01.webp",
        "hotspot": {
-        "x": 33.0,
+        "x": 33,
         "y": 79.1,
         "w": 31.5,
         "h": 11.2,
@@ -242,8 +242,10 @@
       "Comisiones"
      ],
      "explicacion": [
-      "En la pestaña Comisiones del banco creas una regla de comisión por cada operación financiera. Una operación financiera es el tipo de operación que haces con el banco: pagar nóminas, emitir transferencias, cobrar una remesa…",
-      "En cada regla indicas el tipo (fijo o variable), el importe fijo o el porcentaje, y los importes mínimo, máximo y exento. También decides si se cobra por beneficiario o por efecto."
+      "Una comisión bancaria es lo que el banco te cobra por hacer algo con tu dinero: emitir una transferencia, pagar nóminas, cobrar una remesa. Si la configuras en el banco propio, tesorería la calcula sola cada vez que hace esa operación, y no tienes que apuntarla a mano.",
+      "Dónde: abre «Finanzas › Cobros y Pagos › Maestros › Auxiliares › Bancos propios», entra en tu banco BBVA_{INI} y pulsa la pestaña «Comisiones», arriba. Cada línea de la rejilla es una regla: «en esta operación, el banco cobra tanto».",
+      "Campos obligatorios (llevan *): Posición, Operación financiera y Comisión, en el bloque «Información operación»; Fecha inicio, Tipo e Importe o porcentaje, en el bloque «Comisiones». La Cuenta financiera, abajo, sale sola con tu banco.",
+      "Tu ejemplo: BBVA_{INI} cobra 3,50 fijos por cada transferencia emitida desde el 01-10-2026. Al grabar, la comisión aparece como una línea en la rejilla «Comisiones» del banco: Haber · PMICDT · {INI}TRF · 01-10-2026 · Fijo · 3,5000."
      ],
      "campos": [
       {
@@ -299,9 +301,9 @@
      ],
      "pasos": [
       {
-       "texto": "Abre la pestaña «Comisiones» de tu banco y pulsa «Nuevo»",
+       "texto": "Abre BBVA_{INI}, entra en la pestaña «Comisiones» y pulsa «Nuevo»",
        "pregunta": "Estás en la pestaña «Comisiones» de tu banco. ¿Qué botón pulsas para crear una comisión?",
-       "detalle": "La rejilla sale vacía («Sin datos») hasta que creas la primera comisión. Se abre la ficha de la comisión, con los bloques «Información operación» y «Comisiones».",
+       "detalle": "Ruta: «Finanzas › Cobros y Pagos › Maestros › Auxiliares › Bancos propios» › BBVA_{INI} › pestaña «Comisiones». La rejilla sale vacía («Sin datos») hasta que creas la primera. La captura es del banco de ejemplo CAPT_BCO. Al pulsar «Nuevo» se abre la ficha con dos bloques: «Información operación» y «Comisiones».",
        "imagen": "tesoreria-n-02.webp",
        "hotspot": {
         "x": 87.9,
@@ -312,55 +314,120 @@
        }
       },
       {
-       "texto": "Elige la Posición «Haber» y la Operación financiera PMICDT",
-       "pregunta": "La comisión se calcula sobre una operación. ¿Dónde eliges la operación financiera de la comisión?",
-       "detalle": "La captura muestra Haber y PNOMIN (pago de nóminas). Para tu comisión por transferencia elige Haber y PMICDT, «Pagos emitidos transferencias de crédito»: es la operación con la que nace el pago de 151,25 a T{INI} al ordenar la remesa.",
+       "texto": "En «Posición» elige «Haber»",
+       "pregunta": "¿En qué campo dices el lado contable de la comisión?",
+       "detalle": "Obligatorio. Haber es el lado de la salida de dinero del banco: la comisión es un cargo, el banco te quita dinero. En la captura también está en Haber.",
+       "imagen": "tesoreria-005.jpg",
+       "hotspot": {
+        "x": 0.8,
+        "y": 15,
+        "w": 24,
+        "h": 12,
+        "etiqueta": "Posición"
+       }
+      },
+      {
+       "texto": "En «Operación financiera» elige PMICDT",
+       "pregunta": "La comisión se cobra sobre un tipo de operación. ¿Dónde lo eliges?",
+       "detalle": "Obligatorio. Es la operación sobre la que se calcula la comisión. PMICDT es «Pagos emitidos transferencias de crédito»: la operación con la que nace tu pago de 151,25 a T{INI} al ordenar la remesa. En la captura sale PNOMIN (pago de nóminas).",
        "imagen": "tesoreria-005.jpg",
        "hotspot": {
         "x": 25,
         "y": 15,
         "w": 24,
-        "h": 17,
+        "h": 13,
         "etiqueta": "Operación financiera"
        }
       },
       {
-       "texto": "En «Comisión» escribe {INI}TRF y deja «Operación comisión» vacía por ahora",
-       "pregunta": "Has elegido la comisión. ¿Dónde indicas si va en un movimiento aparte?",
-       "detalle": "{INI}TRF es el código de tu comisión, «Comisión transferencias {INI}». Si la lista no lo encuentra, créalo con el «+» del campo (código {INI}TRF, descripción «Comisión transferencias {INI}»). La captura usa ADOP, un código de la formación de Deister. «Operación comisión» decide si la comisión va en un movimiento aparte. Tú quieres que vaya aparte, con la operación {INI}COM, pero esa operación la creas en el bloque siguiente: allí vuelves a esta comisión y la rellenas.",
+       "texto": "En «Comisión» escribe {INI}TRF",
+       "pregunta": "¿En qué campo pones el código que identifica esta comisión?",
+       "detalle": "Obligatorio. Es solo el nombre de la comisión; el importe va más tarde. Si {INI}TRF no sale en la lista, créalo con el «+» del campo: código {INI}TRF y descripción «Comisión transferencias {INI}». En la captura, ADOP.",
+       "imagen": "tesoreria-005.jpg",
+       "hotspot": {
+        "x": 0.8,
+        "y": 32,
+        "w": 24,
+        "h": 12,
+        "etiqueta": "Comisión"
+       }
+      },
+      {
+       "texto": "Deja «Operación comisión» vacía por ahora",
+       "pregunta": "¿Qué campo decide si la comisión va en un movimiento aparte?",
+       "detalle": "Opcional. Si lo rellenas, la comisión crea un movimiento propio en tesorería; si lo dejas vacío, va dentro del mismo movimiento del pago. Tú la quieres aparte con la operación {INI}COM, pero esa operación la creas en el bloque siguiente: allí vuelves aquí y la rellenas.",
        "imagen": "tesoreria-005.jpg",
        "hotspot": {
         "x": 25,
-        "y": 35,
+        "y": 32,
         "w": 24,
-        "h": 11,
+        "h": 12,
         "etiqueta": "Operación comisión"
        }
       },
       {
-       "texto": "Deja sin marcar Com. beneficiario y Com. efecto",
-       "pregunta": "La comisión puede ser por perceptor o por deuda pagada. ¿Dónde marcas cuál aplicas?",
-       "detalle": "Beneficiario: una comisión por cada perceptor. Efecto: una por cada deuda pagada. Tu banco cobra 3,50 fijos por transferencia: no marques ninguna.",
+       "texto": "Deja sin marcar «Com. beneficiario» y «Com. efecto»",
+       "pregunta": "¿Dónde marcas si la comisión se cobra por cada perceptor o por cada deuda pagada?",
+       "detalle": "«Com. beneficiario»: una comisión por cada persona o empresa que cobra. «Com. efecto»: una por cada efecto (cada pago pendiente de una factura). Tu banco cobra 3,50 por transferencia: no marques ninguna.",
        "imagen": "tesoreria-005.jpg",
        "hotspot": {
-        "x": 1,
-        "y": 52,
-        "w": 45,
-        "h": 10,
-        "etiqueta": "Com. beneficiario / efecto"
+        "x": 0.8,
+        "y": 51,
+        "w": 48,
+        "h": 11,
+        "etiqueta": "Com. beneficiario / Com. efecto"
        }
       },
       {
-       "texto": "Pon Fecha inicio 01-10-2026, Tipo «Fijo» e Importe 3,5000, y guarda",
-       "pregunta": "Ya has puesto la fecha de inicio. ¿Dónde defines cuánto cobra el banco por esta comisión?",
-       "detalle": "01-10-2026 es el primer día del caso. Al guardar, verás la comisión en la rejilla de «Comisiones». Con tipo Variable, el importe es un porcentaje y puedes fijar mínimo, máximo y exento.",
+       "texto": "En «Fecha inicio» pon 01-10-2026",
+       "pregunta": "¿Dónde indicas desde cuándo se aplica la comisión?",
+       "detalle": "Obligatorio. Es el primer día del caso. En la captura, 01-01-2000.",
        "imagen": "tesoreria-005.jpg",
        "hotspot": {
-        "x": 51,
+        "x": 50.8,
         "y": 15,
-        "w": 48,
-        "h": 30,
-        "etiqueta": "Tipo e importe"
+        "w": 24,
+        "h": 12,
+        "etiqueta": "Fecha inicio"
+       }
+      },
+      {
+       "texto": "En «Tipo» elige «Fijo»",
+       "pregunta": "¿Dónde eliges si la comisión es un importe o un porcentaje?",
+       "detalle": "Obligatorio. Fijo: siempre el mismo importe. Variable: un porcentaje del pago; entonces se activan «Importe mínimo», «Importe máximo» e «Importe exento».",
+       "imagen": "tesoreria-005.jpg",
+       "hotspot": {
+        "x": 50.8,
+        "y": 32,
+        "w": 24,
+        "h": 12,
+        "etiqueta": "Tipo"
+       }
+      },
+      {
+       "texto": "En «Importe o porcentaje» escribe 3,5000 y graba",
+       "pregunta": "¿Dónde escribes cuánto cobra el banco?",
+       "detalle": "Obligatorio. Con tipo Fijo es el importe en euros. Graba con el icono del disquete. Al volver a la pestaña «Comisiones» de BBVA_{INI} ves una línea: Haber · PMICDT · {INI}TRF · 01-10-2026 · Fijo · 3,5000. Si no sale, revisa que todos los campos con * estén llenos.",
+       "imagen": "tesoreria-005.jpg",
+       "hotspot": {
+        "x": 75.2,
+        "y": 15,
+        "w": 24,
+        "h": 13,
+        "etiqueta": "Importe o porcentaje"
+       }
+      },
+      {
+       "texto": "Comprueba la «Cuenta financiera» de la comisión",
+       "pregunta": "¿Dónde ves a qué banco pertenece la comisión?",
+       "detalle": "Sale sola con el banco desde el que has entrado: BBVA_{INI} en tu caso (BKTRCCTRI1 en la captura). No la cambies.",
+       "imagen": "tesoreria-005.jpg",
+       "hotspot": {
+        "x": 25.4,
+        "y": 82,
+        "w": 74,
+        "h": 12,
+        "etiqueta": "Cuenta financiera"
        }
       }
      ],
@@ -434,13 +501,13 @@
     }
    ],
    "checklist": [
-    "Abre tu banco BBVA_{INI} en Bancos propios y comprueba que la Cuenta contable es 57200.00000.",
-    "En el bloque Control extracto bancario, deja el Formato extracto «España AEB43» que sale propuesto.",
-    "Revisa la Fecha extracto y el Saldo extracto: vacíos si nunca has cargado un extracto de esa cuenta, o con los datos del último cargado.",
-    "Repasa las pestañas de arriba de la ficha: numeradores, remesas por cuenta, operaciones por cuenta y comisiones.",
-    "En la pestaña Comisiones de BBVA_{INI}, crea la comisión {INI}TRF: Posición Haber, operación PMICDT, Tipo «Fijo», importe 3,5000 y Fecha inicio 01-10-2026.",
-    "Deja «Operación comisión» vacía: la rellenas con {INI}COM al final del bloque siguiente.",
-    "Informa en BBVA_{INI} el banco ES0182 y el IBAN de prueba ES8101820001310200000001."
+    "Abre «Finanzas › Cobros y Pagos › Maestros › Auxiliares › Bancos propios», entra en BBVA_{INI} y comprueba que en «Información complementaria» la «Cuenta» es 57200.00000.",
+    "En la misma ficha, bloque «Control extracto bancario», deja el «Formato extracto» en «España AEB43» (sale propuesto). Graba si lo has tocado.",
+    "Mira «Fecha extracto» y «Saldo extracto» en ese bloque: deben estar vacíos si nunca has cargado un extracto de BBVA_{INI}; si ya cargaste uno, verás su fecha y su saldo final.",
+    "Pulsa una a una las pestañas de arriba de la ficha («Operaciones por cuenta», «Comisiones», «Numeradores», «Remesas por cuenta») y comprueba que se abren sin error.",
+    "En la pestaña «Comisiones» de BBVA_{INI}, pulsa «Nuevo» y crea {INI}TRF: Posición «Haber», Operación financiera PMICDT («Pagos emitidos transferencias de crédito», la de tu pago por remesa), Fecha inicio 01-10-2026, Tipo «Fijo», Importe 3,5000. Graba: debe salir una línea en la rejilla.",
+    "Comprueba que en esa comisión «Operación comisión» queda vacía: la rellenarás con {INI}COM al final del bloque «Configurar flujos, operaciones y parámetros».",
+    "En la pestaña «Banco» de BBVA_{INI}, bloque «Datos cuenta bancaria», pon Banco ES0182 e IBAN ES8101820001310200000001 y graba: el campo «Descripción banco» se rellena solo."
    ],
    "problemas": [
     {
@@ -469,7 +536,53 @@
     "Has elegido el formato de norma 43 con el que el banco envía sus extractos.",
     "Has visto que la fecha y el saldo del extracto se actualizan solos con cada carga.",
     "Has creado en BBVA_{INI} una comisión fija de 3,50 sobre las transferencias y has decidido si va en un movimiento aparte."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Banco propio",
+      "definicion": "Ficha de cada cuenta bancaria de la empresa"
+     },
+     {
+      "termino": "Cuenta 57200.00000",
+      "definicion": "Cuenta contable donde va el dinero del banco"
+     },
+     {
+      "termino": "Formato extracto",
+      "definicion": "Formato del fichero que manda el banco (España AEB43)"
+     },
+     {
+      "termino": "Saldo extracto",
+      "definicion": "Saldo final del último extracto cargado"
+     },
+     {
+      "termino": "Comisión bancaria",
+      "definicion": "Lo que cobra el banco por una operación"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿Dónde configuras lo que cobra el banco por cada transferencia?",
+      "opciones": [
+       "En la pestaña «Comisiones» del banco propio",
+       "En el plan contable",
+       "En la ficha del proveedor"
+      ],
+      "correcta": 0,
+      "explicacion": "Las comisiones son reglas del banco propio, en su pestaña «Comisiones»."
+     },
+     {
+      "pregunta": "Si dejas vacía «Operación comisión», ¿qué pasa?",
+      "opciones": [
+       "La comisión va dentro del mismo movimiento",
+       "La comisión no se calcula",
+       "Se crea un asiento aparte"
+      ],
+      "correcta": 0,
+      "explicacion": "Vacía: la comisión es un flujo más del mismo movimiento. Rellena: movimiento aparte."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-2",
@@ -1032,14 +1145,14 @@
     }
    ],
    "checklist": [
-    "Crea el flujo {INI}COM con Tipo flujo «Comisión», Posición «Ambos» y la cuenta mnemotécnica {INI}626.",
-    "Comprueba en «Detalle cuentas mnemotécnicas» que {INI}626 se traduce a la 62600.00000 del plan PGE 2008.",
-    "Crea la operación financiera {INI}COM con Posición «Salida» e Interface «Sin cartera de efectos» (NOCAR).",
-    "En Información complementaria, asocia a la operación el flujo {INI}COM.",
-    "Revisa la rejilla «Flujos financieros» de la operación.",
-    "En Parámetros conciliación, elige la Referencia «No considerar» (por importe) y escribe 1 en los dos floats.",
-    "Abre los parámetros de tesorería y localiza «Aplicar fecha contable operación», «Búsqueda flujos» y las tolerancias.",
-    "Rellena «Operación comisión» = {INI}COM en la comisión {INI}TRF de BBVA_{INI} y recalcula la comisión del pago de 151,25."
+    "Abre «Finanzas › Tesorería › Maestros › Flujos financieros › Flujos financieros», pulsa «Nuevo» y crea {INI}COM «Comisiones {INI}»: Tipo flujo «Comisión», Posición «Ambos», Cuenta contable {INI}626. Graba.",
+    "En ese flujo, baja a «Detalle cuentas mnemotécnicas»: debe salir PGE 2008 → 62600.00000. Si sale vacío, revisa el mnemotécnico {INI}626.",
+    "Abre «Finanzas › Tesorería › Maestros › Operaciones › Registro», pulsa «Nuevo» y crea la operación {INI}COM: Posición «Salida», Estado «Abierto», Interface «Sin cartera de efectos» (NOCAR).",
+    "En la misma operación, bloque «Información complementaria», elige en «Flujo» tu {INI}COM y graba.",
+    "Baja a la rejilla «Flujos financieros» de la operación: debe aparecer {INI}COM con su cuenta y Tipo flujo «Comisión».",
+    "En el bloque «Parámetros conciliación» de {INI}COM, pon Referencia «No considerar» y 1 en «Float Fecha operación» y en «Float Fecha valor». Graba.",
+    "Abre «Finanzas › Tesorería › Maestros › Parametrización tesorería» (solo mirar, no cambies nada) y localiza «Aplicar fecha contable operación», «Búsqueda flujos», «Tolerancia (%)» y «Tolerancia (€)».",
+    "Vuelve a BBVA_{INI} › pestaña «Comisiones», abre {INI}TRF, pon «Operación comisión» = {INI}COM y graba. Luego abre el movimiento de 151,25 del pago a T{INI} y pulsa «Recalcular comisión»: debe aparecer un movimiento aparte de -3,50."
    ],
    "problemas": [
     {
@@ -1069,7 +1182,53 @@
     "Has creado la operación financiera de salida {INI}COM con su flujo por defecto.",
     "Has fijado cómo se casa la operación con el extracto y con cuántos días de margen.",
     "Has localizado las reglas generales de tesorería sin cambiarlas."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Flujo financiero",
+      "definicion": "Dice qué es el dinero: nómina, comisión, cobro…"
+     },
+     {
+      "termino": "Operación financiera",
+      "definicion": "Dice qué haces con el banco: entrada o salida"
+     },
+     {
+      "termino": "Tipo flujo «Comisión»",
+      "definicion": "El flujo solo sirve para comisiones bancarias"
+     },
+     {
+      "termino": "Float",
+      "definicion": "Días de margen para buscar el movimiento en el extracto"
+     },
+     {
+      "termino": "Parámetros de tesorería",
+      "definicion": "Reglas globales: tolerancias, fecha contable, búsqueda de flujos"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿Qué pieza lleva la cuenta contable donde va el importe?",
+      "opciones": [
+       "El flujo financiero",
+       "La operación financiera",
+       "El extracto"
+      ],
+      "correcta": 0,
+      "explicacion": "El flujo siempre lleva cuenta contable."
+     },
+     {
+      "pregunta": "Con float 1, un pago del miércoles se busca en el extracto…",
+      "opciones": [
+       "Del martes al jueves",
+       "Solo el miércoles",
+       "Toda la semana"
+      ],
+      "correcta": 0,
+      "explicacion": "Float 1 = un día de margen antes y después."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-3",
@@ -1204,7 +1363,7 @@
        "hotspot": {
         "x": 0.2,
         "y": 78.2,
-        "w": 97.0,
+        "w": 97,
         "h": 17.9,
         "etiqueta": "Flujos"
        }
@@ -1230,8 +1389,8 @@
        "hotspot": {
         "x": 80.9,
         "y": 6.3,
-        "w": 6.0,
-        "h": 3.0,
+        "w": 6,
+        "h": 3,
         "etiqueta": "Contabilizar"
        }
       }
@@ -1303,10 +1462,10 @@
     }
    ],
    "checklist": [
-    "En «Movimientos de tesorería», crea un movimiento manual con BBVA_{INI}, las dos fechas, Posición «Salida», un importe y la operación {INI}COM.",
-    "Revisa la pestaña Flujos: cada flujo tiene su cuenta contable.",
-    "Comprueba que el campo Conciliado está vacío.",
-    "Contabiliza el movimiento. El asiento lo revisas en el bloque siguiente, «Entender el asiento de un movimiento de banco»."
+    "Abre «Finanzas › Tesorería › Ops. corto plazo» y pulsa «Nuevo». Rellena: Cta. financiera BBVA_{INI}, Fecha operación y Fecha valor 12-11-2026, Posición «Salida», Importe 10,00 y Operación financiera {INI}COM. Graba: el importe se muestra -10,00.",
+    "Abre la pestaña o rejilla «Flujos» del movimiento: debe haber una línea con el flujo {INI}COM y la cuenta 62600.00000.",
+    "Mira el campo «Conciliado» del movimiento: debe estar vacío, porque aún no lo has casado con el extracto.",
+    "Pulsa «Contabilizar» arriba a la derecha. Debe salir un aviso de éxito y el campo «Fecha contabilización» se rellena. El asiento lo revisas en «Entender el asiento de un movimiento de banco»."
    ],
    "problemas": [
     {
@@ -1328,7 +1487,53 @@
     "Has comprobado que cada flujo del movimiento lleva su cuenta contable.",
     "Has visto que Conciliado sigue vacío hasta casar el movimiento con el extracto.",
     "Has contabilizado el movimiento."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Movimiento de tesorería",
+      "definicion": "Entrada o salida real de dinero en un banco"
+     },
+     {
+      "termino": "Fecha valor",
+      "definicion": "Fecha en que el banco aplica el dinero; obligatoria"
+     },
+     {
+      "termino": "Flujos del movimiento",
+      "definicion": "Motivo de cada importe, con su cuenta contable"
+     },
+     {
+      "termino": "Salida",
+      "definicion": "El importe se ve en negativo en tesorería"
+     },
+     {
+      "termino": "Contabilizar",
+      "definicion": "Genera el asiento del movimiento"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "Tu comisión de mantenimiento de 10,00, ¿cómo se ve en tesorería?",
+      "opciones": [
+       "-10,00",
+       "+10,00",
+       "No se ve"
+      ],
+      "correcta": 0,
+      "explicacion": "Es una salida: en tesorería, negativa."
+     },
+     {
+      "pregunta": "¿Qué decide la cuenta donde se apunta cada importe?",
+      "opciones": [
+       "El flujo",
+       "La fecha valor",
+       "El campo Conciliado"
+      ],
+      "correcta": 0,
+      "explicacion": "Cada flujo lleva su cuenta contable."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-4",
@@ -1486,7 +1691,7 @@
        "detalle": "El botón sale en los ficheros en «Pendiente procesar». La captura es de la demo TRI, con formato BBVA AEB43. Lee el fichero, carga el extracto y sale «Success». Si sale un error de concepto propio, vuelve al último paso de la primera parte.",
        "imagen": "tesoreria-n-18.webp",
        "hotspot": {
-        "x": 38.0,
+        "x": 38,
         "y": 3.3,
         "w": 18.5,
         "h": 8.5,
@@ -1500,7 +1705,7 @@
        "imagen": "tesoreria-n-04.webp",
        "hotspot": {
         "x": 0.2,
-        "y": 59.0,
+        "y": 59,
         "w": 97.4,
         "h": 16.7,
         "etiqueta": "Extractos bancarios cargados"
@@ -1584,7 +1789,7 @@
        "imagen": "tesoreria-n-05.webp",
        "hotspot": {
         "x": 12.4,
-        "y": 14.0,
+        "y": 14,
         "w": 54.3,
         "h": 3.4,
         "etiqueta": "Extracto 480,00"
@@ -1803,7 +2008,7 @@
         "x": 0.9,
         "y": 67.9,
         "w": 48.2,
-        "h": 5.0,
+        "h": 5,
         "etiqueta": "Criterio filtro"
        }
       },
@@ -1814,7 +2019,7 @@
        "hotspot": {
         "x": 0.2,
         "y": 84.9,
-        "w": 97.0,
+        "w": 97,
         "h": 11.4,
         "etiqueta": "Operaciones a conciliar"
        },
@@ -1949,7 +2154,7 @@
        "detalle": "17 es «Intereses, comisiones, custodia, gastos e impuestos». El propio 017 es el de comisiones del banco ES0182 que comprobaste en la primera parte. Si la lista no lo ofrece, créalo allí antes.",
        "imagen": "tesoreria-n-10.webp",
        "hotspot": {
-        "x": 34.0,
+        "x": 34,
         "y": 68.5,
         "w": 31.6,
         "h": 11.2,
@@ -2048,15 +2253,15 @@
     }
    ],
    "checklist": [
-    "Informa el banco ES0182 y el IBAN de prueba en BBVA_{INI} («Preparar el banco propio»).",
-    "Descarga /n43/caso_BBVA_ZZ.n43, cambia ZZ por tus iniciales y guárdalo como caso_BBVA_{INI}.n43.",
-    "Comprueba (o crea) los conceptos propios 002, 004, 006 y 017 del banco ES0182.",
-    "En Almacén ficheros, sube tu fichero con la empresa 0 y la cuenta BBVA_{INI} y pulsa «Cargar extracto bancario».",
-    "Comprueba que el fichero queda «Procesado» con 9 registros y 6 extractos.",
-    "En Extractos bancarios › Movimientos, filtra BBVA_{INI}: tres cargos en positivo y tres abonos en negativo.",
-    "Revisa el concepto común 02 en Conceptos comunes.",
-    "Si no cargaste el fichero, da de alta a mano las seis líneas de la tabla.",
-    "Comprueba que la suma de tus seis líneas es -3.077,25."
+    "Comprueba que BBVA_{INI} tiene Banco ES0182 y el IBAN de prueba ES8101820001310200000001 (lo pusiste en «Preparar el banco propio»). Si no, ponlo ahora: sin ellos el fichero no carga.",
+    "Descarga el fichero /n43/caso_BBVA_ZZ.n43 de la plataforma, sustituye ZZ por tus iniciales dentro del fichero y guárdalo como caso_BBVA_{INI}.n43.",
+    "Abre «Finanzas › Tesorería › Maestros › Conceptos › Conceptos propios», filtra el banco ES0182 y comprueba que existen 002, 004, 006 y 017. Crea el que falte.",
+    "Abre «Finanzas › Tesorería › Extractos bancarios › Almacén ficheros», pulsa «Nuevo», adjunta tu fichero, elige empresa 0 y cuenta BBVA_{INI}, graba y pulsa «Cargar extracto bancario».",
+    "En la misma ficha del almacén, comprueba que el estado pasa a «Procesado», con 9 registros leídos y 6 extractos creados.",
+    "Abre «Finanzas › Tesorería › Extractos bancarios › Movimientos» y filtra la cuenta BBVA_{INI}: deben salir 6 líneas, tres cargos en positivo y tres abonos en negativo.",
+    "Abre «Finanzas › Tesorería › Maestros › Conceptos › Comunes» y busca el concepto 02: lee su descripción y si es de Debe o de Haber.",
+    "Solo si no pudiste cargar el fichero: en «Extractos bancarios › Movimientos» pulsa «Nuevo» seis veces y da de alta las seis líneas de la tabla del Guiado.",
+    "Suma el «Importe extracto» de tus seis líneas de BBVA_{INI}: debe dar -3.077,25."
    ],
    "problemas": [
     {
@@ -2086,7 +2291,53 @@
     "Has distinguido el concepto común, estándar de la banca, del concepto propio de cada banco.",
     "Sabes la regla del signo: en el extracto, cargo en positivo y abono en negativo; en tesorería, al revés.",
     "Tienes en BBVA_{INI} las seis líneas del caso, que suman -3.077,25 (3.077,25 a tu favor)."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Extracto bancario",
+      "definicion": "Lista de movimientos que envía el banco"
+     },
+     {
+      "termino": "N43",
+      "definicion": "Formato del fichero de la banca española"
+     },
+     {
+      "termino": "Concepto común",
+      "definicion": "Código estándar de la banca (02, 04, 06, 17)"
+     },
+     {
+      "termino": "Concepto propio",
+      "definicion": "Código particular de cada banco"
+     },
+     {
+      "termino": "Almacén ficheros",
+      "definicion": "Pantalla donde subes y procesas el N43"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿Qué concepto común corresponde a comisiones?",
+      "opciones": [
+       "17",
+       "02",
+       "06"
+      ],
+      "correcta": 0,
+      "explicacion": "17 = comisiones; 02 ingresos, 04 transferencias, 06 remesas."
+     },
+     {
+      "pregunta": "En el extracto, un abono (dinero que entra) se guarda…",
+      "opciones": [
+       "En negativo",
+       "En positivo",
+       "Sin signo"
+      ],
+      "correcta": 0,
+      "explicacion": "El banco ve tu cuenta al revés: sus abonos van en negativo."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-5",
@@ -2172,7 +2423,7 @@
         "x": 34.6,
         "y": 21.7,
         "w": 28.9,
-        "h": 6.0,
+        "h": 6,
         "etiqueta": "Fechas"
        },
        "detalle": "Salen propuestas del 1 de enero a hoy. Pon 01-10-2026 y 31-12-2026: es el periodo de tu extracto."
@@ -2185,7 +2436,7 @@
         "x": 34.6,
         "y": 27.5,
         "w": 13.5,
-        "h": 6.0,
+        "h": 6,
         "etiqueta": "Cuenta financiera"
        },
        "detalle": "Primero la Empresa, en el desplegable (en la captura, 0 Deister Software). Luego la Cuenta financiera: escribe el principio del código y elígela de la lista. Deja el * en Moneda y conceptos (= todos) y pulsa «Ejecutar consulta», arriba a la derecha."
@@ -2287,7 +2538,7 @@
         "x": 86.2,
         "y": 6.3,
         "w": 7.2,
-        "h": 3.0,
+        "h": 3,
         "etiqueta": "Conciliar banco"
        }
       },
@@ -2371,10 +2622,10 @@
        "pregunta": "Has marcado los dos extractos del extorno del banco (42,35 y -42,35). ¿Qué botón pulsas para anularlos entre sí?",
        "imagen": "tesoreria-n-12.webp",
        "hotspot": {
-        "x": 56.0,
+        "x": 56,
         "y": 6.3,
         "w": 8.3,
-        "h": 3.0,
+        "h": 3,
         "etiqueta": "Cancelar extractos"
        },
        "detalle": "Los dos movimientos del extracto se anulan entre sí. No se crea nada en tesorería."
@@ -2388,7 +2639,7 @@
         "x": 63.7,
         "y": 6.3,
         "w": 7.8,
-        "h": 3.0,
+        "h": 3,
         "etiqueta": "Generar tesorería"
        }
       },
@@ -2401,7 +2652,7 @@
         "x": 79.2,
         "y": 6.3,
         "w": 7.6,
-        "h": 3.0,
+        "h": 3,
         "etiqueta": "Conciliar cartera"
        }
       },
@@ -2413,7 +2664,7 @@
         "x": 80.5,
         "y": 6.3,
         "w": 6.6,
-        "h": 3.0,
+        "h": 3,
         "etiqueta": "Desconciliar"
        },
        "detalle": "Úsalo solo con tus propias conciliaciones."
@@ -2576,14 +2827,14 @@
     }
    ],
    "checklist": [
-    "Ejecuta la consulta de conciliación de la empresa 0 y BBVA_{INI} del 01-10-2026 al 31-12-2026.",
-    "Concilia el extracto 10,00 con tu movimiento -10,00 ({INI}COM).",
-    "Concilia el extracto 151,25 con el movimiento -151,25 (PMICDT) de tu remesa.",
-    "Concilia el extracto 3,50 con el movimiento -3,50 ({INI}COM); si no existe, créalo con «Generar tesorería».",
-    "Deja pendientes -3.000,00 y los dos -121,00 y compruébalos con su asiento en la 57200.",
-    "Comprueba las huellas de conciliación en el movimiento y en el extracto.",
-    "Localiza los botones «Cancelar extractos», «Generar tesorería», «Conciliar cartera» y «Conciliar banco». Di en qué caso usarías cada uno.",
-    "Abre un extracto conciliado y localiza el botón Desconciliar. Úsalo solo con tus propias conciliaciones."
+    "Abre «Finanzas › Tesorería › Conciliación bancaria», filtra empresa 0, cuenta BBVA_{INI} y fechas 01-10-2026 a 31-12-2026, y pulsa «Ejecutar consulta». A la izquierda ves «Extracto pendiente»; a la derecha, «Tesorería pendiente».",
+    "Marca a la izquierda el extracto 10,00 y a la derecha tu movimiento -10,00 ({INI}COM) y pulsa «Conciliar banco». Los dos desaparecen de pendientes.",
+    "Marca el extracto 151,25 y el movimiento -151,25 (operación PMICDT, «Pagos emitidos transferencias de crédito») de tu remesa y pulsa «Conciliar banco».",
+    "Marca el extracto 3,50 y el movimiento -3,50 ({INI}COM) y pulsa «Conciliar banco». Si a la derecha no está el -3,50, marca el extracto y pulsa «Generar tesorería» para crearlo.",
+    "Deja sin conciliar el -3.000,00 y los dos -121,00: abre cada uno y comprueba en su asiento que va contra la 57200.00000.",
+    "Abre tu movimiento -10,00 en «Ops. corto plazo» y su extracto en «Extractos bancarios › Movimientos»: el campo «Conciliado» de cada uno ya tiene número.",
+    "En la barra de arriba de la conciliación localiza «Cancelar extractos», «Generar tesorería», «Conciliar cartera» y «Conciliar banco», y di para qué sirve cada uno.",
+    "Abre un extracto que hayas conciliado tú y localiza el botón «Desconciliar». Úsalo solo con tus propias conciliaciones y vuelve a conciliar después."
    ],
    "problemas": [
     {
@@ -2612,7 +2863,53 @@
     "Has conciliado a mano tu movimiento con su extracto y has comprobado que los dos llevan el mismo número.",
     "Has visto qué botón usar con extornos, comisiones solo del banco y efectos que no pasaron por tesorería.",
     "Has lanzado la conciliación automática filtrando empresa, cuenta y concepto propio."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Conciliar",
+      "definicion": "Casar una línea del extracto con su movimiento"
+     },
+     {
+      "termino": "Conciliar banco",
+      "definicion": "Botón que casa los dos marcados"
+     },
+     {
+      "termino": "Generar tesorería",
+      "definicion": "Crea el movimiento que falta desde el extracto"
+     },
+     {
+      "termino": "Cancelar extractos",
+      "definicion": "Anula líneas que se compensan entre sí (extornos)"
+     },
+     {
+      "termino": "Desconciliar",
+      "definicion": "Deshace una conciliación"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿Con qué casa un extracto de +10,00?",
+      "opciones": [
+       "Con una tesorería de -10,00",
+       "Con una tesorería de +10,00",
+       "Con cualquier importe"
+      ],
+      "correcta": 0,
+      "explicacion": "Mismo importe y signo contrario."
+     },
+     {
+      "pregunta": "Si el banco cobra una comisión que no tienes en tesorería, ¿qué botón usas?",
+      "opciones": [
+       "Generar tesorería",
+       "Desconciliar",
+       "Cancelar extractos"
+      ],
+      "correcta": 0,
+      "explicacion": "«Generar tesorería» crea el movimiento desde el extracto."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-6",
@@ -2628,8 +2925,7 @@
      "paraQueSirve": "Sirve para entender qué hace el módulo de cajas y por qué fases pasa una jornada, desde que se abre hasta que se contabiliza.",
      "ruta": [
       "Finanzas",
-      "Caja",
-      "Visión General"
+      "Caja"
      ],
      "explicacion": [
       "El módulo de cajas registra, controla y cierra los movimientos de cada caja de efectivo. Los relaciona con operaciones financieras, contabilidad, remesas y liquidaciones.",
@@ -2665,8 +2961,8 @@
      ],
      "pasos": [
       {
-       "texto": "Abre Finanzas › Caja y localiza sus apartados",
-       "detalle": "Son cuatro apartados, y cada uno tiene su opción en el menú de Caja: Configuración (opción «Maestros»), Registro y operativa (opción «Movimientos»), Cheques y Remesas (opción «Remesas») y Dashboard e informes."
+       "texto": "Abre «Finanzas › Caja» en el menú de la izquierda y localiza sus carpetas: «Maestros», «Movimientos» y «Remesas»",
+       "detalle": "La configuración está en «Maestros» (definición de cajas, tipos de operación y monedas); la jornada diaria, en «Movimientos»; los cheques y sus remesas, en «Remesas › Registro»."
       },
       {
        "texto": "Repasa el ciclo de una jornada",
@@ -2798,10 +3094,10 @@
      "ruta": [
       "Finanzas",
       "Caja",
-      "Registro y operativa"
+      "Movimientos"
      ],
      "explicacion": [
-      "La jornada se registra en los movimientos de caja: apartado «Registro y operativa», opción «Movimientos» del menú de Caja (la ventana se llama «Diario de movimientos de caja»). Se parecen a los movimientos manuales de tesorería del bloque «Registrar un movimiento manual».",
+      "La jornada se registra en «Finanzas › Caja › Movimientos» (la ventana se llama «Diario de movimientos de caja»). Se parece a los movimientos manuales de tesorería del bloque «Registrar un movimiento manual».",
       "Cada movimiento va asociado a una caja, empresa, proyecto y sección contable. Su estado inicial es Abierto (A).",
       "Las líneas del movimiento son las contrapartidas contables, es decir, las cuentas donde se apunta cada importe.",
       "Si la caja ya tiene saldo o movimientos anteriores, el sistema añade por sí solo una línea de saldo inicial. Lo hace si el tipo de operación está configurado como saldo inicial. Puedes modificar esa línea.",
@@ -2852,7 +3148,7 @@
      ],
      "pasos": [
       {
-       "texto": "Ve a Finanzas › Caja › Movimientos (apartado «Registro y operativa») y abre un movimiento de caja",
+       "texto": "Ve a «Finanzas › Caja › Movimientos» y abre un movimiento de caja",
        "detalle": "Comprueba los datos de cabecera: caja, turno, fecha, justificante y estado.",
        "imagen": "icon-tesoreria-006.webp"
       },
@@ -2890,10 +3186,11 @@
      "ruta": [
       "Finanzas",
       "Caja",
-      "Cheques y Remesas"
+      "Remesas",
+      "Registro"
      ],
      "explicacion": [
-      "Las remesas de caja son del apartado «Cheques y Remesas» y se registran en la opción «Remesas › Registro» del menú de Caja. Llevan identificador, fecha, empresa, caja, cuenta financiera, justificante, importe total, moneda y estado (Abierto o Cerrado).",
+      "Las remesas de caja se registran en «Finanzas › Caja › Remesas › Registro». Llevan identificador, fecha, empresa, caja, cuenta financiera, justificante, importe total, moneda y estado (Abierto o Cerrado).",
       "Los cheques también se registran ahí, asociados a un movimiento de caja. El signo del importe dice si es a cobrar o a pagar. El estado inicial es R (Registrado).",
       "Al incluir un cheque en una remesa abierta, pasa a P (Propuesto). La contabilización del diario lo lleva a C (Contabilizado). El cierre de la remesa lo pasa a G (Gestionado).",
       "Desde G, el botón «Cheque impagado» lo lleva a I (Impagado). Desde I, el botón «Deshacer impagado» lo devuelve a G."
@@ -2942,7 +3239,7 @@
      ],
      "pasos": [
       {
-       "texto": "Ve a Finanzas › Caja › Remesas › Registro (apartado «Cheques y Remesas») y abre el formulario de remesas de caja",
+       "texto": "Ve a «Finanzas › Caja › Remesas › Registro» y abre el formulario de remesas de caja",
        "detalle": "Comprueba el identificador, la fecha, la empresa, la caja, la cuenta financiera, el total y el estado.",
        "imagen": "icon-tesoreria-010.webp"
       },
@@ -3074,28 +3371,28 @@
     {
      "pregunta": "¿Dónde se registran las remesas de cheques de caja?",
      "opciones": [
-      "En Caja › Cheques y Remesas, como remesa",
+      "En «Finanzas › Caja › Remesas › Registro»",
       "En la definición de caja",
       "En la ficha de cada cheque",
       "En las monedas de la caja"
      ],
      "correcta": 0,
-     "explicacion": "Las remesas de cheques se registran en Finanzas › Caja › Cheques y Remesas."
+     "explicacion": "Las remesas de cheques se registran en «Finanzas › Caja › Remesas › Registro»."
     }
    ],
    "checklist": [
-    "Abre Finanzas › Caja y comprueba que existen las opciones Visión General, Dashboard y KPI, Informes y seguimiento, Configuración, Registro y operativa, y Cheques y Remesas.",
-    "Abre Definición de cajas y comprueba los campos Código, Nombre, Empresa, Cuenta financiera, Moneda y Cuenta contable.",
-    "Abre Tipos de operaciones de caja y comprueba que el «Plazo pago» (forma de pago) admite Efectivo, Tarjeta crédito, Tarjeta débito y Saldo inicial.",
-    "Abre Monedas admitidas de una caja y comprueba que hay billetes y monedas definidos.",
-    "Abre Movimientos y comprueba que el estado inicial es A.",
-    "En las líneas de un movimiento, comprueba que se genera sola la línea de saldo inicial.",
-    "Abre Vales y comprueba los campos Documento, Importe, Solicitante y Fecha prevista de cancelación.",
-    "Abre la liquidación y comprueba que existe el control de descuadre.",
-    "Abre el registro de remesas y comprueba que el estado inicial es A.",
-    "Localiza la acción Incluir en remesa y comprueba que actualiza el total.",
-    "Consulta el Dashboard y comprueba que filtra por empresa y ejercicio.",
-    "Lanza el informe Resumen de caja y comprueba que agrupa por caja."
+    "En el menú de la izquierda abre «Finanzas › Caja» y localiza sus carpetas «Maestros», «Movimientos» y «Remesas».",
+    "Abre «Finanzas › Caja › Maestros › Definición de cajas» y comprueba que la rejilla tiene las columnas Caja, Descripción caja, Empresa, Cuenta, Moneda y Cuenta financiera.",
+    "Abre «Finanzas › Caja › Maestros › Tipos de operaciones de caja», entra en un tipo y comprueba que «Plazo pago» admite Efectivo, Tarjeta crédito, Tarjeta débito y Saldo inicial.",
+    "Abre «Finanzas › Caja › Maestros › Tipos de moneda de caja» y comprueba que hay billetes y monedas definidos.",
+    "Abre «Finanzas › Caja › Movimientos», pulsa «Nuevo» y elige tu caja CAJA_{INI} (la diste de alta en el bloque «Dar de alta bancos propios y cajas» del módulo de Carteras) y comprueba que el estado inicial es A (Abierto).",
+    "En las líneas de ese movimiento, comprueba si sale sola la línea de saldo inicial (solo si la caja ya tenía saldo).",
+    "En el movimiento, abre la pestaña de vales y comprueba que pide Documento, Importe, Solicitante y Fecha prevista de cancelación.",
+    "Abre la liquidación (el recuento) del movimiento y comprueba que muestra el descuadre entre lo contado y lo apuntado.",
+    "Abre «Finanzas › Caja › Remesas › Registro», pulsa «Nuevo» y comprueba que el estado inicial es A (Abierto).",
+    "En «Finanzas › Caja › Remesas › Registro», abre cualquier cheque en estado R (Registrado) de la lista; localiza la acción «Incluir en remesa» y comprueba que el total de la remesa cambia. Si no hay ningún cheque, compáralo con la captura del Guiado.",
+    "Abre el dashboard de cajas y comprueba que filtra por empresa y ejercicio. Si no lo encuentras en tu menú, anótalo y sigue.",
+    "Lanza el informe «Resumen de caja» y comprueba que agrupa por caja. Si no lo encuentras en tu menú, anótalo y sigue."
    ],
    "problemas": [
     {
@@ -3117,7 +3414,53 @@
     "Has localizado la línea de saldo inicial, los vales y la liquidación de un movimiento de caja.",
     "Has seguido los estados de un cheque, de registrado a gestionado o impagado.",
     "Has consultado el dashboard y el informe Resumen de caja de tu empresa."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Caja de efectivo",
+      "definicion": "Dinero en metálico de una oficina o tienda"
+     },
+     {
+      "termino": "Movimiento de caja",
+      "definicion": "Registro de una jornada; empieza Abierto (A)"
+     },
+     {
+      "termino": "Liquidación",
+      "definicion": "Recuento: compara lo contado con lo apuntado"
+     },
+     {
+      "termino": "Vale",
+      "definicion": "Préstamo de dinero de la caja a alguien"
+     },
+     {
+      "termino": "Remesa de caja",
+      "definicion": "Agrupa cheques; estado Abierto o Cerrado"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "Si la liquidación cuadra, la jornada pasa a…",
+      "opciones": [
+       "Liquidado (L)",
+       "Abierto (A)",
+       "Impagado (I)"
+      ],
+      "correcta": 0,
+      "explicacion": "Con el recuento correcto, la jornada queda Liquidada."
+     },
+     {
+      "pregunta": "¿Dónde se definen las cajas?",
+      "opciones": [
+       "«Finanzas › Caja › Maestros › Definición de cajas»",
+       "En Bancos propios",
+       "En Conciliación bancaria"
+      ],
+      "correcta": 0,
+      "explicacion": "Es la ficha de configuración de cada caja."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-7",
@@ -3611,7 +3954,7 @@
     "Abre Depósitos y préstamos C.P. y localiza el botón Confirmar.",
     "Abre Líneas financieras y comprueba que hay tipos de líneas con campos obligatorios marcados con *.",
     "En el registro de línea financiera, comprueba que la cuenta financiera se elige según el tipo de línea.",
-    "Has localizado en la configuración los componentes de la financiación y los tipos de cambio."
+    "Repasa la carpeta «Finanzas › Tesorería › Financiación › Maestros» y localiza dónde se configuran los grupos de cuentas, los tipos de financiación y los tipos de cambio. No crees nada: solo consultar."
    ],
    "problemas": [
     {
@@ -3633,7 +3976,52 @@
     "Has recorrido el cuadro de amortización y sus botones, como Traspasar a tesorería y Generar factura.",
     "Has visto qué configuración necesita la financiación: grupos de cuentas, tipos LP y cuentas C.P.",
     "Has localizado los préstamos y depósitos a corto plazo y las líneas financieras."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Financiación",
+      "definicion": "Dinero que se pide o presta y se devuelve en cuotas"
+     },
+     {
+      "termino": "Cuadro de amortización",
+      "definicion": "Tabla de cuotas: capital e interés de cada una"
+     },
+     {
+      "termino": "Financiación LP",
+      "definicion": "Préstamos a largo plazo"
+     },
+     {
+      "termino": "Depósito o préstamo C.P.",
+      "definicion": "Operación puntual a corto plazo"
+     },
+     {
+      "termino": "Línea financiera",
+      "definicion": "Póliza o línea de crédito con el banco"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿El cuadro de amortización de un préstamo es lo mismo que la amortización de un activo fijo?",
+      "opciones": [
+       "No",
+       "Sí"
+      ],
+      "correcta": 0,
+      "explicacion": "El de préstamo reparte cuotas; el de activo reparte el coste de un bien."
+     },
+     {
+      "pregunta": "¿Qué botón pasa las cuotas a tesorería?",
+      "opciones": [
+       "Traspasar a tesorería",
+       "Conciliar banco",
+       "Generar factura"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde el cuadro de amortización, «Traspasar a tesorería»."
+     }
+    ]
+   }
   },
   {
    "id": "tesoreria-8",
@@ -3994,7 +4382,7 @@
     "Localiza el botón «Generar tesorería» en un aval.",
     "Comprueba que la pestaña Tesorería muestra el reflejo del gasto.",
     "Abre «Finanzas» › «Tesorería» › «Posición» y localiza «Flujos por tramos de días».",
-    "Ejecuta el informe de posición por tramo de días y comprueba que muestra doce tramos.",
+    "En «Finanzas › Tesorería › Posición», pulsa «Ejecutar» en «Flujos por tramos de días» con empresa 0: deben salir doce columnas de tramos de días.",
     "Explora los demás informes de posición, como los saldos de cuentas financieras."
    ],
    "problemas": [
@@ -4013,7 +4401,52 @@
     "Has visto que la cuenta financiera del tipo de cartera decide si se va por contabilidad o por tesorería.",
     "Has localizado en un aval el botón «Generar tesorería» y la pestaña Tesorería.",
     "Has abierto el informe de flujos por tramos de días, que reparte la liquidez en doce tramos."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Cartera de valores",
+      "definicion": "Inversiones en acciones, bonos o fondos"
+     },
+     {
+      "termino": "Renta variable",
+      "definicion": "Acciones: el dividendo no es fijo"
+     },
+     {
+      "termino": "Renta fija",
+      "definicion": "Bonos: pagan un cupón pactado"
+     },
+     {
+      "termino": "Aval",
+      "definicion": "Garantía que un banco da por la empresa"
+     },
+     {
+      "termino": "Informe de posición",
+      "definicion": "Dinero previsto en los próximos días"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "Un bono que paga un interés pactado es…",
+      "opciones": [
+       "Renta fija",
+       "Renta variable"
+      ],
+      "correcta": 0,
+      "explicacion": "El cupón fijo es propio de la renta fija."
+     },
+     {
+      "pregunta": "¿Qué informe te dice cuánto dinero habrá por tramos de días?",
+      "opciones": [
+       "Flujos por tramos de días",
+       "Resumen de caja",
+       "Cuadro de amortización"
+      ],
+      "correcta": 0,
+      "explicacion": "Está en «Tesorería › Posición»."
+     }
+    ]
+   }
   },
   {
    "id": "icon-cartera-v-8",
@@ -4149,10 +4582,10 @@
     }
    ],
    "checklist": [
-    "Has abierto «Extractos bancarios» › «Movimientos» y sabes que ahí está lo que dice el banco.",
-    "Has abierto «Conciliación bancaria» y sabes que ahí compara la empresa.",
-    "Ordenas el circuito así: remesa → extracto → conciliación → contabilización.",
-    "Sabes que conciliar y contabilizar son dos pasos distintos."
+    "Abre «Finanzas › Tesorería › Extractos bancarios › Movimientos»: lo que ves ahí es lo que dice el banco.",
+    "Abre «Finanzas › Tesorería › Conciliación bancaria»: ahí la empresa compara el extracto con su tesorería.",
+    "Escribe en tu libreta el circuito en orden: remesa → extracto → conciliación → contabilización.",
+    "Explica con tus palabras por qué conciliar y contabilizar son dos pasos distintos (conciliar no hace asiento)."
    ],
    "problemas": [
     {
@@ -4173,7 +4606,48 @@
     "Has localizado las pantallas «Extractos bancarios» › «Movimientos» y «Conciliación bancaria».",
     "Has ordenado el circuito: remesa → extracto → conciliación → contabilización.",
     "Has visto que ordenar la remesa y contabilizar el banco generan dos asientos distintos."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Extracto",
+      "definicion": "Lo que el banco dice que ha pasado"
+     },
+     {
+      "termino": "Conciliación",
+      "definicion": "Comprobación de la empresa contra el extracto"
+     },
+     {
+      "termino": "Remesa",
+      "definicion": "Agrupa los pagos o cobros que se mandan al banco"
+     },
+     {
+      "termino": "Contabilizar",
+      "definicion": "Paso final que genera el asiento"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "¿Cuál es el orden del circuito?",
+      "opciones": [
+       "Remesa → extracto → conciliación → contabilización",
+       "Extracto → remesa → contabilización → conciliación",
+       "Conciliación → remesa → extracto"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero la remesa, luego el banco la refleja, la casas y la contabilizas."
+     },
+     {
+      "pregunta": "¿Conciliar genera asiento?",
+      "opciones": [
+       "No, el asiento sale al contabilizar",
+       "Sí, siempre"
+      ],
+      "correcta": 0,
+      "explicacion": "Son pasos distintos."
+     }
+    ]
+   }
   },
   {
    "id": "icon-cartera-v-9",
@@ -4251,7 +4725,7 @@
        "imagen": "v-icon2-004.jpg",
        "detalle": "Está en el bloque «Información operación». Debajo aparece su descripción: GIROS, TRANSFERENCIAS, TRASPASOS, CHEQUES.",
        "hotspot": {
-        "x": 33.0,
+        "x": 33,
         "y": 63.6,
         "w": 33.4,
         "h": 6.8,
@@ -4268,7 +4742,7 @@
        "imagen": "v-icon2-005.jpg",
        "detalle": "Es el campo «Importe extracto» del bloque «Importes». La divisa EUR se rellena sola. En el vídeo, 1.524,60.",
        "hotspot": {
-        "x": 33.0,
+        "x": 33,
         "y": 70.2,
         "w": 33.4,
         "h": 5.8,
@@ -4355,11 +4829,11 @@
     }
    ],
    "checklist": [
-    "Has filtrado los movimientos del extracto por BBVA_{INI}.",
-    "Tienes la línea de 151,25 del 06-11-2026 con conceptos 04 y 004, en positivo.",
-    "Tienes la línea de 3,50 del 06-11-2026 con conceptos 17 y 017, en positivo.",
-    "No has duplicado líneas que ya venían del fichero N43.",
-    "No has pulsado «Conciliar automático»."
+    "Abre «Finanzas › Tesorería › Extractos bancarios › Movimientos» y filtra la cuenta BBVA_{INI}.",
+    "Comprueba (o da de alta con «Nuevo») la línea de 151,25 del 06-11-2026 con concepto común 04 y propio 004, en positivo.",
+    "Comprueba (o da de alta) la línea de 3,50 del 06-11-2026 con concepto común 17 y propio 017, en positivo.",
+    "Si esas líneas ya venían del fichero N43, no las vuelvas a crear: tendrías el importe duplicado.",
+    "No pulses «Conciliar automático»: la conciliación la haces a mano en el bloque siguiente."
    ],
    "problemas": [
     {
@@ -4376,7 +4850,51 @@
     "Has usado el concepto común 04 (y 17 para la comisión) y los propios 004 y 017 de tu banco.",
     "Has escrito los cargos en positivo, siguiendo el criterio del banco.",
     "Has dejado el extracto guardado y sin conciliar, listo para el siguiente bloque."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Concepto común 04",
+      "definicion": "Giros, transferencias, traspasos y cheques"
+     },
+     {
+      "termino": "Concepto común 17",
+      "definicion": "Comisiones"
+     },
+     {
+      "termino": "Concepto propio 004",
+      "definicion": "Código del banco ES0182 para transferencias"
+     },
+     {
+      "termino": "Importe positivo",
+      "definicion": "Cargo: dinero que sale para el banco"
+     },
+     {
+      "termino": "Cuenta financiera",
+      "definicion": "Tu banco propio en el extracto"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "El pago de 151,25 en el extracto, ¿qué signo lleva?",
+      "opciones": [
+       "Positivo",
+       "Negativo"
+      ],
+      "correcta": 0,
+      "explicacion": "Para el banco es un cargo: positivo."
+     },
+     {
+      "pregunta": "¿Por qué no debes duplicar líneas ya cargadas con el N43?",
+      "opciones": [
+       "Tendrías el importe dos veces y no cuadraría",
+       "No pasa nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Cada línea del banco debe estar una sola vez."
+     }
+    ]
+   }
   },
   {
    "id": "icon-cartera-v-10",
@@ -4469,7 +4987,7 @@
        "imagen": "v-icon2-008.jpg",
        "detalle": "A la izquierda está «Extracto pendiente»; a la derecha, «Tesorería pendiente», con la posición (Salida) y la operación financiera (PMICDT). En la captura del vídeo, 1.524,60 y -1.524,60.",
        "hotspot": {
-        "x": 14.0,
+        "x": 14,
         "y": 57.8,
         "w": 42.6,
         "h": 3.8,
@@ -4540,7 +5058,7 @@
        "imagen": "v-icon2-010.jpg",
        "hotspot": {
         "x": 14.8,
-        "y": 58.0,
+        "y": 58,
         "w": 41.6,
         "h": 3.6,
         "etiqueta": "Extracto conciliado 1.524,60"
@@ -4574,7 +5092,7 @@
        "imagen": "v-icon2-011.jpg",
        "detalle": "Está en «Resumen de apuntes»: dos líneas de 151,25. Al debe, la cuenta puente de pagos ordenados (la del haber del asiento de «Evolucionar una remesa»). Al haber, 57200.00000, la cuenta de BBVA_{INI}. En la captura del vídeo: 10000.00027 y 57900.00000 «Fondos en movimiento», la cuenta del banco PRVCC0. En el PGC español serían la 401 y la 572.",
        "hotspot": {
-        "x": 15.0,
+        "x": 15,
         "y": 77.8,
         "w": 67.4,
         "h": 6.6,
@@ -4656,13 +5174,13 @@
     }
    ],
    "checklist": [
-    "Has abierto «Finanzas» › «Tesorería» › «Conciliación bancaria».",
-    "Has filtrado la empresa 0, la cuenta BBVA_{INI} y las fechas 01-11-2026 a 30-11-2026, y has pulsado «Ejecutar».",
-    "Ves pendientes el extracto 151,25 y la tesorería -151,25 (y 3,50 / -3,50).",
-    "Has pulsado «Conciliar banco» y sale «Éxito».",
-    "El importe está en «Extracto conciliado» y en «Tesorería conciliada».",
-    "Has entrado en el importe conciliado y has pulsado «Contabilizar».",
-    "El asiento cuadra: cuenta puente de pagos ordenados 151,25 al debe y 57200.00000 al haber; comisión 62600.00000 3,50 al debe y 57200.00000 al haber."
+    "Abre «Finanzas › Tesorería › Conciliación bancaria».",
+    "Filtra empresa 0, cuenta BBVA_{INI}, fechas 01-11-2026 a 30-11-2026 y pulsa «Ejecutar».",
+    "Comprueba que en pendientes salen el extracto 151,25 y la tesorería -151,25 (y 3,50 / -3,50). Si no están, búscalos en «Tesorería conciliada»: ya los conciliaste.",
+    "Marca 151,25 y -151,25 y pulsa «Conciliar banco»: debe salir el aviso verde «Éxito».",
+    "Abre las pestañas «Extracto conciliado» y «Tesorería conciliada»: el importe aparece en las dos.",
+    "Entra en el movimiento conciliado (clic en el importe) y pulsa «Contabilizar»: el botón cambia a «Descontabilizar».",
+    "Abre el asiento: cuenta puente de pagos ordenados 151,25 al debe y 57200.00000 al haber; comisión 62600.00000 3,50 al debe y 57200.00000 al haber."
    ],
    "problemas": [
     {
@@ -4683,7 +5201,51 @@
     "Has casado el extracto de 151,25 con su tesorería de -151,25, y el de 3,50 con -3,50.",
     "Has comprobado el resultado en «Extracto conciliado» y «Tesorería conciliada».",
     "Has pulsado «Contabilizar» y el banco ha bajado en la contabilidad: 57200.00000 al haber."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Conciliar banco",
+      "definicion": "Casa extracto y tesorería"
+     },
+     {
+      "termino": "Contabilizar",
+      "definicion": "Genera el asiento y baja el banco"
+     },
+     {
+      "termino": "57200.00000",
+      "definicion": "Cuenta del banco, al haber en un pago"
+     },
+     {
+      "termino": "Cuenta puente de pagos ordenados",
+      "definicion": "Se salda al debe al contabilizar"
+     },
+     {
+      "termino": "Descontabilizar",
+      "definicion": "Botón que sale tras contabilizar"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "Tras contabilizar el pago de 151,25, ¿dónde va la 57200?",
+      "opciones": [
+       "Al haber",
+       "Al debe"
+      ],
+      "correcta": 0,
+      "explicacion": "Sale dinero del banco: haber."
+     },
+     {
+      "pregunta": "Si ya conciliaste el importe antes, ¿qué haces?",
+      "opciones": [
+       "Buscarlo en «Tesorería conciliada» y contabilizar",
+       "Conciliarlo otra vez"
+      ],
+      "correcta": 0,
+      "explicacion": "No se concilia dos veces."
+     }
+    ]
+   }
   },
   {
    "id": "icon-cartera-v-11",
@@ -4758,8 +5320,8 @@
        "pregunta": "Este extracto es de un cobro. ¿Dónde escribes el importe de -5.082,00 en negativo?",
        "imagen": "v-icon2-015.jpg",
        "hotspot": {
-        "x": 33.0,
-        "y": 65.0,
+        "x": 33,
+        "y": 65,
         "w": 33.4,
         "h": 4.6,
         "etiqueta": "Importe extracto -5082"
@@ -4812,7 +5374,7 @@
        "imagen": "icon-cartera-n-08.webp",
        "hotspot": {
         "x": 5.8,
-        "y": 36.0,
+        "y": 36,
         "w": 6.8,
         "h": 3.4,
         "etiqueta": "Procesos › Especiales › Anticipos"
@@ -4889,12 +5451,12 @@
     }
    ],
    "checklist": [
-    "Has filtrado los movimientos del extracto por BBVA_{INI}.",
-    "Tienes la línea de -121,00 del 14-11-2026 (común 04, propio 004).",
-    "Tienes la línea de -121,00 del 14-12-2026 (común 06, propio 006).",
-    "Sabes que esos cobros no tienen movimiento de tesorería y que al conciliar se quedan pendientes.",
-    "Has abierto la pantalla «Anticipos» y has visto que no pide factura.",
-    "Sabes que un anticipo genera dos efectos: el positivo se cobra y el negativo se compensa con la factura."
+    "Abre «Finanzas › Tesorería › Extractos bancarios › Movimientos» y filtra la cuenta BBVA_{INI}.",
+    "Comprueba (o da de alta) la línea de -121,00 del 14-11-2026 con común 04 y propio 004.",
+    "Comprueba (o da de alta) la línea de -121,00 del 14-12-2026 con común 06 y propio 006.",
+    "En «Conciliación bancaria», comprueba que esos -121,00 se quedan en «Extracto pendiente»: no tienen movimiento de tesorería a la derecha.",
+    "Abre «Finanzas › Cobros y Pagos › Procesos › Especiales › Anticipos» y comprueba que la pantalla no te pide factura.",
+    "Explica con tus palabras por qué un anticipo genera dos efectos: el positivo se cobra y el negativo se compensa con la factura."
    ],
    "problemas": [
     {
@@ -4919,7 +5481,52 @@
     "Has usado los conceptos comunes 04 y 06 y los propios 004 y 006 de tu banco para los cobros.",
     "Has visto que la pantalla «Anticipos» no pide ninguna factura.",
     "Has entendido que un anticipo genera dos efectos: el positivo se cobra y el negativo se compensa con la factura."
-   ]
+   ],
+   "actividadesConcepto": {
+    "relacionar": [
+     {
+      "termino": "Cobro",
+      "definicion": "Dinero que entra en tu cuenta"
+     },
+     {
+      "termino": "Abono en el extracto",
+      "definicion": "Se guarda en negativo"
+     },
+     {
+      "termino": "Entrada en tesorería",
+      "definicion": "El mismo cobro, en positivo"
+     },
+     {
+      "termino": "Anticipo",
+      "definicion": "Cobro antes de tener la factura"
+     },
+     {
+      "termino": "Concepto común 06",
+      "definicion": "Remesas"
+     }
+    ],
+    "preguntas": [
+     {
+      "pregunta": "Un cobro de 121,00 en el extracto aparece como…",
+      "opciones": [
+       "-121,00",
+       "+121,00"
+      ],
+      "correcta": 0,
+      "explicacion": "El banco ve tu cuenta al revés."
+     },
+     {
+      "pregunta": "¿Cuántos efectos genera un anticipo?",
+      "opciones": [
+       "Dos: uno positivo y uno negativo",
+       "Uno",
+       "Ninguno"
+      ],
+      "correcta": 0,
+      "explicacion": "El positivo se cobra; el negativo se compensa con la factura."
+     }
+    ]
+   }
   }
  ]
 }

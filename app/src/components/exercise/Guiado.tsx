@@ -93,7 +93,8 @@ export function Guiado({ ej, modulo, ini, onListo }: { ej: Ejercicio; modulo: st
     if (!el || window.scrollY <= 0) return;
     const barra = document.querySelector<HTMLElement>('.tb')?.offsetHeight ?? 64;
     const arriba = el.getBoundingClientRect().top + window.scrollY - barra - 12;
-    window.scrollTo({ top: window.scrollY < arriba ? 0 : Math.max(0, arriba), behavior: 'auto' });
+    // Solo sube si el inicio de la captura ha quedado escondido arriba; si no, se mantiene la posición
+    if (window.scrollY > arriba) window.scrollTo({ top: Math.max(0, arriba), behavior: 'auto' });
   }, [i]);
 
   // Precarga la captura siguiente

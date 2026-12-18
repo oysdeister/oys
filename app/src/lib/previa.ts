@@ -70,10 +70,37 @@ export function esSlugPrevia(s: string | undefined): s is SlugPrevia {
 }
 
 /** Carga el contenido de una guía bajo demanda (no engorda el arranque) */
+const cacheGuias: Partial<Record<SlugPrevia, Promise<GuiaPreviaDatos>>> = {};
 export function cargarGuia(slug: SlugPrevia): Promise<GuiaPreviaDatos> {
-  return slug === 'contabilidad'
+  const c = cacheGuias[slug];
+  if (c) return c;
+  const p = slug === 'contabilidad'
     ? import('../content/previa/contabilidad').then((m) => m.default)
     : import('../content/previa/erp').then((m) => m.default);
+  p.catch(() => delete cacheGuias[slug]);
+  cacheGuias[slug] = p;
+  return p;
+}
+
+/* ---------------- capítulo que se está leyendo (lo marca la guía, lo pinta la barra lateral) ---------------- */
+
+let capActivo = '';
+const oyentesCap = new Set<() => void>();
+
+export function fijarCapituloActivo(id: string) {
+  if (id === capActivo) return;
+  capActivo = id;
+  oyentesCap.forEach((f) => f());
+}
+
+export function useCapituloActivo(): string {
+  return useSyncExternalStore(
+    (f) => {
+      oyentesCap.add(f);
+      return () => oyentesCap.delete(f);
+    },
+    () => capActivo,
+  );
 }
 
 /** Sustituye {{IMG}} por la carpeta pública de imágenes (el sitio vive en /oys/) */

@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 import {
   GUIAS,
   cargarGuia,
   conImagenes,
   esSlugPrevia,
+  fijarCapituloActivo,
   leidosDe,
   marcarLeido,
   usePrevia,
@@ -56,8 +57,8 @@ function Contenido({ datos }: { datos: GuiaPreviaDatos }) {
   const leidos = e.leidos[slug];
   const nLeidos = leidosDe(e, slug);
   const total = info.capitulos.length;
-  const [abierto, setAbierto] = useState(false);
-  const [activo, setActivo] = useState(datos.capitulos[0]?.id ?? '');
+  const loc = useLocation();
+  const setActivo = fijarCapituloActivo;
   const raiz = useRef<HTMLDivElement>(null);
   const idDe = (c: string) => `pv-${slug}-${c}`;
 
@@ -66,10 +67,17 @@ function Contenido({ datos }: { datos: GuiaPreviaDatos }) {
     [datos],
   );
 
-  // Arriba del todo al entrar
+  // Al entrar: arriba del todo, o al capítulo pedido desde la barra lateral (?cap=c3)
+  const capPedido = new URLSearchParams(loc.search).get('cap');
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
+    if (capPedido) irA(capPedido);
+    else {
+      window.scrollTo(0, 0);
+      setActivo(datos.capitulos[0]?.id ?? '');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [slug, capPedido, loc.key]);
+  useEffect(() => () => setActivo(''), [setActivo]);
 
   // Capítulo leído al llegar a su final; capítulo activo para el índice
   useEffect(() => {
@@ -103,21 +111,40 @@ function Contenido({ datos }: { datos: GuiaPreviaDatos }) {
     };
   }, [slug, capitulos]);
 
+  // Salto a un capítulo: instantáneo y repetido mientras cargan las imágenes de arriba
+  // (si no, en móvil se queda al final del capítulo anterior). Se cancela si el alumno
+  // toca la pantalla, la rueda o el teclado.
   const irA = (cap: string) => {
     const destino = document.getElementById(idDe(cap));
     if (!destino) return;
-    // primero se pliega el índice del móvil; se desplaza cuando ya no ocupa sitio
-    setAbierto(false);
     setActivo(cap);
+    const colocar = () => destino.scrollIntoView({ behavior: 'auto', block: 'start' });
+    let vivo = true;
+    const parar = () => {
+      vivo = false;
+      quitar();
+    };
+    const evs = ['wheel', 'touchstart', 'keydown', 'mousedown'] as const;
+    const quitar = () => evs.forEach((n) => window.removeEventListener(n, parar));
+    evs.forEach((n) => window.addEventListener(n, parar, { passive: true, once: true }));
     requestAnimationFrame(() => {
-      const reducir = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-      destino.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+      colocar();
       const h2 = destino.querySelector('h2');
       if (h2) {
         h2.setAttribute('tabindex', '-1');
         h2.focus({ preventScroll: true });
       }
+      // Recolocar cuando termine de cargar cada imagen anterior al destino
+      const imgs = Array.from(raiz.current?.querySelectorAll('img') ?? []).filter(
+        (im) => !im.complete && im.compareDocumentPosition(destino) & Node.DOCUMENT_POSITION_FOLLOWING,
+      );
+      imgs.forEach((im) => {
+        im.loading = 'eager';
+        im.addEventListener('load', () => vivo && colocar(), { once: true });
+        im.addEventListener('error', () => vivo && colocar(), { once: true });
+      });
     });
+    window.setTimeout(parar, 6000);
   };
 
   // Anclas internas (#c3…): no deben tocar el HashRouter
@@ -131,62 +158,11 @@ function Contenido({ datos }: { datos: GuiaPreviaDatos }) {
     }
   };
 
-  const actual = capitulos.find((c) => c.id === activo);
-
   return (
     <div className="pv-guia" ref={raiz} onClick={alClic}>
-      <nav className="pv-nav" aria-label={`Índice de «${datos.navTitulo}»`}>
-        <div className="pv-brand">Antes de empezar · Apartado {info.orden}</div>
-        <h2>{datos.navTitulo}</h2>
-        <button
-          type="button"
-          className="pv-indice-btn"
-          aria-expanded={abierto}
-          aria-controls={`pv-indice-${slug}`}
-          onClick={() => setAbierto((v) => !v)}
-        >
-          <span>Índice</span>
-          <span className="act">{actual ? `${actual.nav}. ${actual.navTitulo}` : ''}</span>
-          <span className="chev" aria-hidden="true">
-            ▾
-          </span>
-        </button>
-        <div className={`pv-nav-cuerpo${abierto ? ' abierto' : ''}`} id={`pv-indice-${slug}`}>
-          <ol>
-            {capitulos.map((c) => (
-              <li key={c.id}>
-                <a href={`#${c.id}`} aria-current={activo === c.id ? 'true' : undefined}>
-                  <span className="n">{c.nav}</span>
-                  {c.navTitulo}
-                  {leidos.includes(c.id) && info.capitulos.includes(c.id) && (
-                    <span className="ok" aria-label="leído" title="Leído">
-                      ✓
-                    </span>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="pv-nav-pie">
-            <div className="pv-avance">
-              {nLeidos} de {total} capítulos leídos
-              <div className="trk" aria-hidden="true">
-                <i style={{ width: `${Math.round((nLeidos / total) * 100)}%` }} />
-              </div>
-            </div>
-            <Link className="pv-btn pri" to={`/formacion/${slug}/examen`}>
-              Hacer el examen
-            </Link>
-            <Link className="pv-volver" to="/formacion">
-              ← Antes de empezar con Axional
-            </Link>
-          </div>
-        </div>
-      </nav>
-
       <div className="pv-main">
         <Link className="pv-volver" to="/formacion">
-          ← Antes de empezar con Axional
+          ← Formación previa
         </Link>
         <header className="pv-hero">
           <div className="kicker">{datos.kicker}</div>
@@ -197,6 +173,12 @@ function Contenido({ datos }: { datos: GuiaPreviaDatos }) {
           <p className="pv-hero-meta">
             {total} capítulos · {info.lectura} · {nLeidos} leídos
           </p>
+          <div className="pv-avance pv-avance-hero" aria-hidden="true">
+            <div className="trk">
+              <i style={{ width: `${Math.round((nLeidos / total) * 100)}%` }} />
+            </div>
+          </div>
+          <p className="pv-hero-ayuda">El índice de capítulos está en la barra lateral, bajo «Formación previa».</p>
         </header>
 
         {capitulos.map((c) => (

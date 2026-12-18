@@ -838,15 +838,6 @@ export const MOMENTOS_SECCION_TABLAS_FIN: Record<string, MomentoVideo[]> = {
       "titulo": "Vídeo: Operaciones financieras"
     }
   ],
-  "tesoreria-2-conciliacion": [
-    {
-      "serie": "tab-tesoreria",
-      "capitulo": 3,
-      "t": 0,
-      "tCap": 0,
-      "titulo": "Vídeo: Operaciones financieras"
-    }
-  ],
   "tesoreria-2-parametros": [
     {
       "serie": "tab-tesoreria",

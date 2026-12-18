@@ -60,7 +60,8 @@ function juntar(...mapas: Record<string, MomentoVideo[]>[]) {
 /**
  * Tramos que no se enseñan en una sección porque ya los enseña la del módulo «dueño» del concepto
  * (auditoría H30). Formato: «serie|capítulo|t» (serie vacía = compras). El tramo sigue en los ficheros de origen.
- * Si quitarlo dejaba la sección sin vídeo, se mantiene (parametrizacion-icon-1-orden-carga, carteras-1-tercero, tesoreria-1-banco, maestros-1-tipos-efecto, asientos-14-comision).
+ * Si quitarlo dejaba la sección sin vídeo, se mantiene (parametrizacion-icon-1-orden-carga, carteras-1-tercero, tesoreria-1-banco, maestros-1-tipos-efecto, asientos-14  'icon-activos-v-1-asientos-contables': ['fin-asientos|1|120'], // mismo momento que icon-activos-v-1-contabilizacion (t 125)
+-comision).
  */
 const QUITAR_POR_DUPLICADO: Record<string, string[]> = {
   'asientos-6-vigencia': ['fin-maestros|4|790', 'fin-icon1|2|367', 'tut-contabilidad|3|296'],
@@ -93,6 +94,7 @@ const QUITAR_POR_DUPLICADO: Record<string, string[]> = {
   'tesoreria-nav-moverse': ['tesoreria-2|5|1868'], // en tesoreria-4 (conceptos propios)
   'icon-impuestos-v-2-tipo-impuesto': ['tab-impuestos|3|0'], // en icon-impuestos-1
   'icon-impuestos-v-2-regla-2586': ['tab-impuestos|4|0'],
+  'icon-activos-v-1-asientos-contables': ['fin-asientos|1|120'], // mismo momento que icon-activos-v-1-contabilizacion (t 125)
 };
 
 /** Tramos de Compras que sustituyen a uno grabado en otra base (H32): se añaden a la sección y al bloque */

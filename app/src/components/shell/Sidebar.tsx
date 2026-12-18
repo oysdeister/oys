@@ -7,11 +7,7 @@ import { ejercicioCompletado } from '../../lib/progress';
 import { useProgreso } from '../../lib/progress';
 import { avanceGlobal, avanceModulo } from '../../lib/avance';
 
-/** Formación previa (antes de los módulos de Axional): páginas en pages/previa */
-const PREVIA = [
-  { to: '/formacion/contabilidad', label: 'Conceptos de contabilidad general', letra: '1' },
-  { to: '/formacion/erp', label: 'Qué es un ERP', letra: '2' },
-];
+import { GUIAS, ORDEN_GUIAS, cargarGuia, esSlugPrevia, leidosDe, useCapituloActivo, usePrevia, type GuiaPreviaDatos } from '../../lib/previa';
 
 const PRACTICA = [
   { to: '/erp', label: 'ERP de práctica', icon: 'compras' },
@@ -63,6 +59,7 @@ export function Sidebar({
   }, [moduloAbierto, mBloque]);
   const scrollRef = useRef<HTMLElement>(null);
 
+  const capActivo = useCapituloActivo();
   // Lleva la barra hasta la lección abierta (o el módulo) para que siempre se vea dónde estás
   useEffect(() => {
     const cont = scrollRef.current;
@@ -75,8 +72,24 @@ export function Sidebar({
       if (r.top < c.top + 8 || r.bottom > c.bottom - 8) cont.scrollTop += r.top - c.top - c.height / 3;
     }, 60);
     return () => window.clearTimeout(id);
-  }, [loc.pathname, abierto, plegada]);
-  const enPrevia = loc.pathname.startsWith('/formacion');
+  }, [loc.pathname, abierto, plegada, capActivo]);
+  // Formación previa: la guía abierta despliega su índice de capítulos, como un módulo sus bloques
+  const previa = usePrevia();
+  const mGuia = loc.pathname.match(/^\/formacion\/([^/]+)/)?.[1];
+  const guiaAbierta = esSlugPrevia(mGuia) ? mGuia : undefined;
+  const enExamenPrevio = /^\/formacion\/[^/]+\/examen/.test(loc.pathname);
+  const [indices, setIndices] = useState<Partial<Record<string, GuiaPreviaDatos>>>({});
+  useEffect(() => {
+    if (!guiaAbierta || indices[guiaAbierta]) return;
+    let vivo = true;
+    cargarGuia(guiaAbierta).then(
+      (d) => vivo && setIndices((v) => ({ ...v, [d.slug]: d })),
+      () => undefined,
+    );
+    return () => {
+      vivo = false;
+    };
+  }, [guiaAbierta, indices]);
   return (
     <aside className="gsb" aria-label="Navegación de la plataforma" id="barra-lateral">
       <div className="gsb-cab">
@@ -109,24 +122,66 @@ export function Sidebar({
         </NavLink>
 
         <p className="gsb-grupo">Formación previa</p>
-        <NavLink to="/formacion" end className={`gsb-item${enPrevia ? ' abierto' : ''}`} onClick={onNavegar} title={t('Antes de empezar con Axional')}>
+        <NavLink to="/formacion" end className="gsb-item" onClick={onNavegar} title={t('Antes de empezar con Axional')}>
           <span className="gsb-n">
             <Icon name="libro" size={18} />
           </span>
-          <span className="gsb-t">Antes de empezar con Axional</span>
+          <span className="gsb-t">Antes de empezar</span>
         </NavLink>
-        {!plegada && (
-          <ol className="gsb-bloques gsb-previa" aria-label="Apartados de la formación previa">
-            {PREVIA.map((x) => (
-              <li key={x.to} className={loc.pathname.startsWith(x.to) ? 'actual' : undefined}>
-                <NavLink to={x.to} onClick={onNavegar}>
-                  <b>{x.letra}</b>
-                  <span>{x.label}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ol>
-        )}
+        {ORDEN_GUIAS.map((slug) => {
+          const g = GUIAS[slug];
+          const total = g.capitulos.length;
+          const v = leidosDe(previa, slug) / total;
+          const aprobado = !!previa.examenes[slug].mejor?.aprobado;
+          const esta = guiaAbierta === slug;
+          const datos = indices[slug];
+          const leidosG = previa.leidos[slug];
+          return (
+            <div key={slug} className={esta ? 'gsb-mod-abierto' : undefined}>
+              <NavLink
+                to={`/formacion/${slug}`}
+                className={`gsb-item gsb-mod${esta ? ' abierto' : ''}${aprobado ? ' completo' : ''}`}
+                onClick={onNavegar}
+                title={t(`${g.orden}. ${g.titulo} · ${pct(v)} leído`)}
+              >
+                <span className="gsb-n">{g.orden}</span>
+                <span className="gsb-t">{g.titulo}</span>
+                {(v > 0 || aprobado) && <span className="gsb-pct">{aprobado ? '✓' : pct(v)}</span>}
+              </NavLink>
+              {esta && !plegada && (
+                <ol className="gsb-bloques" aria-label={`Capítulos de ${g.titulo}`}>
+                  {!datos && (
+                    <li>
+                      <span className="gsb-cerrado">Cargando el índice…</span>
+                    </li>
+                  )}
+                  {datos?.capitulos.map((c) => {
+                    const hecho = g.capitulos.includes(c.id) && leidosG.includes(c.id);
+                    const actual = !enExamenPrevio && capActivo === c.id;
+                    // Mismo título que el h2 de la guía, sin etiquetas HTML
+                    const tituloCap = c.titulo.replace(/<[^>]+>/g, '').trim() || c.navTitulo;
+                    return (
+                      <li key={c.id} className={`${hecho ? 'hecho' : ''}${actual ? ' actual' : ''}`}>
+                        <Link to={`/formacion/${slug}?cap=${c.id}`} onClick={onNavegar} title={tituloCap} aria-current={actual ? 'location' : undefined}>
+                          <b>{hecho ? '✓' : c.nav}</b>
+                          <span>{tituloCap}</span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                  {datos && (
+                    <li className={enExamenPrevio ? 'actual' : undefined}>
+                      <NavLink to={`/formacion/${slug}/examen`} onClick={onNavegar}>
+                        <b>{aprobado ? '✓' : '★'}</b>
+                        <span>Examen{aprobado ? ' · aprobado' : ''}</span>
+                      </NavLink>
+                    </li>
+                  )}
+                </ol>
+              )}
+            </div>
+          );
+        })}
 
         <p className="gsb-grupo">Módulos de Axional</p>
         {MODULOS.map((m, im) => {

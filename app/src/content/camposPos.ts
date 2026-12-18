@@ -18,3 +18,9 @@ const MAPA = POS as Record<string, Record<string, PosCampo>>;
 export function posCampo(seccion: string, i: number): PosCampo | undefined {
   return MAPA[seccion]?.[String(i)];
 }
+
+/** El OCR de la sección sigue al día: no tiene filas por encima del número de campos actual. */
+export function ocrAlDia(seccion: string, nCampos: number): boolean {
+  const m = MAPA[seccion];
+  return !m || Object.keys(m).every((k) => Number(k) < nCampos);
+}

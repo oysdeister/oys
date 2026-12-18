@@ -1910,6 +1910,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 1,
       "t": 0,
+      "fin": 17,
       "tCap": 0,
       "titulo": "Factura de compra con origen albarán",
       "serie": "fin-icon1"
@@ -1917,6 +1918,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 1,
       "t": 17,
+      "fin": 44,
       "tCap": 17,
       "titulo": "Módulos de gestión y de finanzas",
       "serie": "fin-icon1"
@@ -1926,6 +1928,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 1,
       "t": 44,
+      "fin": 74,
       "tCap": 44,
       "titulo": "Contabilizar la factura",
       "serie": "fin-icon1"
@@ -1933,6 +1936,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 1,
       "t": 74,
+      "fin": 91,
       "tCap": 74,
       "titulo": "Se generan tres cosas",
       "serie": "fin-icon1"
@@ -1942,6 +1946,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 1,
       "t": 91,
+      "fin": 103,
       "tCap": 91,
       "titulo": "El asiento contable y su cuadre",
       "serie": "fin-icon1"
@@ -1983,6 +1988,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 3,
       "t": 637,
+      "fin": 693,
       "tCap": 33,
       "titulo": "Tipo FC, empresa y proveedor",
       "serie": "fin-icon1"
@@ -1990,6 +1996,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 3,
       "t": 693,
+      "fin": 755,
       "tCap": 89,
       "titulo": "Datos financieros y cuenta obligatoria",
       "serie": "fin-icon1"
@@ -2031,6 +2038,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 5,
       "t": 1095,
+      "fin": 1114,
       "tCap": 3,
       "titulo": "La rectificativa corrige sin anular",
       "serie": "fin-icon1"
@@ -2038,6 +2046,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 5,
       "t": 1114,
+      "fin": 1140,
       "tCap": 22,
       "titulo": "En España queda registro de todo",
       "serie": "fin-icon1"
@@ -2105,134 +2114,6 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
       "tCap": 33,
       "titulo": "Asientos EPC y FB",
       "serie": "fin-icon11"
-    }
-  ],
-  "icon-cartera-v-1-factura": [
-    {
-      "capitulo": 5,
-      "t": 953,
-      "tCap": 0,
-      "titulo": "Factura de compras contabilizada",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 5,
-      "t": 986,
-      "tCap": 33,
-      "titulo": "Descontabilizar y pestañas",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-1-cartera": [
-    {
-      "capitulo": 5,
-      "t": 1014,
-      "tCap": 61,
-      "titulo": "Cartera de efectos desde la factura",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 5,
-      "t": 1039,
-      "tCap": 86,
-      "titulo": "Ficha del efecto",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-1-vencimientos": [
-    {
-      "capitulo": 5,
-      "t": 1178,
-      "tCap": 225,
-      "titulo": "Vencimientos: 2 de mayo + 90 días",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-2-boton": [
-    {
-      "capitulo": 6,
-      "t": 1264,
-      "tCap": 0,
-      "titulo": "Botones según el tipo de efecto",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 6,
-      "t": 1368,
-      "tCap": 104,
-      "titulo": "Formulario Evolución de estados",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-2-resultado": [
-    {
-      "capitulo": 6,
-      "t": 1497,
-      "tCap": 233,
-      "titulo": "Resultado: efectivo, pagado, caducidad Sí",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 6,
-      "t": 1598,
-      "tCap": 334,
-      "titulo": "Pestaña Histórico",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-3-cabecera": [
-    {
-      "capitulo": 8,
-      "t": 1924,
-      "tCap": 0,
-      "titulo": "Ruta a Gestiones sobre la cartera",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 1951,
-      "tCap": 27,
-      "titulo": "Nueva gestión",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-3-seleccion": [
-    {
-      "capitulo": 8,
-      "t": 2019,
-      "tCap": 95,
-      "titulo": "Selección de efectos",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 2120,
-      "tCap": 196,
-      "titulo": "Marcar el documento de 118,50 USD",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-3-cierre": [
-    {
-      "capitulo": 8,
-      "t": 2165,
-      "tCap": 241,
-      "titulo": "Agregar efectos y cerrar",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 2206,
-      "tCap": 282,
-      "titulo": "Sin retroceso individual",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 2365,
-      "tCap": 441,
-      "titulo": "Error con varios efectos",
-      "serie": "fin-cobros"
     }
   ],
   "icon-cartera-v-4-empresa": [
@@ -2877,89 +2758,6 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
       "serie": "fin-icon1"
     }
   ],
-  "icon-cartera-1-vision": [
-    {
-      "capitulo": 2,
-      "t": 427,
-      "tCap": 34,
-      "titulo": "Maestro de tipos de efecto",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 2,
-      "t": 470,
-      "tCap": 77,
-      "titulo": "Clase, estado inicial y riesgo",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-1-estados": [
-    {
-      "capitulo": 2,
-      "t": 531,
-      "tCap": 138,
-      "titulo": "Maestro de estados",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 3,
-      "t": 664,
-      "tCap": 0,
-      "titulo": "El indicador de caducidad",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 3,
-      "t": 737,
-      "tCap": 73,
-      "titulo": "Ordenado y propuesto",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 4,
-      "t": 829,
-      "tCap": 0,
-      "titulo": "Estados iniciales por tipo",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 4,
-      "t": 885,
-      "tCap": 56,
-      "titulo": "Bloqueado y pendiente para la transferencia",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-1-acciones": [
-    {
-      "capitulo": 7,
-      "t": 1675,
-      "tCap": 30,
-      "titulo": "De dónde salen los botones",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 7,
-      "t": 1731,
-      "tCap": 86,
-      "titulo": "Configuración de PEFE",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 7,
-      "t": 1817,
-      "tCap": 172,
-      "titulo": "Campos editables",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 7,
-      "t": 1862,
-      "tCap": 217,
-      "titulo": "Estados de origen",
-      "serie": "fin-cobros"
-    }
-  ],
   "icon-impuestos-2-registro": [
     {
       "capitulo": 1,
@@ -3246,6 +3044,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 3,
       "t": 254,
+      "fin": 276,
       "tCap": 4,
       "titulo": "Diario, ejercicio y periodos",
       "serie": "tut-contabilidad"
@@ -3253,6 +3052,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 3,
       "t": 276,
+      "fin": 296,
       "tCap": 26,
       "titulo": "La lista de diarios",
       "serie": "tut-contabilidad"
@@ -3278,6 +3078,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 5,
       "t": 464,
+      "fin": 490,
       "tCap": 4,
       "titulo": "Cerrar el año: regularizar, cerrar y abrir",
       "serie": "tut-contabilidad"
@@ -3287,6 +3088,7 @@ export const MOMENTOS_SECCION_FIN: Record<string, MomentoVideo[]> = {
     {
       "capitulo": 5,
       "t": 490,
+      "fin": 512,
       "tCap": 30,
       "titulo": "Regularización y cierre temporal",
       "serie": "tut-contabilidad"
@@ -3403,75 +3205,6 @@ export const MOMENTOS_EJERCICIO_FIN: Record<string, MomentoVideo[]> = {
       "tCap": 0,
       "titulo": "Ejercicio y periodos cerrados",
       "serie": "fin-icon11"
-    }
-  ],
-  "icon-cartera-v-1": [
-    {
-      "capitulo": 5,
-      "t": 953,
-      "tCap": 0,
-      "titulo": "Factura de compras contabilizada",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 5,
-      "t": 986,
-      "tCap": 33,
-      "titulo": "Descontabilizar y pestañas",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 5,
-      "t": 1014,
-      "tCap": 61,
-      "titulo": "Cartera de efectos desde la factura",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-2": [
-    {
-      "capitulo": 6,
-      "t": 1264,
-      "tCap": 0,
-      "titulo": "Botones según el tipo de efecto",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 6,
-      "t": 1368,
-      "tCap": 104,
-      "titulo": "Formulario Evolución de estados",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 6,
-      "t": 1497,
-      "tCap": 233,
-      "titulo": "Resultado: efectivo, pagado, caducidad Sí",
-      "serie": "fin-cobros"
-    }
-  ],
-  "icon-cartera-v-3": [
-    {
-      "capitulo": 8,
-      "t": 1924,
-      "tCap": 0,
-      "titulo": "Ruta a Gestiones sobre la cartera",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 1951,
-      "tCap": 27,
-      "titulo": "Nueva gestión",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 8,
-      "t": 2019,
-      "tCap": 95,
-      "titulo": "Selección de efectos",
-      "serie": "fin-cobros"
     }
   ],
   "icon-cartera-v-4": [
@@ -3888,29 +3621,6 @@ export const MOMENTOS_EJERCICIO_FIN: Record<string, MomentoVideo[]> = {
       "tCap": 219,
       "titulo": "Crear el ejercicio contable 2026",
       "serie": "fin-icon1"
-    }
-  ],
-  "icon-cartera-1": [
-    {
-      "capitulo": 2,
-      "t": 427,
-      "tCap": 34,
-      "titulo": "Maestro de tipos de efecto",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 2,
-      "t": 470,
-      "tCap": 77,
-      "titulo": "Clase, estado inicial y riesgo",
-      "serie": "fin-cobros"
-    },
-    {
-      "capitulo": 2,
-      "t": 531,
-      "tCap": 138,
-      "titulo": "Maestro de estados",
-      "serie": "fin-cobros"
     }
   ],
   "icon-impuestos-2": [

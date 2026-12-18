@@ -6,6 +6,7 @@ import { cajaDe, parrafos } from './util';
 import { Caja } from './Caja';
 import { momentosDeSeccion } from '../../content/videoSeries';
 import { VideoPrimero } from './VideoPrimero';
+import { Comprueba } from './Comprueba';
 
 /**
  * Paso 1 del bloque: lectura de arriba abajo, como una página de documentación.
@@ -57,6 +58,7 @@ export function Concepto({ ej, ini, modulo }: { ej: Ejercicio; ini: string; modu
           </GlosaAmbito>
         </section>
       ))}
+      <Comprueba ej={ej} ini={ini} />
       {n > 1 && (
         <nav className="doc-indice" aria-label="En esta página">
           <p className="doc-indice-k">En esta página</p>

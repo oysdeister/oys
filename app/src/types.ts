@@ -59,6 +59,13 @@ export interface Ejercicio {
   problemas: { problema: string; solucion: string }[];
   /** «Qué has aprendido»: 3–5 frases de lo que el alumno ha hecho en el bloque; sale al final del último paso */
   aprendido?: string[];
+  /** «Comprueba lo que has entendido»: actividades opcionales al final del Concepto. No cuentan para el avance. */
+  actividadesConcepto?: {
+    /** Unir cada término con su definición (se barajan las definiciones). */
+    relacionar?: { termino: string; definicion: string }[];
+    /** Test corto con corrección inmediata. */
+    preguntas?: Pregunta[];
+  };
 }
 
 export interface Modulo {
