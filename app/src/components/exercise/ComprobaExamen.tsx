@@ -95,7 +95,7 @@ export function Reto({ reto, t }: { reto: RetoWic; t: (x: string) => string }) {
       <p className="cmp-pista">
         Como en la parte práctica del examen final: abre la WIC (<a href={URL_DEMO} target="_blank" rel="noopener noreferrer">nextdemo.geasa.eu</a>, base TUTORIAL), busca y anota lo que ves. Solo miras: no guardes nada.
       </p>
-      <p className="pl-instr">
+      <p className="pl-instr cmp-encargo">
         <Glosa>{t(reto.encargo)}</Glosa>
       </p>
       <p className="small">

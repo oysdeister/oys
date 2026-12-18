@@ -62,6 +62,8 @@ function Buscador() {
   const [abierto, setAbierto] = useState(false);
   const [sel, setSel] = useState(0);
   const ref = useRef<HTMLInputElement>(null);
+  // cierre diferido al perder el foco (deja pulsar un resultado); se anula si el foco vuelve antes
+  const cierre = useRef<number | undefined>(undefined);
   const nav = useNavigate();
   const ini = useProgreso().alumno.ini;
   // el índice se construye la primera vez que se busca; la búsqueda se retrasa un instante al teclear
@@ -107,10 +109,18 @@ function Buscador() {
         onChange={(e) => {
           setQ(e.target.value);
           setSel(0);
+          window.clearTimeout(cierre.current);
           setAbierto(true);
         }}
-        onFocus={() => setAbierto(true)}
-        onBlur={() => setTimeout(() => setAbierto(false), 150)}
+        onFocus={(e) => {
+          window.clearTimeout(cierre.current);
+          setAbierto(true);
+          // en móvil el texto anterior no se ve con la lupa cerrada: se selecciona para reescribirlo
+          e.currentTarget.select();
+        }}
+        onBlur={() => {
+          cierre.current = window.setTimeout(() => setAbierto(false), 150);
+        }}
         onKeyDown={(e) => {
           if (e.key === 'ArrowDown') {
             e.preventDefault();

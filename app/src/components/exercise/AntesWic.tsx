@@ -83,9 +83,14 @@ export function RecordatorioWic({ ini }: { ini?: string }) {
   const p = useProgreso();
   const i = ini || p.alumno.ini || 'CL';
   return (
-    <p className="wic-recuerda">
-      <strong>Demo real = la WIC, el ERP de verdad de Deister</strong> (base «BBDD TUTORIAL», compartida y con datos de prueba). Entra con el usuario de tu tutor, trabaja en la empresa 0 y pon tus iniciales <b>{i}</b> en cada código. No toques lo que no lleve tus iniciales. En los «Retos en la WIC» a veces solo miras datos de otras empresas de la demo (DIS, DC…): no grabes nada en ellas.{' '}
-      <Link to={ENLACE_WIC}>Repasa «Antes de entrar en la WIC»</Link>
-    </p>
+    <div className="wic-recuerda">
+      <p>
+        <strong>Demo real = la WIC, el ERP de verdad de Deister</strong> (base «BBDD TUTORIAL», compartida y con datos de prueba). Entra con el usuario de tu tutor, trabaja en la empresa 0 y pon tus iniciales <b>{i}</b> en cada código.
+      </p>
+      <p>
+        No toques lo que no lleve tus iniciales. En los «Retos en la WIC» a veces solo miras datos de otras empresas de la demo (DIS, DC…): no grabes nada en ellas.{' '}
+        <Link to={ENLACE_WIC}>Repasa «Antes de entrar en la WIC»</Link>
+      </p>
+    </div>
   );
 }

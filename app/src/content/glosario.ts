@@ -158,6 +158,8 @@ export function trocear(texto: string, vistos?: Set<string>): Trozo[] {
   PATRON.lastIndex = 0;
   for (let m = PATRON.exec(texto); m; m = PATRON.exec(texto)) {
     const ini = m.index + m[1].length;
+    // «Tercero,» / «Tercero:» es el ordinal («en tercer lugar»), no la ficha «Tercero»
+    if (/^tercer[oa]$/i.test(m[2]) && /^\s*[,:]/.test(texto.slice(ini + m[2].length))) continue;
     const t = resolver(m[2]);
     if (!t || usados.has(t.clave)) continue;
     usados.add(t.clave);
