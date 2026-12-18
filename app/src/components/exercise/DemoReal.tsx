@@ -2,6 +2,7 @@ import type { Ejercicio } from '../../types';
 import { acciones, useProgreso } from '../../lib/progress';
 import { conIni } from '../../lib/texto';
 import { problemasNuevos } from './util';
+import { AntesDeEntrarWic, BLOQUE_WIC, useSinDemo } from './AntesWic';
 
 export const URL_DEMO = 'https://nextdemo.geasa.eu';
 
@@ -36,9 +37,11 @@ export function DemoReal({ ej, ini }: { ej: Ejercicio; ini: string }) {
   const tuIni = ini || 'CL';
   const problemas = problemasNuevos(ej);
   const quitados = ej.problemas.length - problemas.length;
+  const sinDemo = useSinDemo();
 
   return (
     <div className="pl demo-pl">
+      <AntesDeEntrarWic ini={ini} abierto={ej.id === BLOQUE_WIC || sinDemo} />
       <ol className="pl-pasos">
         <li>
           Abre la demo del ERP junto a esta página:{' '}
@@ -52,7 +55,7 @@ export function DemoReal({ ej, ini }: { ej: Ejercicio; ini: string }) {
           ).
         </li>
         <li>
-          Entra en la base <b>TUTORIAL</b> con el usuario que te haya dado tu formador.
+          Entra en la WIC (base <b>BBDD TUTORIAL</b>) con el usuario que te haya dado tu tutor.
         </li>
         <li>
           Usa tus iniciales, <b>{tuIni}</b>, en todos los códigos que crees (por ejemplo <code>T{tuIni}</code>): la demo la comparte mucha gente y así tus datos no se mezclan con los de otros.

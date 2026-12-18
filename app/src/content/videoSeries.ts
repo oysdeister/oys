@@ -106,17 +106,16 @@ const ANADIR_SECCION: Record<string, MomentoVideo[]> = {};
 const SECCION_BRUTA = juntar(MOMENTOS_SECCION_TABLAS_FIN, MOM_SEC_COMPRAS, ANADIR_SECCION, MOMENTOS_SECCION_TUT_FIN, MOMENTOS_SECCION_WORKFLOW, MOMENTOS_SECCION_VENTAS, MOMENTOS_SECCION_TESORERIA, MOMENTOS_SECCION_FIN);
 
 /**
- * Vídeos grabados en otra versión de Axional (cliente web antiguo) o en otra localización (Perú):
- * no se enseñan en ninguna sección, bloque ni página de módulo; en su lugar hay capturas de la demo actual.
- * Auditoría 18-12-2026 (grupos A, B y C). Formato «serie|capítulo» o «serie|*» (toda la serie).
+ * Vídeos grabados en la versión antigua de Axional (cliente clásico, no VNext):
+ * no se enseñan en ninguna sección, bloque, página de módulo ni videoteca; en su lugar hay capturas de la demo actual.
+ * Auditoría 18-12-2026, revisada con fotogramas. Formato «serie|capítulo» o «serie|*» (toda la serie).
  */
 const OTRA_VERSION = new Set([
   'fin-asientos|*', // sesión «Contabilización y activos fijos»: cliente web antiguo
-  'fin-tax-tablas|*', // sesión de impuestos con la base de Perú (IGV, reglas 1137/1477/2586)
+  'fin-cobros|*', // sesión «Cartera de cobros y pagos»: cliente antiguo (cabecera morada, menú lateral clásico)
   'tab-cartera|4', 'tab-cartera|5', 'tab-cartera|6', // tipos, estados y acciones de efecto: cliente antiguo
   'tab-activos|3', // grupos contables y fiscales del activo: cliente antiguo
-  'tab-impuestos|3', 'tab-impuestos|4', // tipos y reglas de impuestos: base de Perú
-  'fin-maestros|*', // maestros financieros: VNext anterior (barra azul, «Project explorer», terceros en árbol); grupo C
+  // Se mantienen (VNext): fin-tax-intro, fin-tax-tablas, tab-impuestos 3 y 4, fin-maestros (interfaz web VNext)
 ]);
 export const esDeOtraVersion = (serie: string | undefined, capitulo: number) =>
   OTRA_VERSION.has(`${serie ?? 'compras'}|*`) || OTRA_VERSION.has(`${serie ?? 'compras'}|${capitulo}`);

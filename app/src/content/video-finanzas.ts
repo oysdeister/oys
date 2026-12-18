@@ -1399,7 +1399,7 @@ export const SERIES_FIN: SerieFin[] = [
       },
       {
         "n": 8,
-        "titulo": "Variantes de Perú y preguntas",
+        "titulo": "Claves de documento, régimen del tercero y zonas fiscales",
         "inicio": 2970,
         "duracion": 297,
         "escenas": [

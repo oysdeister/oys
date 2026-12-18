@@ -9,6 +9,7 @@ import { VideoPrimero } from '../components/exercise/VideoPrimero';
 import { SIMS } from '../sims/registro';
 import { Icon } from '../components/Icon';
 import { SeccionVista } from '../components/exercise/SeccionVista';
+import { RecordatorioWic } from '../components/exercise/AntesWic';
 import { useNotas } from '../erp/practicas';
 import { FICHAS, type PiezaCircuito } from './portadaDatos';
 import { FASE_UI, conSelectorDeFases, esFaseId, faseActiva, fasesDe, guardarFase, type FaseId, modoLibre, bloqueAbierto, bloqueQueToca, bloquesObligatorios, etapasDe, pasoQueToca, pasosDe, pasosHechos, PASOS } from '../lib/ruta';
@@ -215,6 +216,8 @@ export default function ModulePage() {
         )}
         </div>
       </header>
+
+      <RecordatorioWic ini={ini} />
 
       <nav className="gm-indice" aria-label="En esta página">
         <p className="g-kicker">En esta página</p>

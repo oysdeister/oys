@@ -3,6 +3,7 @@ import { enviarActa, enlaceCorreo } from '../lib/envio';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Icon } from '../components/Icon';
+import { RecordatorioWic } from '../components/exercise/AntesWic';
 import { PreguntaVista, RevisionPregunta } from '../components/examen/Preguntas';
 import { Constelacion, DesgloseTeoria } from '../components/examen/Desglose';
 import { RutaFichas } from '../components/examen/RutaFichas';
@@ -195,6 +196,7 @@ function Portada({ actual, onEmpezar }: { actual: EstadoExamen | null; onEmpezar
                   </button>
                 )}
               </div>
+              <RecordatorioWic />
               <p className="muted small">
                 Ten abierta la Demo real en otra pestaña: <a href={DEMO_URL} target="_blank" rel="noreferrer">nextdemo.geasa.eu</a>, base TUTORIAL.
               </p>

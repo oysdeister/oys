@@ -65,7 +65,28 @@ export interface Ejercicio {
     relacionar?: { termino: string; definicion: string }[];
     /** Test corto con corrección inmediata. */
     preguntas?: Pregunta[];
+    /** Ordenar pasos (dinámica «Ordenar» del examen final). Los pasos van aquí en el orden correcto; se barajan al mostrarlos. */
+    ordenar?: { pregunta: string; pasos: string[]; explicacion: string };
+    /** Mini-reto en la Demo real (WIC), como la parte práctica del examen: abrir, buscar y anotar. Solo lectura. */
+    retoWic?: RetoWic;
   };
+}
+
+export interface RetoWic {
+  encargo: string;
+  /** Ruta de menú o pantalla donde empezar */
+  donde: string;
+  pasos: string[];
+  campos: {
+    etiqueta: string;
+    /** Con «esperado», se corrige como en el examen; sin él, es autoevaluado y se enseña la pista. */
+    tipo: 'texto' | 'importe' | 'cuenta' | 'opcion';
+    esperado?: string | number;
+    opciones?: string[];
+    placeholder?: string;
+    /** Dónde mirar: sale al comprobar (o como ayuda en los autoevaluados) */
+    pista: string;
+  }[];
 }
 
 export interface Modulo {
